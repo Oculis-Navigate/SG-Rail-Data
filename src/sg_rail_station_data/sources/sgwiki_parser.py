@@ -4,6 +4,7 @@ This parser intentionally encodes the observed table and annotation formats.
 Unknown markup, columns, types and natural-language annotations raise a source
 contract error instead of degrading silently.
 """
+from hashlib import sha256
 import json
 import re
 from urllib.parse import quote, unquote, urlencode, urlsplit
@@ -68,8 +69,9 @@ def rail_scopes(codes):
 
 WIKIS = {"sgwiki": "https://sgwiki.miraheze.org"}
 EXIT_HEADINGS = {"exits", "entrances/exits", "entrances and exits", "station exits"}
-HEADERS = {"exit", "exits", "location", "location/nearby", "nearby point of interest",
-           "nearby points of interest", "disabled-access", "disabled access", "wheelchair access",
+POI_HEADERS = {"location/nearby", "nearby point of interest", "nearby points of interest"}
+HEADERS = {"exit", "exits", "location", *POI_HEADERS,
+           "disabled-access", "disabled access", "wheelchair access",
            "line", "station", ""}
 SCOPE_NAMES = {"MRT": "MRT", "LRT": "LRT", "NSL": "MRT", "EWL": "MRT", "NEL": "MRT",
                "CCL": "MRT", "DTL": "MRT", "TEL": "MRT", "BPLRT": "LRT", "SKLRT": "LRT", "PGLRT": "LRT",
@@ -144,6 +146,46 @@ def table_grid(table, *, sgwiki_scope_overrun=False, reviews=None):
     require(not pending, "Rowspan extends past the exit table")
     require(len(grid) >= 2 and all(len(row) == len(grid[0]) for row in grid), "Ragged/empty exit table")
     return grid
+
+
+def landmark_cell(cell, column, header):
+    """Keep link boundaries for offline review, without shipping executable HTML."""
+    parts = []
+    links = []
+    last_link = None
+    for node in cell.find_all(string=True):
+        if not clean(node) or type(node) not in cell.MAIN_CONTENT_STRING_TYPES:
+            continue
+        link = node.find_parent("a")
+        if link is not None and link is last_link:
+            parts[-1] += " " + clean(node)
+        else:
+            if link is not None:
+                links.append(len(parts))
+            parts.append(clean(node))
+        last_link = link
+    require(" ".join(parts) == clean(cell.get_text(" ", strip=True)), "POI text extraction changed")
+    unexpected = set()
+    for tag in cell.find_all(True):
+        classes = tuple(tag.get("class", ()))
+        if tag.name == "a":
+            if (not clean(tag.get_text()) or not tag.get("href", "").startswith("/wiki/")
+                    or set(tag.attrs) - {"href", "title"}):
+                unexpected.add(tag.name)
+        elif tag.name == "span" and classes in {(), ("hyperlink-dotted",), ("hyperlink-dotted", "fc-auto")}:
+            if set(tag.attrs) - {"class", "style", "typeof"} or "display" in tag.get("style", "").lower():
+                unexpected.add(tag.name)
+        elif tag.name == "div" and classes in {
+            ("d-flex", "align-items-center"), ("ml-2",), ("stncode", "both"), ("d-inline-block",),
+            ("d-inline-block", "p-1", "icon", "icon-white"),
+        }:
+            if set(tag.attrs) - {"class", "style"} or "display" in tag.get("style", "").lower():
+                unexpected.add(tag.name)
+        elif tag.name != "b" or tag.attrs:
+            unexpected.add(tag.name)
+    return {"column": column, "header": header, "parts": parts, "links": links,
+            "unexpected_tags": sorted(unexpected),
+            "markup_sha256": sha256(str(cell).encode()).hexdigest()}
 
 
 def scopes_from_text(text):
@@ -569,6 +611,8 @@ def html_inventory(html, station, *, source=None):
         grid = table_grid(element, sgwiki_scope_overrun=sgwiki, reviews=reviews)
         headers = [clean(c.get_text(" ", strip=True)).lower() for c in grid[0]]
         require(all(x in HEADERS for x in headers), f"Unknown wiki exit columns: {headers!r}")
+        poi_columns = [i for i, x in enumerate(headers) if x in POI_HEADERS]
+        require(len(poi_columns) <= 1, "Ambiguous nearby POI columns")
         exit_columns = [i for i, x in enumerate(headers) if x in ("exit", "exits")]
         require(exit_columns and len({id(grid[0][i]) for i in exit_columns}) == 1,
                 "Need exactly one wiki exit column (possibly spanning scope and label)")
@@ -592,6 +636,10 @@ def html_inventory(html, station, *, source=None):
             entry = {"labels": labels, "scopes": row_scope, "label_cell_verbatim": verbatim,
                      "label_note_verbatim": note, "row_verbatim": [clean(c.get_text(" ", strip=True)) for c in row],
                      "table": tables, "row": row_number, **detail}
+            if poi_columns:
+                col = poi_columns[0]
+                require(row[col] is not label_cell, "POI column merges with exit label")
+                entry["landmark_cell"] = landmark_cell(row[col], col, headers[col])
             entries.append(entry)
             if note:
                 reviews.append({"reason": "exit_label_note_not_interpreted", "table": tables,

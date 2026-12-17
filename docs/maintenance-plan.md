@@ -24,7 +24,7 @@ changes and evidence first. Use short active sentences and consistent terms.
 | Hardcoded rules | Stage 1 reviewed decisions and frozen OneMap/supplemental baselines | One audit mechanism covering every rule, import, renewal and removal |
 | Comparison baselines | Checked-in Stage 1 baseline; explicit Stage 2 baseline argument | Approval bound to exact artifact hashes and a durable release manifest |
 | Automation | Quarterly/manual workflow uploads evidence, retains nonzero exit status | Review package, persistent evidence archive and explicit release promotion |
-| Network geometry | Manual `network build-preview`, retained OSM evidence and approved comparison baseline D-028 | Consecutive-station connectivity, full audit application support and production release promotion |
+| Network geometry | Manual `network build-preview`, retained OSM evidence and approved comparison baseline D-062 | Consecutive-station connectivity, full audit application support and production release promotion |
 
 There are 30 legacy coordinate ledger events and 28 current reviewed pins. All
 their note fields are blank. Preserve that history honestly; do not invent old
@@ -279,10 +279,19 @@ route-relation member ways for physical geometry. It writes `rail-network.json`,
 `rail-lines.geojson`, station points, coverage checks, raw OSM responses and a
 static map. Every output has `publication_allowed: false`.
 
+Keep the parent station ID and pin for display. For each parent and active line,
+use the common platform point from actual GTFS stop times joined to trips. If
+platform coordinates disagree within a line, review the source instead of
+averaging, guessing from stop IDs or choosing another line’s point. The optional
+straight chords, track proximity and 250 m stop-node check use these line points.
+Check `continuity.json` for `stop_reviews` as well as missing physical pairs:
+a match on the opposite track can hide an unmatched or ambiguous stop. Neither
+matching points nor shared labels establish a transfer path or fare-gate rule.
+
 The preview is deliberately outside the current Stage 1/2 run and quarterly
-workflow. D-028 approves its initial geometry for future comparison and the
-builder reports changes against that baseline. It does not approve a production
-Stage 3 release. Do not copy preview GeoJSON into a release or treat a successful
+workflow. D-062 replaces D-028 for comparisons. Use `--replay-reviewed-osm`
+to verify the archived December responses. Only D-063 covers the separately
+generated physical track asset for the 15 December inventory. Do not copy preview GeoJSON into a release or treat a successful
 proximity check as release approval. `coverage.json` measures same-line station proximity. D-047 adds a separate `continuity.json` test of physical paths along passenger relation member ways using matching OSM node IDs. Reverse-only and skip-stop matches are identified rather than treated as proof of directional service. Selecting an
 OSM relation by line identity can still include an extra branch or omit a valid
 service segment.

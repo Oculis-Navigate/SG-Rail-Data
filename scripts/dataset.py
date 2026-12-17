@@ -90,7 +90,14 @@ def approved_geometry(source, service_date, status):
     require(service_date == release["service_date"] and digest(source / SOURCES[0]) == release["inventory_sha256"],
             "Stage 3 approval does not cover this GTFS inventory/service date")
     require(digest(GEOMETRY_BASE) == release["baseline_sha256"], "Stage 3 geometry baseline changed")
-    raw = geometry_bytes(load(GEOMETRY_BASE), release)
+    baseline = load(GEOMETRY_BASE)
+    baseline_id = baseline["metadata"]["decision_id"]
+    require(baseline_id in status["effective_states"]["approved"],
+            "Stage 3 comparison baseline approval is not effective")
+    targets = load(f"audit/decisions/{baseline_id}.json")["targets"]
+    require(any(t["path"] == GEOMETRY_BASE and t["pointer"] == "" and t["after"] == baseline for t in targets),
+            "Stage 3 comparison baseline differs from its approval")
+    raw = geometry_bytes(baseline, release)
     require(sha256(raw).hexdigest() == release["asset_sha256"], "Stage 3 asset hash mismatch")
     return raw
 
@@ -149,15 +156,97 @@ def changes(base):
     return result
 
 
+def check_exit_review_approvals(status):
+    """Each nonempty exit review batch needs an exact effective sign-off."""
+    path = "config/stage1-reviewed-decisions.json"
+    config = load(path)
+    pending = {key for key in ("landmark_reviews", "lift_access_reviews", "destination_reviews")
+               if config.get(key)}
+    if not pending:
+        return
+    # Only inspect standalone files referenced by validated ledger events. A
+    # file named after an approved bootstrap decision is not its audit record.
+    approved = set(status["effective_states"].get("approved", []))
+    events = (json.loads(line) for line in Path(LEDGER).read_text().splitlines())
+    decisions = {event["decision_path"] for event in events
+                 if event["decision_id"] in approved and event.get("operation") == "propose"}
+    for decision in sorted(decisions):
+        for target in load(decision)["targets"]:
+            if target["path"] != path:
+                continue
+            for key in pending.copy():
+                if (target["pointer"] == f"/{key}" and target["after"] == config[key]) or (
+                    target["pointer"] == "" and target["after"].get(key) == config[key]
+                ):
+                    pending.remove(key)
+            if not pending:
+                return
+    raise ValueError(f"{sorted(pending)} need effective exact audit approval")
+
+
 def findings(run):
+    """Keep produced reports, including runs stopped before later stages ran."""
+    manifest = load(run / "manifest.json")
     rows = []
-    for stage in ("stage1", "stage2"):
-        for row in load(run / stage / "changes.json")["items"]:
-            rows.append({"stage": stage, "finding": row})
-        for group in load(run / stage / "reviews.json")["groups"]:
-            for row in group["findings" if stage == "stage1" else "items"]:
-                rows.append({"stage": stage, "reason": group["reason"], "finding": row})
+    for stage in ("collection", "stage1", "stage2"):
+        state = manifest["stages"][stage]["status"]
+        if state in {"pending", "deferred"}:
+            continue
+        if state == "failed":
+            # Never copy arbitrary exception messages (local paths, URLs) into public notes.
+            failure = manifest["failure"]
+            rows.append({"stage": stage, "finding": {
+                "reason": "stage_failed", "type": failure["type"],
+                "message_sha256": sha256(failure["message"].encode()).hexdigest(),
+            }})
+        if stage == "collection":
+            continue
+        changes_path, reviews_path = (run / stage / name for name in ("changes.json", "reviews.json"))
+        if changes_path.exists() or state != "failed":
+            for row in load(changes_path)["items"]:
+                rows.append({"stage": stage, "finding": row})
+        if reviews_path.exists() or state != "failed":
+            for group in load(reviews_path)["groups"]:
+                for row in group["findings" if stage == "stage1" else "items"]:
+                    rows.append({"stage": stage, "reason": group["reason"], "finding": row})
     return rows
+
+
+def finding_history(collection, final, extra=()):
+    """Follow identical dated inputs across live attempts and replays, not just the last clean run."""
+    required = {p.resolve() for p in (collection, final, *extra)}
+    paths = required | {f.parent for root in {collection.resolve().parent, final.resolve().parent}
+                        for f in root.glob("*/manifest.json") if not f.parent.is_symlink()}
+    service_date = load(collection / "manifest.json")["configuration"]["service_date"]
+    expected = {name: digest(collection / "sources" / name) for name in SOURCES}
+    runs = {}
+    for path in sorted(paths):
+        m = load(path / "manifest.json")
+        # Also retain a failed map collection with the exact preceding three
+        # snapshots. It contributes a failure only, never a release input.
+        partial = (m.get("stages", {}).get("collection", {}).get("status") == "failed"
+                   and not (path / "sources" / SOURCES[-1]).exists())
+        names = SOURCES[:-1] if partial else SOURCES
+        if not (m.get("pipeline_mode") == "full"
+                and m["configuration"]["service_date"] == service_date
+                and (partial or m["stages"]["collection"]["status"] == "complete")
+                and all((path / "sources" / n).is_file() and digest(path / "sources" / n) == expected[n]
+                        for n in names)):
+            require(path not in required, f"Finding run does not match collection: {path.name}")
+            continue
+        run_id = m["run_id"]
+        require(re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9._-]{0,127}", run_id), "Invalid finding run ID")
+        require(m["status"] in {"complete", "review_required", "failed"}, f"Unfinished run: {run_id}")
+        require(run_id not in runs, f"Duplicate finding run: {run_id}")
+        runs[run_id] = findings(path)
+    unique = {}
+    for run_id in sorted(runs):
+        for row in runs[run_id]:
+            key = json.dumps(row, sort_keys=True, ensure_ascii=False)
+            origins = unique.setdefault(key, {**row, "run_ids": []})["run_ids"]
+            if run_id not in origins:
+                origins.append(run_id)
+    return sorted(runs), list(unique.values())
 
 
 def review_keys(base, rows):
@@ -167,7 +256,7 @@ def review_keys(base, rows):
     ]
 
 
-def prepare(v, run, base, collection):
+def prepare(v, run, base, collection, finding_runs=()):
     root = Path("changesets") / v
     manifest = load(run / "manifest.json")
     require(
@@ -182,6 +271,7 @@ def prepare(v, run, base, collection):
     source = run / "sources"
     audit = audit_status(Path.cwd())
     require(audit["status"] == "valid", "Pending audit decision")
+    check_exit_review_approvals(audit)
     base = git("rev-parse", "--verify", base + "^{commit}").decode().strip()
     previous = prior(base)
     require(not previous or version(v) > version(previous), "Version must increase")
@@ -200,7 +290,7 @@ def prepare(v, run, base, collection):
         "Final run must replay the reviewed live inputs",
     )
     geometry = approved_geometry(source, manifest["configuration"]["service_date"], audit)
-    rows = findings(collection)
+    history, rows = finding_history(collection, run, finding_runs)
     root.mkdir(parents=True, exist_ok=False)
     write(root / "findings.json", rows)
     for name in SOURCES:
@@ -217,6 +307,7 @@ def prepare(v, run, base, collection):
             "service_date": manifest["configuration"]["service_date"],
             "ledger_head": audit["ledger_head"],
             "collection_run": live["run_id"],
+            "finding_runs": history,
             "findings_sha256": digest(root / "findings.json"),
             "sources": {n: digest(source / n) for n in SOURCES},
             "products": {**{n: digest(run / n) for n in PRODUCTS}, GEOMETRY_PRODUCT: sha256(geometry).hexdigest()},
@@ -251,7 +342,16 @@ def notes(root, m):
         digest(root / "findings.json") == m["findings_sha256"],
         "Original findings changed",
     )
-    keys = review_keys(m["base"], load(root / "findings.json"))
+    rows = load(root / "findings.json")
+    if "finding_runs" in m:
+        runs = m["finding_runs"]
+        require(runs == sorted(set(runs)) and {m["collection_run"], m["run_id"]} <= set(runs),
+                "Incomplete run history")
+        for row in rows:
+            origins = row.get("run_ids", [])
+            require(origins and origins == sorted(set(origins)) and set(origins) <= set(runs),
+                    "Missing or unknown finding origin")
+    keys = review_keys(m["base"], rows)
     require(
         set(r["explanations"]) == set(keys),
         "Review identities differ from baseline diff",
@@ -285,11 +385,16 @@ def notes(root, m):
             f"{key}: cite the applicable new sign-off in the explanation",
         )
     evidence = prose(r["evidence"])
-    decisions = [
-        f"{e['event_id']} / {e['decision_id']}: {e['note']}"
-        for e in events
-        if e["event_id"] in signoffs
-    ]
+    decisions = []
+    for event in events:
+        if event["event_id"] not in signoffs:
+            continue
+        identity = event["decision_id"]
+        # Replacement events are recorded against the superseded ID. Name
+        # both sides in the new format; keep prior releases byte-reproducible.
+        if "finding_runs" in m and event.get("operation") == "replace":
+            identity += f" → {event['related_decision_id']}"
+        decisions.append(f"{event['event_id']} / {identity}: {event['note']}")
     return "\n".join(
         [
             f"# Dataset {m['version']}",
@@ -336,6 +441,7 @@ def verify(v, out=None):
         status["status"] == "valid" and status["ledger_head"] == m["ledger_head"],
         "Audit head mismatch or pending decisions",
     )
+    check_exit_review_approvals(status)
     expected = {
         "candidate.json",
         "review.json",
@@ -480,6 +586,8 @@ def main():
         p.add_argument("version")
         if cmd == "prepare":
             p.add_argument("--collection", type=Path, required=True)
+            p.add_argument("--finding-run", type=Path, action="append", default=[],
+                           help="Additional matching evidence outside the collection/replay runs directories")
             p.add_argument("--run-dir", type=Path, required=True)
             p.add_argument("--base", default="HEAD")
         if cmd == "verify":
@@ -493,7 +601,7 @@ def main():
     v = args.version
     version(v)
     if args.cmd == "prepare":
-        return prepare(v, args.run_dir, args.base, args.collection)
+        return prepare(v, args.run_dir, args.base, args.collection, args.finding_run)
     root = Path("changesets") / v
     if args.cmd == "notes":
         (root / "changes.md").write_text(notes(root, load(root / "candidate.json")))

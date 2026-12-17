@@ -7,6 +7,7 @@ import re
 from typing import Any
 
 from .contracts import ContractError, fail, require_fields
+from .landmarks import apply_reviews, validate_cell
 from .sources.lta_bus_stops import BusStop, select_required_bus_stops
 from .sources.lta_gtfs import match_catalog_stations
 from .sources.sgwiki_parser import rail_scopes
@@ -82,6 +83,8 @@ def _validate_entry(value: object, context: str) -> dict[str, object]:
     expected = set(ENTRY_FIELDS)
     if "exit_status" in value:
         expected.add("exit_status")
+    if "landmark_cell" in value:
+        expected.add("landmark_cell")
     row = require_fields(value, expected, context)
     labels = _string_list(row["labels"], f"{context}.labels", nonempty=True)
     if not all(LABEL.fullmatch(label) for label in labels):
@@ -100,6 +103,8 @@ def _validate_entry(value: object, context: str) -> dict[str, object]:
         type(item) is str for item in row["row_verbatim"]
     ):
         fail(f"{context}.row_verbatim", "expected string array")
+    if "landmark_cell" in row:
+        validate_cell(row, context)
     for key in ("has_uninterpreted_icon", "destination_missing"):
         if type(row[key]) is not bool:
             fail(f"{context}.{key}", "expected boolean")
@@ -431,6 +436,32 @@ def _apply_nearby_landmarks(station, source, exits, acceptance):
         _append_unique(matches[0]["destinations"], landmark)
 
 
+def _apply_exit_reviews(station_id, codes, source, exits, lift_rules, destination_rules):
+    """Keep literal source rows intact and reject stale or ambiguous reviews."""
+    for exit_record in exits:
+        key = f"{station_id}/{exit_record['id']}"
+        lift = lift_rules.pop(key, None)
+        destination = destination_rules.pop(key, None)
+        for kind, rule in (("lift access", lift), ("destination", destination)):
+            if rule is None:
+                continue
+            if (codes != rule["codes"] or source["page_id"] != rule["page_id"]
+                    or source["revision_id"] != rule["revision_id"]
+                    or [r["row_verbatim"] for r in exit_record["source_rows"]] != [rule["row_verbatim"]]):
+                fail(key, f"reviewed {kind} source changed")
+            if exit_record["operating_status"] != "not_stated":
+                fail(key, f"reviewed {kind} conflicts with exit status")
+        if destination:
+            if exit_record["destinations"] != [destination["from_destination"]]:
+                fail(key, "reviewed destination no longer matches the single parsed destination")
+            exit_record["destinations"] = [destination["to_destination"]]
+        if lift:
+            access = exit_record["accessibility"]
+            if access["status"] != "not_classified" or access["uninterpreted_source_icon"]:
+                fail(key, "reviewed lift access conflicts with exit icon")
+            access.update(status="accessible", evidence=list(lift["evidence"]))
+
+
 def _apply_review_acceptance(
     *,
     station: str,
@@ -506,6 +537,13 @@ def build_full_stage1(
 
     stations: list[dict[str, object]] = []
     review_items: list[dict[str, object]] = []
+    remaining_rules = dict(decisions.landmark_reviews)
+    lift_rules = dict(decisions.lift_access_reviews)
+    destination_rules = dict(decisions.destination_reviews)
+    # Old normalized snapshots contain no HTML boundaries. Never guess from their final column.
+    has_landmarks = bool(remaining_rules) or any(
+        "landmark_cell" in entry for record in source_records for entry in record["source"]["entries"]
+    )
     for source_record in source_records:
         name = str(source_record["name"])
         codes = source_record["codes"]
@@ -529,11 +567,13 @@ def build_full_stage1(
             }
             for item in identity["exits"]
         ]
+        entries_by_exit = {}
         for entry_index, entry in enumerate(source["entries"]):
             _validate_entry(entry, f"{name}.source.entries[{entry_index}]")
             scopes = _scopes(entry["scopes"], f"{name}.source.entries[{entry_index}].scopes")
             for label in entry["labels"]:
                 target = _match_entry_exit(exits, label=label, scopes=scopes, station=name)
+                entries_by_exit.setdefault(target["id"], []).append(entry)
                 _append_unique(target["destinations"], entry["destination_verbatim"])
                 target["source_rows"].append({
                     "table": entry["table"],
@@ -577,6 +617,7 @@ def build_full_stage1(
                     "grammar": hours["grammar"],
                 })
 
+        _apply_exit_reviews(station_slug(name), codes, source, exits, lift_rules, destination_rules)
         raw_bus_by_code = {
             row["bus_stop_code"]: row for row in source["bus_connections"]["rows"]
         }
@@ -709,6 +750,11 @@ def build_full_stage1(
             reviews=reviews,
             decisions=decisions,
         )
+        if has_landmarks:
+            reviews.extend(apply_reviews(
+                station_slug(name), codes, source, exits, entries_by_exit, remaining_rules,
+                decisions.review_acceptances.get(name, {}).get("nearby_landmarks"),
+            ))
         contracts_applied = list(identity["contracts_applied"])
         if connection_contract_record is not None:
             contracts_applied.append(connection_contract_record)
@@ -747,6 +793,14 @@ def build_full_stage1(
             "reviews": reviews,
         })
 
+    for kind, unused in (("lift_access_reviews", lift_rules), ("destination_reviews", destination_rules)):
+        if unused:
+            fail(kind, f"reviewed exits missing: {sorted(unused)}")
+    for key, rule in sorted(remaining_rules.items()):
+        station_id, exit_id = key.split("/")
+        review_items.append({"station_id": station_id, "station_name": station_id,
+                             "exit_id": exit_id, "severity": "WARNING",
+                             "reason": "landmark_exit_removed", "previous": rule})
     review_groups = _group_review_items(review_items)
     summary = {
         "station_count": len(stations),
@@ -805,6 +859,7 @@ def build_full_stage1(
         "status": "review_required" if review_items else "complete",
         "publication_allowed": not review_items,
         "gtfs": {
+            **({"network_fingerprint": gtfs_inventory["network_fingerprint"]} if "network_fingerprint" in gtfs_inventory else {}),
             "service_date": gtfs_inventory["service_date"],
             "source_zip_sha256": gtfs_inventory["source_zip_sha256"],
             "active_station_record_count": gtfs_inventory["active_station_count"],

@@ -1,0 +1,608 @@
+{
+  "baseline_comparison": {
+    "changed_fields_by_station": {
+      "bus_links": 17,
+      "excluded_bus_links": 1,
+      "exits": 184,
+      "gtfs_matches": 17,
+      "layout_supplements": 34,
+      "station_connections": 1
+    },
+    "changes": {
+      "sgwiki_revision_changed": 72,
+      "station_semantics_changed": 184
+    },
+    "severity": "WARNING"
+  },
+  "changes": {
+    "bugis/MRT:E": [
+      "not_accessible",
+      "accessible"
+    ],
+    "bukit-panjang/44739": [
+      "not linked at this station",
+      "LRT:A"
+    ],
+    "bukit-panjang/45009": [
+      "LRT:A + LRT:B",
+      "LRT:A + LRT:D"
+    ],
+    "clementi/17171": [
+      {
+        "BusStopCode": "17171",
+        "Description": "Clementi Stn Exit A/Mall",
+        "Latitude": 1.315334,
+        "Longitude": 103.764861,
+        "RoadName": "C'wealth Ave West"
+      },
+      {
+        "BusStopCode": "17171",
+        "Description": "Clementi Stn Exit A/Mall",
+        "Latitude": 1.315024,
+        "Longitude": 103.765031,
+        "RoadName": "C'wealth Ave West"
+      }
+    ],
+    "layar/67471": [
+      {
+        "BusStopCode": "67471",
+        "Description": "Layar Stn Exit B",
+        "Latitude": 1.39218567915754,
+        "Longitude": 103.88018144124133,
+        "RoadName": "Sengkang West Ave"
+      },
+      {
+        "BusStopCode": "67471",
+        "Description": "Layar Stn Exit B",
+        "Latitude": 1.392223,
+        "Longitude": 103.88005,
+        "RoadName": "Sengkang West Ave"
+      }
+    ]
+  },
+  "collection": "20261215T122138Z-landmarks-recollect",
+  "hashes": {
+    "config/stage1-approved-baseline.json": "477d9dd00a8f4a4d504a3cc93cb922e891a0c74f578c5f7d11c0122df0be0a9d",
+    "config/stage1-reviewed-decisions.json": "8008739061e7440518cfaf3515be19fc702ba0e78be201821fb35b4b11f219cb",
+    "reports/2026-12-15-landmark-first-pass.json": "e1546e31878c08702e969f02f7d0aac9161fe6120727af4f72bcc05ad353aad3",
+    "runs/20261215-stage1-proposal/candidate/config/stage1-reviewed-decisions.json": "b48eb844c22a710f27e2945bfa2316479f3a135aa9506de86c8b71acf94b5295",
+    "runs/20261215T122138Z-landmarks-recollect/sources/lta-bus-stops/snapshot.json": "1c6d6cfa949618111ff4d8e0374d431526b81d95df826ecf0f15ca433ff08ea5",
+    "runs/20261215T122138Z-landmarks-recollect/sources/lta-gtfs/active-stations.json": "0fa6ac1a45d95936735c54efab2b0975f7bd1fe0127df0c9cc3b5935b88cae2d",
+    "runs/20261215T122138Z-landmarks-recollect/sources/sgwiki/snapshot.json": "e4f22b003f66b04a423797b431c7aab839a15ec85a7b08acb0c158031c750077",
+    "runs/20261215T141250Z-stage1-before-landmarks/stage1/reviews.json": "ecab2f669e64ecc528fdce2102036958be205e55cc33110bc374414dcc606c5f",
+    "runs/20261215T141250Z-stage1-candidate/stage1/changes.json": "9b9faa351d06027e43707961f6b06502a2eb5f10ac9d3ea4d5e6f6eab2507dca",
+    "runs/20261215T141250Z-stage1-candidate/stage1/reviews.json": "2e157f7a992ff5ec8e3c79c40db6bf28703e5a885b1fe559537ba9dfbaf599de",
+    "runs/20261215T141250Z-stage1-candidate/stage1/stations.json": "a0dfb6c743a4d237cb33bd456896eeb195f4c042c26ad2957959c81fd2d3d14d"
+  },
+  "kind": "stage1_candidate_review",
+  "landmark_reviews": "Use the exact 378 proposals in reports/2026-12-15-landmark-first-pass.json. 597 new exit-name associations and four previously covered at Tanjong Pagar D.",
+  "lift_access_reviews": {
+    "bugis/MRT:E": {
+      "codes": [
+        "EW12",
+        "DT14"
+      ],
+      "evidence": [
+        "SBS Transit, Bugis DT14, Lifts (retrieved 2026-12-15): Lifts are available at Exits D and E, serving Concourse to Street level. Lift is also available from Concourse to Platform level.",
+        "https://www.sbstransit.com.sg/Service/TrainInformation?TrainLine=DTL&Station=BGS"
+      ],
+      "page_id": 175,
+      "revision_id": 42728,
+      "row_verbatim": [
+        "DTL",
+        "E DUO (Basement 1)",
+        ""
+      ]
+    }
+  },
+  "limitations": [
+    "SgWiki supplies bus exit letters without system. LRT scope is inferred, not an exclusive route claim. No direction, accessible walking route or live lift status is inferred.",
+    "Retain the 2026-11-24 decision on Tanjong Pagar D. Do not carry removed Outram Park POIs forward. No blanket suppression of the source-backed POI at exit 8.",
+    "The changes cover Stage 1 only. No Stage 2 pins, Stage 3 geometry or publication authorization."
+  ],
+  "original_failed_runs": [
+    "20261215T121639Z-landmarks-live",
+    "20261215T122138Z-landmarks-recollect"
+  ],
+  "prior_version": "2026.11.24.1",
+  "publication_allowed": false,
+  "repeat_replay": "20261215T141402Z-stage1-repeat",
+  "replay_before_landmark_batch": "20261215T141250Z-stage1-before-landmarks",
+  "replay_with_draft": "20261215T141250Z-stage1-candidate",
+  "retrieved_on": "2026-12-15",
+  "source_checks": [
+    {
+      "new": 42346,
+      "old": 36376,
+      "other_source_changes": [
+        "bus_connections",
+        "layout"
+      ],
+      "proposed_value": {
+        "codes": [
+          "DT1",
+          "BP6"
+        ],
+        "evidence": [
+          "SgWiki Bukit Panjang station revision 42346; the superscripts are disruption notes, not exit identifiers.",
+          "SBS Transit DT1 station map: the BPLRT has distinct exits A and D near Hillion and Bukit Panjang Bus Interchange.",
+          "Preserve the other five November mappings and two exclusions from the October 2026 review."
+        ],
+        "excluded": [
+          {
+            "bus_stop_code": "44259",
+            "reason": "Human-reviewed decision to exclude this SgWiki bus link"
+          },
+          {
+            "bus_stop_code": "44909",
+            "reason": "Human-reviewed decision to exclude this SgWiki bus link"
+          }
+        ],
+        "expected_exit_ids": [
+          "LRT:A",
+          "LRT:B",
+          "LRT:C",
+          "LRT:D",
+          "MRT:A1",
+          "MRT:A2",
+          "MRT:B",
+          "MRT:C",
+          "MRT:D"
+        ],
+        "mappings": [
+          {
+            "bus_stop_code": "45009",
+            "evidence": [
+              "SgWiki 42346, bus row 2: A/D. The LRT exits are on the interchange side. Inference: LRT A and D, not exclusive access. SBS lists the interchange at MRT D as well."
+            ],
+            "exit_ids": [
+              "LRT:A",
+              "LRT:D"
+            ]
+          },
+          {
+            "bus_stop_code": "44029",
+            "evidence": [
+              "Human-reviewed decision: the nearby stop serves both close DTL exits A1 and A2"
+            ],
+            "exit_ids": [
+              "MRT:A1",
+              "MRT:A2"
+            ]
+          },
+          {
+            "bus_stop_code": "44021",
+            "evidence": [
+              "Fandom identifies B as a Bukit Panjang MRT exit"
+            ],
+            "exit_ids": [
+              "MRT:B"
+            ]
+          },
+          {
+            "bus_stop_code": "44251",
+            "evidence": [
+              "Human-reviewed decision: SgWiki C refers to DTL Exit C"
+            ],
+            "exit_ids": [
+              "MRT:C"
+            ]
+          },
+          {
+            "bus_stop_code": "44031",
+            "evidence": [
+              "Human-reviewed decision: SgWiki A refers to BPLRT Exit A"
+            ],
+            "exit_ids": [
+              "LRT:A"
+            ]
+          },
+          {
+            "bus_stop_code": "44859",
+            "evidence": [
+              "Human-reviewed decision: SgWiki A refers to BPLRT Exit A"
+            ],
+            "exit_ids": [
+              "LRT:A"
+            ]
+          },
+          {
+            "bus_stop_code": "44739",
+            "evidence": [
+              "SgWiki 42346, bus row 8: Blk 180, Jelebu Road, A. LRT A is the literal A on the Petir Road side; the MRT exits are A1/A2. LRT scope is an inference."
+            ],
+            "exit_ids": [
+              "LRT:A"
+            ]
+          }
+        ],
+        "page_id": 342,
+        "revision_id": 42346,
+        "source_bus_links": [
+          {
+            "bus_stop_code": "45009",
+            "exit_labels": [
+              "A",
+              "D"
+            ],
+            "stop_verbatim": "45009 Bt Panjang Int 2 Petir Rd"
+          },
+          {
+            "bus_stop_code": "44029",
+            "exit_labels": [
+              "A"
+            ],
+            "stop_verbatim": "44029 Bt Panjang Stn Exit A/LRT 1 Upp Bt Timah Rd"
+          },
+          {
+            "bus_stop_code": "44021",
+            "exit_labels": [
+              "B"
+            ],
+            "stop_verbatim": "44021 Bt Panjang Stn Exit B Upp Bt Timah Rd"
+          },
+          {
+            "bus_stop_code": "44251",
+            "exit_labels": [
+              "C"
+            ],
+            "stop_verbatim": "44251 Bt Panjang Stn/Blk 604 Bt Panjang Rd"
+          },
+          {
+            "bus_stop_code": "44031",
+            "exit_labels": [
+              "A"
+            ],
+            "stop_verbatim": "44031 Aft Bt Panjang Stn Upp Bt Timah Rd"
+          },
+          {
+            "bus_stop_code": "44259",
+            "exit_labels": [
+              "A"
+            ],
+            "stop_verbatim": "44259 Blk 183 Bt Panjang Rd"
+          },
+          {
+            "bus_stop_code": "44739",
+            "exit_labels": [
+              "A"
+            ],
+            "stop_verbatim": "44739 Blk 180 2 Jelebu Rd"
+          },
+          {
+            "bus_stop_code": "44909",
+            "exit_labels": [
+              "A"
+            ],
+            "stop_verbatim": "44909 Blk 184 Bt Panjang Rd"
+          },
+          {
+            "bus_stop_code": "44859",
+            "exit_labels": [
+              "A"
+            ],
+            "stop_verbatim": "44859 Opp Bt Panjang Stn Petir Rd"
+          }
+        ],
+        "station": "Bukit Panjang"
+      },
+      "rule": "/bus_exit_overrides/0",
+      "station": "Bukit Panjang"
+    },
+    {
+      "new": 42677,
+      "old": 39894,
+      "other_source_changes": [],
+      "proposed_value": {
+        "codes": [
+          "NS9",
+          "TE2"
+        ],
+        "connections": [
+          {
+            "bus_stop_code": "46009",
+            "kind": "bus_interchange",
+            "name": "Woodlands Bus Interchange",
+            "relationship": "inside_station_complex"
+          }
+        ],
+        "evidence": [
+          "SgWiki Woodlands station revision 42677 lists bus stop 46009 without an exit label",
+          "The same revision's Layout table identifies Woodlands Interchange (WBI) at B1 within the station complex",
+          "Human-reviewed decision: retain the interchange connection without inventing an exit"
+        ],
+        "page_id": 99,
+        "revision_id": 42677,
+        "source_bus_connections": [
+          {
+            "bus_stop_code": "46009",
+            "row": 2,
+            "service_verbatim": "161 168 169 178 187 856 858 900 901 901M 902 903 903M 904 911 912 913 913M 960 960e 962 963 963e 964 966 969",
+            "stop_verbatim": "46009 Woodlands Int 1 W'lands Sq"
+          }
+        ],
+        "station": "Woodlands"
+      },
+      "rule": "/station_connection_contracts/0",
+      "station": "Woodlands"
+    },
+    {
+      "new": 42684,
+      "old": 41909,
+      "other_source_changes": [],
+      "proposed_value": {
+        "codes": [
+          "NS16",
+          "CR11"
+        ],
+        "evidence": [
+          "Revision 42684 explicitly marks MRT Exit D (Ang Mo Kio Town Garden) closed. No alternative exit is stated.",
+          "Owner confirmed the exit closure and, following a recent visit, accepted separate NSL C and D platform records preserving the L2 C/D group and its no-train-service heading."
+        ],
+        "findings": [
+          {
+            "count": 1,
+            "reason": "exit_status_requires_review"
+          },
+          {
+            "count": 1,
+            "reason": "combined_platform_label"
+          }
+        ],
+        "page_id": 111,
+        "revision_id": 42684,
+        "station": "Ang Mo Kio"
+      },
+      "rule": "/review_acceptances/0",
+      "station": "Ang Mo Kio"
+    },
+    {
+      "new": 42346,
+      "old": 36376,
+      "other_source_changes": [
+        "bus_connections",
+        "layout"
+      ],
+      "proposed_value": {
+        "codes": [
+          "DT1",
+          "BP6"
+        ],
+        "evidence": [
+          "Human-reviewed decision: the BPLRT concourse is legitimately represented on both M and L1",
+          "SgWiki Bukit Panjang station revision 42346 identifies BPLRT Concourse rows on M and L1"
+        ],
+        "findings": [
+          {
+            "count": 1,
+            "reason": "platform_with_multiple_concourse_levels"
+          }
+        ],
+        "page_id": 342,
+        "revision_id": 42346,
+        "station": "Bukit Panjang"
+      },
+      "rule": "/review_acceptances/1",
+      "station": "Bukit Panjang"
+    },
+    {
+      "new": 42673,
+      "old": 39978,
+      "other_source_changes": [],
+      "proposed_value": {
+        "codes": [
+          "NS4",
+          "JS1",
+          "BP1"
+        ],
+        "evidence": [
+          "MRT Exit D remains source-reported closed. Revision 42673 states no alternative exits; do not carry forward A/C/E.",
+          "Human-reviewed decision: split source platform groups 1/3 and 2/4 into individual records while preserving source_group_label",
+          "Pinned to SgWiki Choa Chu Kang station revision 42673"
+        ],
+        "findings": [
+          {
+            "count": 1,
+            "reason": "exit_status_requires_review"
+          },
+          {
+            "count": 2,
+            "reason": "combined_platform_label"
+          }
+        ],
+        "page_id": 109,
+        "revision_id": 42673,
+        "station": "Choa Chu Kang"
+      },
+      "rule": "/review_acceptances/2",
+      "station": "Choa Chu Kang"
+    },
+    {
+      "new": 42690,
+      "old": 41955,
+      "other_source_changes": [],
+      "proposed_value": {
+        "codes": [
+          "NS24",
+          "NE6",
+          "CC1"
+        ],
+        "evidence": [
+          "SgWiki lists separate Exits E and G for The Atrium@Orchard, and separate Exits F and G for Macdonald House",
+          "mrt-data-v2 operator comparison: SBS and SMRT each list one physical Exit G for Dhoby Ghaut",
+          "Human-reviewed interpretation: MRT:E, MRT:F and MRT:G are three separate physical exit identities",
+          "Deterministic rule: de-duplicate only the repeated MRT:G identity; keep MRT:E and MRT:F separate and attach both destination rows to MRT:G",
+          "Human-reviewed decision: accept the NEL scope cell's trailing rowspan, pinned to revision 42690"
+        ],
+        "findings": [
+          {
+            "count": 1,
+            "reason": "repeated_exit_identity_in_source_table"
+          },
+          {
+            "count": 1,
+            "reason": "repeated_exit_evidence_merged"
+          },
+          {
+            "count": 1,
+            "reason": "line_scope_rowspan_overruns_table"
+          }
+        ],
+        "page_id": 119,
+        "revision_id": 42690,
+        "station": "Dhoby Ghaut"
+      },
+      "rule": "/review_acceptances/4",
+      "station": "Dhoby Ghaut"
+    },
+    {
+      "new": 42670,
+      "old": 36254,
+      "other_source_changes": [],
+      "proposed_value": {
+        "codes": [
+          "NS1",
+          "EW24",
+          "JE5"
+        ],
+        "evidence": [
+          "Human-reviewed decision: split source platform groups B/C and D/E into individual records while preserving source_group_label",
+          "Pinned to SgWiki Jurong East station revision 42670"
+        ],
+        "findings": [
+          {
+            "count": 2,
+            "reason": "combined_platform_label"
+          }
+        ],
+        "page_id": 106,
+        "revision_id": 42670,
+        "station": "Jurong East"
+      },
+      "rule": "/review_acceptances/5",
+      "station": "Jurong East"
+    },
+    {
+      "new": 42689,
+      "old": 33850,
+      "other_source_changes": [],
+      "proposed_value": {
+        "codes": [
+          "NS22",
+          "TE14"
+        ],
+        "evidence": [
+          "Human-reviewed decision: accept the NSL scope cell's trailing rowspan",
+          "Pinned to SgWiki Orchard station revision 42689"
+        ],
+        "findings": [
+          {
+            "count": 1,
+            "reason": "line_scope_rowspan_overruns_table"
+          }
+        ],
+        "page_id": 117,
+        "revision_id": 42689,
+        "station": "Orchard"
+      },
+      "rule": "/review_acceptances/6",
+      "station": "Orchard"
+    },
+    {
+      "new": 42658,
+      "old": 36647,
+      "other_source_changes": [
+        "entries"
+      ],
+      "proposed_value": {
+        "codes": [
+          "EW16",
+          "NE3",
+          "TE17"
+        ],
+        "evidence": [
+          "Human-reviewed decision: accept the source table's trailing floor rowspan",
+          "Pinned to SgWiki Outram Park station revision 42658"
+        ],
+        "findings": [
+          {
+            "count": 1,
+            "reason": "layout_floor_rowspan_overruns_table"
+          }
+        ],
+        "page_id": 178,
+        "revision_id": 42658,
+        "station": "Outram Park"
+      },
+      "rule": "/review_acceptances/7",
+      "station": "Outram Park"
+    }
+  ],
+  "source_evidence": [
+    {
+      "locator_and_scope": "Lifts: concourse to street via D and E, and platform to concourse. Supports accessible at E, not real-time availability.",
+      "publisher_and_title": "SBS Transit, Bugis DT14",
+      "retained_file": "runs/20261215-stage1-proposal/operator-evidence/bgs.html",
+      "sha256": "5aa5364eaca206bc27706382c53a215ee4490f6b2658daa9b608a314f56e8f44",
+      "url": "https://www.sbstransit.com.sg/Service/TrainInformation?TrainLine=DTL&Station=BGS"
+    },
+    {
+      "locator_and_scope": "Station map BKP-18-01, BP6 and Hillion: LRT A and D are on the interchange side. The DTL Exits section lists the bus interchange at MRT D, too.",
+      "publisher_and_title": "SBS Transit, Bukit Panjang DT1",
+      "retained_file": "runs/20261215-stage1-proposal/operator-evidence/bkp.html",
+      "sha256": "3c1b890c8c8ac8ed045757f6212934179c150a8febc70a036e3efbc147c7db31",
+      "url": "https://www.sbstransit.com.sg/Service/TrainInformation?TrainLine=DTL&Station=BKP"
+    },
+    {
+      "locator_and_scope": "Exit A lists Bukit Panjang Bus Interchange. Hash is for the retained text capture, not HTML.",
+      "publisher_and_title": "SMRT Journey, Bukit Panjang",
+      "retained_file": "runs/20261215-stage1-proposal/operator-evidence/smrt-bukit-panjang.json",
+      "sha256": "b14480dd9245011f4079b29404f111b13b5966de35d523a91351c14401bc8ee2",
+      "url": "https://journey.smrt.com.sg/journey/station_info/bukit-panjang/exits/"
+    },
+    {
+      "locator_and_scope": "Bus Stop table, interchange: A/C under LRT, A1/A2 under DTL. This differs from the primary A/D row. The bridging row is 44731, not 44739.",
+      "publisher_and_title": "Land Transport Guru, Bukit Panjang MRT/LRT Station",
+      "retained_file": "runs/20261215-stage1-proposal/operator-evidence/ltg-bp.html",
+      "sha256": "98ed6764622aed729cd0b4052fc3283d1bb194cd966f078989b38151ea9cbf4b",
+      "url": "https://landtransportguru.net/bukit-panjang-station/"
+    },
+    {
+      "locator_and_scope": "Bus rows 2 and 8 give A/D and A without system. Exit rows list MRT A1/A2 and D, and LRT A and D. Superscript 2 concerns BPLRT disruption service only.",
+      "publisher_and_title": "SgWiki, Bukit Panjang 42346",
+      "retained_file": "runs/20261215T122138Z-landmarks-recollect/sources/sgwiki/rendered/025-bukit-panjang.html",
+      "sha256": "2ec395b6d1c5a7a0020c4b7a67024eb05f64578398c9ce063239b42732c40558",
+      "url": "https://sgwiki.miraheze.org/index.php?oldid=42346"
+    },
+    {
+      "locator_and_scope": "Exit table rows 2–7: exits 1–7 have blank nearby cells. Exits 6 and 7 name Singapore General Hospital directly. Row 8 still lists Pearl’s Hill City Park.",
+      "publisher_and_title": "SgWiki, Outram Park 42658",
+      "retained_file": "runs/20261215T122138Z-landmarks-recollect/sources/sgwiki/rendered/114-outram-park.html",
+      "sha256": "1e70c4169ab646a793100f7a6d5bdb1ee445a83ef0ddcb85cea384b10ac775f7",
+      "url": "https://sgwiki.miraheze.org/index.php?oldid=42658"
+    },
+    {
+      "locator_and_scope": "Exit row 6: E DUO (Basement 1), no longer crossed. Not by itself proof of access.",
+      "publisher_and_title": "SgWiki, Bugis 42728",
+      "retained_file": "runs/20261215T122138Z-landmarks-recollect/sources/sgwiki/rendered/022-bugis.html",
+      "sha256": "db32c716d2ccfa98fd565f0a498b586aada1f2f4f8212e8db0c33062c56ef399",
+      "url": "https://sgwiki.miraheze.org/index.php?oldid=42728"
+    }
+  ],
+  "source_revisions": {
+    "Ang Mo Kio": "https://sgwiki.miraheze.org/index.php?oldid=42684",
+    "Bugis": "https://sgwiki.miraheze.org/index.php?oldid=42728",
+    "Bukit Panjang": "https://sgwiki.miraheze.org/index.php?oldid=42346",
+    "Choa Chu Kang": "https://sgwiki.miraheze.org/index.php?oldid=42673",
+    "Dhoby Ghaut": "https://sgwiki.miraheze.org/index.php?oldid=42690",
+    "Jurong East": "https://sgwiki.miraheze.org/index.php?oldid=42670",
+    "Orchard": "https://sgwiki.miraheze.org/index.php?oldid=42689",
+    "Outram Park": "https://sgwiki.miraheze.org/index.php?oldid=42658",
+    "Woodlands": "https://sgwiki.miraheze.org/index.php?oldid=42677"
+  },
+  "stage1_findings_after": 0,
+  "stage1_findings_before": 378,
+  "stage1_output_verified_byte_identical": true,
+  "stage2": "Failed: 131 stale guards, 89 unresolved coordinates. Stage 2 has not been approved.",
+  "status": "draft_for_human_review"
+}

@@ -221,7 +221,7 @@ def build_parser() -> argparse.ArgumentParser:
         help="New immutable preview directory; an existing directory is never reused.",
     )
     network_preview.add_argument("--replay-reviewed-osm", action="store_true",
-                                 help="Use retained October 2026 OSM responses instead of live collection.")
+                                 help="Replay the current comparison baseline's retained OSM responses instead of collecting live.")
     network_preview.add_argument("--json", action="store_true")
     network_preview.set_defaults(handler=_build_network_preview_command)
 

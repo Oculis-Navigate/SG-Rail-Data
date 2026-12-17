@@ -1,0 +1,19 @@
+{
+  "authorization": "approve. next stage 2",
+  "question": "Confirm approval of Stage 1, including the landmark batch and replacement baseline?",
+  "scope": "Stage 1 only. The request to proceed to Stage 2 is not approval of any coordinate change, Stage 2 baseline, Stage 3 geometry or publication.",
+  "review": "audit/evidence/2026-12-15-stage1-review.json",
+  "candidate_run": "20261215T141250Z-stage1-candidate",
+  "repeated_run": "20261215T141402Z-stage1-repeat",
+  "approved_targets": {
+    "D-053": {
+      "path": "config/stage1-reviewed-decisions.json",
+      "sha256": "b48eb844c22a710f27e2945bfa2316479f3a135aa9506de86c8b71acf94b5295"
+    },
+    "D-054": {
+      "replaces": "D-050",
+      "path": "config/stage1-approved-baseline.json",
+      "sha256": "a0dfb6c743a4d237cb33bd456896eeb195f4c042c26ad2957959c81fd2d3d14d"
+    }
+  }
+}

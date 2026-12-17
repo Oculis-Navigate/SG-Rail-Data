@@ -1,0 +1,82 @@
+{
+  "change_type": "coordinate_update",
+  "evidence": [
+    {
+      "description": "Exact selection, competing references, original findings and isolated replay",
+      "path": "audit/evidence/2026-12-16-outram-park-2.json",
+      "sha256": "f1777bf5f66c516224a34b027410c30f9167ff9ee30f0c3f319f52635fc5f0de"
+    }
+  ],
+  "id": "D-058",
+  "kind": "audit_decision",
+  "limitations": [
+    "Selection for eventual baseline inclusion only. No change to D-051, approval of other markers, publication or Stage 3 authorization."
+  ],
+  "reason": "Keep SgWiki feature 12, 35.583 m from the November OneMap point. The owner chose December after review of the conflicting LTA and OSM comparisons.",
+  "schema_version": 2,
+  "source_revisions": [
+    "Outram Park page 178, 36647 → 42658, exit 2, feature 12"
+  ],
+  "targets": [
+    {
+      "after": {
+        "coordinate_source": {
+          "kind": "sgwiki_kartographer",
+          "page_id": 178,
+          "revision_id": 42658,
+          "source_feature_index": 12,
+          "url": "https://sgwiki.miraheze.org/w/api.php?action=query&prop=mapdata&revids=42658&mpdgroups=_2db8a5fa1ed195da40dd32f2fcd41d028eb82bc9&mpdparser=legacy&format=json&formatversion=2"
+        },
+        "coordinate_status": "resolved",
+        "coordinates": [
+          103.83922,
+          1.28153
+        ],
+        "id": "MRT:2",
+        "label": "2",
+        "scopes": [
+          "MRT"
+        ]
+      },
+      "after_sha256": "c59b675b638517e84f50f35101853c765599ebf50a2d3e38f5b959f6470f9a36",
+      "before": {
+        "coordinate_source": {
+          "building": "OUTRAM PARK MRT STATION EXIT 2",
+          "candidate_id": "MRT:1",
+          "candidate_scope": "MRT",
+          "imported_at": "2026-10-05T06:47:28.983887+00:00",
+          "kind": "trusted_onemap_baseline",
+          "legacy_candidate_bundle_sha256": "cccac719c2a641e15df739aa943c1d3260d00d6d48ee09d6ed487b17faf66c0d",
+          "legacy_stage2_sha256": "a0213cf2801cdcf6b3164cabe034956df025ef7fc1a423ea68101b56e1f64383",
+          "original_exit_id": "MRT:2",
+          "page_id": 178,
+          "query_scope": "MRT",
+          "response_files": [
+            {
+              "fetched_at": "2026-10-01T06:50:32.290636+00:00",
+              "file": "sources/outram-park/onemap-mrt/page-1.json",
+              "sha256": "0f37360c6bbbd9693ac23697ee46a6ca6389fa5e06e322f70eb32762c6d01049"
+            }
+          ],
+          "revision_id": 36647,
+          "trust_class": "trusted_onemap_import"
+        },
+        "coordinate_status": "resolved",
+        "coordinates": [
+          103.8389348373492,
+          1.281675345841593
+        ],
+        "id": "MRT:2",
+        "label": "2",
+        "scopes": [
+          "MRT"
+        ]
+      },
+      "before_sha256": "4d0c87fa6487107e3d1c706c8ce53ef12ca9ec45ca0b73fe2419b6d3539d1e3e",
+      "identity": "outram-park:MRT:2",
+      "path": "config/stage2-approved-baseline.json",
+      "pointer": "/stations/114/exits/1"
+    }
+  ],
+  "title": "Select the December Outram Park MRT:2 marker"
+}

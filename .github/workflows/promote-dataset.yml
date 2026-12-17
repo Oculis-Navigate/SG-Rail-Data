@@ -57,6 +57,16 @@ jobs:
             test -z "$releases"
           fi
           tag="data-v$VERSION"
+          # Keep the complete verified log as an asset. Bound the API body
+          # before creating the immutable tag, even for large reviews.
+          notes="$RUNNER_TEMP/assets/changes.md"
+          if (( $(wc -c < "$notes") > 120000 )); then
+            notes="$RUNNER_TEMP/release-summary.md"
+            jq -er '.summary' "changesets/$VERSION/review.json" > "$notes"
+            printf '\n[Full reviewed change log](%s/%s/releases/download/%s/changes.md)\n' \
+              "$GITHUB_SERVER_URL" "$GITHUB_REPOSITORY" "$tag" >> "$notes"
+          fi
+          test "$(wc -c < "$notes")" -le 120000
           # Ref creation fails if this version already exists; never move a tag.
           gh api "repos/$GITHUB_REPOSITORY/git/refs" -f ref="refs/tags/$tag" -f sha="$GITHUB_SHA"
-          gh release create "$tag" "$RUNNER_TEMP/assets/"* --repo "$GITHUB_REPOSITORY" --verify-tag --latest --title "Dataset $VERSION" --notes-file "changesets/$VERSION/changes.md"
+          gh release create "$tag" "$RUNNER_TEMP/assets/"* --repo "$GITHUB_REPOSITORY" --verify-tag --latest --title "Dataset $VERSION" --notes-file "$notes"

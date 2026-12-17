@@ -12,10 +12,13 @@ The initial 25 decision groups cover 354 configured intervention records: 20
 Stage 1 rules and 334 coordinate entries (28 reviewed pins, 266 trusted OneMap
 points, 38 accepted LTA/OSM points and two agent-selected OneMap conflict
 points). D-026 clarifies the Dhoby Ghaut interpretation without adding an
-intervention record. D-027 approves the checked-in Stage 2 baseline. D-028
-approves the checked-in rail geometry as a comparison baseline only. Of 52 decisions, 43 are currently approved, four are retired and five are replaced.
+intervention record. Of 63 decisions, 45 are currently approved, five are retired and 13 are replaced.
 
 ## Current sign-off status
+
+[17 December](signoffs/2026-12-17.md) · [Review and remaining passenger checks](../reports/2026-12-17-december-review.md): the [owner’s batch instruction](evidence/2026-12-17-authorization.json) covers the selected coordinates, 19 track revisions, comparison baselines and the physical asset for the 15 December inventory. D-056, D-061 and D-062 are the current comparison baselines. Only D-063 authorizes packaging the generated physical track file. No preview, deployment or unresolved passenger guidance change is authorized by these decisions.
+
+## Earlier approvals
 
 The project owner approved Cantonment MRT Exits 1–4, Keppel MRT Exits 1–3 and
 Prince Edward Road MRT Exits 1–2 on 6 October 2026. The owner also confirmed
@@ -58,16 +61,16 @@ baseline. That approval does not authorize a Stage 3 production release.
 | D-025 | S-025 | Select Farrer Park MRT:E OneMap candidate | 1 | Prior delegated selection |
 | D-026 | S-031 | Clarify Dhoby Ghaut repeated Exit G evidence | 0 | Direct human sign-off |
 | D-027 | S-033 | Approve the initial Stage 2 coordinate baseline | 1 baseline | Direct human sign-off |
-| D-028 | S-035 / S-079 | Approve the geometry comparison baseline; revalidate all [184 catalog stations and 186 mapped GTFS points](evidence/2026-11-24-stage3-station-baseline-verification.json) with the November inputs | 1 baseline | Direct human sign-off |
+| D-028 | S-035 / S-079 → S-112 | Initial geometry; [November revalidation](evidence/2026-11-24-stage3-station-baseline-verification.json) | 1 baseline | Replaced by D-062 |
 | D-029 | S-037 | Migrate station-code display order | 1 migration | Direct human sign-off |
 | D-030 | S-039 | Ang Mo Kio MRT:D closed at revision 39808; no stated alternative | 1 revised rule | Direct human sign-off |
 | D-031 | S-044 | Choa Chu Kang MRT:D remains closed at revision 39978; removed advice to use A/C/E | 1 revised rule | Direct human sign-off |
 | D-032 | S-046 | Dhoby Ghaut: renew D-026 interpretation for revision 41817; replaced by D-048 | 1 revised guard | Direct human sign-off |
 | D-048 | S-081 | Dhoby Ghaut: renew Stage 1 finding acceptance only at revision 41955 | 1 revised guard | Direct human sign-off |
 | D-049 | S-083 | Dhoby Ghaut: keep OneMap coordinates A–G and renew their Stage 2 revision guards to 41955 | 7 guards | Direct human sign-off |
-| D-050 | S-085 | Replace D-040: 24 November Stage 1 comparison baseline, including four new rail diagrams | 184 stations | Direct human sign-off |
-| D-051 | S-087 | Replace D-046: 24 November Stage 2 comparison baseline, source revisions only | 614 unchanged exit positions | Direct human sign-off |
-| D-052 | S-089 | Authorize publication of the exact physical-track GeoJSON for the 24 November inventory; not a timetable or a GitHub deployment | 283 ways | Direct human sign-off |
+| D-050 | S-085 → S-093 | 24 November Stage 1 comparison baseline, replaced by D-054 | 184 stations | Replaced |
+| D-051 | S-087 → S-110 | 24 November Stage 2 comparison baseline | 614 unchanged exit positions | Replaced by D-061 |
+| D-052 | S-089 → S-114 | Physical-track GeoJSON for the 24 November inventory | 283 ways | Replaced by D-063 |
 | D-033 | S-048 | Tanjong Pagar MRT:D: include nearby landmarks from revision 41616; Exit E review remains open | 1 exit | Direct human sign-off |
 | D-034 | S-050 | Renew Paya Lebar C/D heading and Woodlands station connection to stop 46009 | 2 revised guards | Direct human sign-off |
 | D-035 | S-052 | Show exit closures without diversions; accept Tanjong Pagar E closure at revision 41616 | Global display policy, 1 revised guard | Direct human sign-off |
@@ -76,13 +79,24 @@ baseline. That approval does not authorize a Stage 3 production release.
 | D-040 | S-062 | Promote the reviewed Stage 1 comparison baseline; no Stage 2 coordinate approval | 184 stations, 614 exits | Direct human sign-off |
 | D-041 | S-064 | Accept exact Stage 2 candidate moves, including disclosed City Hall overlap; no baseline promotion | 13 exits | Direct human sign-off |
 | D-042 | S-066 | Renew Bayfront A at the unchanged OneMap point | 1 exit | Direct human sign-off |
-| D-043 | S-068 / S-069 | Select and apply the retained manual candidate for Kent Ridge E | 1 exit | Direct human sign-off |
+| D-043 | S-068 / S-069 → S-099 | Kent Ridge E manual candidate, carried forward unchanged in D-057 | 1 exit | Replaced |
 | D-044 | S-071 | Renew 79 OneMap and 5 supplemental guards; disregard only the exact City Hall E/F/G unmatched markers at revision 41804 | 84 guards, 3 markers | Direct human sign-off |
-| D-045 | S-073 | Retire superseded OneMap fallbacks for the 13 accepted map positions | 13 exits | Direct human sign-off |
+| D-045 | S-073 → S-107 | Prior OneMap file; its removals still hold under D-060 | 13 exits | Retired |
 | D-046 | S-076 | Promote verified Stage 2 baseline after retiring D-027 at S-075 | 614 exits | Direct human sign-off |
 | D-047 | S-078 | Keep D-028 geometry for the November GTFS physical-continuity comparison only | 1 exact DTL way override, 427 pairs checked | Direct human sign-off |
 | D-038 | S-058 | Tanjong Pagar MRT:D: display Skywaters Residences and MAS Building; retain raw POI cell | 1 exit | Direct human sign-off |
 | D-037 | S-056 | Ang Mo Kio: retain Exit D closure and accept L2 NSL platform group C/D at revision 41909 | 1 revised rule | Direct human sign-off |
+| D-053 | S-092 → S-095 | December Stage 1 rules, carried forward unchanged in D-055 | 378 landmark reviews, 1 lift review, 9 rule updates | Replaced |
+| D-054 | S-093 → S-097 | [15 December Stage 1 baseline](evidence/2026-12-15-stage1-authorization.json), before Bugis D/G correction | 184 stations, 614 exits | Replaced |
+| D-055 | S-095 | Keep D-053 and restore November Bugis D (Tan Quee Lan Street) and G (Guoco Midtown II) at revision 42728 | 2 destination rules | Direct human sign-off |
+| D-056 | S-097 | D-054 with only the two Bugis destination changes and updated rule digest | 2 exits | Direct human sign-off |
+| D-057 | S-099 / S-100 → S-104 | [Keep November Bugis D/G positions](evidence/2026-12-16-bugis-d-g.json) | 2 overrides | Replaced by D-059 |
+| D-058 | S-102 | [Select December Outram Park MRT:2](evidence/2026-12-16-outram-park-2.json), SgWiki 42658 feature 12, over the November OneMap position. No baseline promotion | 1 exit | Direct human sign-off |
+| D-059 | S-104 / S-105 | Carry forward D-057, add Bugis E/F and Kent Ridge D overrides, renew guards including Kent Ridge E | 3 new overrides, 11 guards | Direct human sign-off |
+| D-060 | S-108 | [Trusted OneMap and supplemental inputs](evidence/2026-12-17-stage2-selection.json); retire competing records | 79 guards, 41 retirements | Direct human sign-off |
+| D-061 | S-110 | December Stage 2 comparison including Outram Park 2 | 614 exits, 41 moves | Direct human sign-off |
+| D-062 | S-112 | [December comparison only](evidence/2026-12-17-stage3-geometry.json) | 19 changed, 264 unchanged ways | Direct human sign-off |
+| D-063 | S-114 | [Physical-track asset](evidence/2026-12-17-stage3-release.json) for the 15 December inventory | 283 ways | Direct human sign-off |
 
 ## Evidence and limitations
 
@@ -93,7 +107,7 @@ baseline. That approval does not authorize a Stage 3 production release.
 - Expo A and Farrer Park E remain agent evidence selections under delegated authority. The app could not be opened; saved source evidence was used.
 - Source reports are historical evidence, not newly fetched verification. The revision-adjusted offline replay is not eligible for live baseline approval.
 - D-027 used saved source snapshots. It approves the comparison baseline and does not claim survey-grade coordinate precision.
-- D-028 binds the geometry baseline to LTA GTFS service date 2026-10-05 and the reviewed OSM state. The retained evidence discloses one OSM node edit after review and preserves the earlier reviewed node version. Approval is for future comparison only; connectivity, service-pattern matching and production release remain pending.
+- D-028 binds the geometry baseline to LTA GTFS service date 2026-10-05 and the reviewed OSM state. The retained evidence discloses one OSM node edit after review and preserves the earlier reviewed node version. D-028 was for comparison only. D-062 has physical continuity evidence for all 427 pairs; it does not certify directional service.
 
 ## Validate before committing
 
