@@ -170,13 +170,13 @@ uv run python -m http.server 8765 \
 ```
 
 Open `http://127.0.0.1:8765`. The page shows OSM physical rail ways selected
-for lines active in the LTA GTFS service snapshot. Enable **Station-to-station chords** to compare the curved geometry with the station sequence. The November Yishun–Braddell display override draws the four intermediate stations for one pattern without changing its GTFS scheduled stops or the physical continuity evidence.
+for lines active in the LTA GTFS service snapshot. Enable **Station-to-station chords** to compare the curved geometry with the station sequence. The November and December Yishun–Braddell display override draws the four intermediate stations for one pattern without changing its GTFS scheduled stops or the physical continuity evidence.
 
 This command is a source-review prototype, not Stage 3 release production. Its
 manifest always sets `publication_allowed` to `false`. It retains each OSM
 relation response, source hash, version and timestamp, compares the candidate
 with `config/stage3-approved-geometry-baseline.geojson`, and writes
-`changes.json`. `continuity.json` checks consecutive GTFS pairs against physical paths using actual OSM node IDs on a single passenger relation, with relation IDs, stop order and intermediate stops in the evidence. Reverse-order evidence verifies physical track only, not a directional service. In October replay mode the single documented DTL way change is overridden by its D-028 geometry; the raw change is retained in the manifest and hash drift blocks the override. The release workflow never publishes the preview; it separately generates and hash-checks the approved physical-track asset under `config/stage3-release.json`. See the
+`changes.json`. `continuity.json` checks consecutive GTFS pairs against physical paths using actual OSM node IDs on a single passenger relation, with relation IDs, stop order and intermediate stops in the evidence. Reverse-order evidence verifies physical track only, not a directional service. `--replay-reviewed-osm` selects the archive for the checked-in comparison baseline. D-062 replays the December mirror discovery and 26 main API responses without an override. Only the historical D-028 replay restores the single documented October DTL way; its manifest retains the raw change. The release workflow never publishes the preview; it separately generates and hash-checks the approved physical-track asset under `config/stage3-release.json`. See the
 [maintenance plan](docs/maintenance-plan.md#network-geometry-preview) for the
 checks required before promotion.
 

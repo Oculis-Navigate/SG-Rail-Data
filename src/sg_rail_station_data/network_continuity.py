@@ -4,10 +4,15 @@ from math import cos, hypot, radians
 
 from .storage import read_json
 
-TAMPINES_EWL = {
-    ('EWL', 7124682660, '11885e12578782ee729e628944f2e2edb937f83ed7d1323a9dd6a4df6b3cb4c5'),
-    ('EWL', 7124682661, 'b119df62cbe6cd28b9fa098035ddd5179a8d6d6630e43e7222929286c58f8d08'),
-}
+MATCH_RADIUS_METRES = 250
+
+
+def line_point(station, line):
+    # Older preview networks only carried the parent point. Never reuse a
+    # different line's point when the new per-line data is present.
+    if 'line_coordinates' not in station:
+        return station['coordinates']
+    return station['line_coordinates'][line]
 
 
 def _connected(graph, start, end, stops):
@@ -27,13 +32,17 @@ def _connected(graph, start, end, stops):
 
 
 def check_continuity(network, manifest, source_dir):
-    stations = {s['stop_id']: s for s in network['stations']}
+    stations = defaultdict(list)
+    for station in network['stations']:
+        for line in station['line_ids']:
+            stations[line, station['name'].casefold()].append((station['stop_id'], line_point(station, line)))
     wanted = defaultdict(set)
     for p in network['patterns']:
         ids = p['station_stop_ids']
         for a, b in zip(ids, ids[1:]):
             wanted[p['line_id'], a, b].add(p['id'])
     matches = defaultdict(list)
+    stop_reviews = []
     for response in manifest['responses']:
         data = read_json(source_dir / response['file'])
         elements = {(v['type'], v['id']): v for v in data['elements']}
@@ -60,16 +69,15 @@ def check_continuity(network, manifest, source_dir):
             v = elements['node', node]
             name = v.get('tags', {}).get('name:en') or v.get('tags', {}).get('name', '')
             name = name.partition(' - ')[0].casefold()
-            # The retained GTFS parent DT32 is at the Downtown Line side of
-            # Tampines. Use the two exact EWL stop nodes, not a wider radius
-            # for every interchange. Invalidate on any source revision.
-            tampines = (network['gtfs_zip_sha256'] == '7a4f56076869e1c71d4019d34b23cec90fe0137d1a729967c66bfc8c18793d7f'
-                        and (line, node, response['sha256']) in TAMPINES_EWL)
-            candidates = [s['stop_id'] for s in stations.values() if line in s['line_ids']
-                          and s['name'].casefold() == name and
-                          ((tampines and s['stop_id'] == 'DT32' and 'EW2' in s['codes']) or
-                           111195 * hypot((s['coordinates'][0] - v['lon']) * cos(radians(v['lat'])),
-                                         s['coordinates'][1] - v['lat']) <= 250)]
+            candidates = [stop_id for stop_id, (lon, lat) in stations[line, name]
+                          if 111195 * hypot((lon - v['lon']) * cos(radians(v['lat'])),
+                                            lat - v['lat']) <= MATCH_RADIUS_METRES]
+            # Another direction can prove every physical pair even when this
+            # particular stop was not matched. Keep that finding independently.
+            if len(candidates) != 1:
+                stop_reviews.append(dict(line_id=line, relation_id=relation['id'], node_id=node,
+                                         name=name, candidates=sorted(candidates),
+                                         reason='ambiguous_stop' if candidates else 'unmatched_stop'))
             mapped.append(candidates[0] if len(candidates) == 1 else None)
         stop_set = set(stops)
         links = [_connected(graph, a, b, stop_set) for a, b in zip(stops, stops[1:])]
@@ -88,4 +96,4 @@ def check_continuity(network, manifest, source_dir):
             for k, patterns in sorted(wanted.items())]
     return dict(schema_version=1, kind='physical_station_pair_continuity', pair_count=len(rows),
                 review_count=sum(not row['evidence'] for row in rows), pairs=rows,
-                publication_allowed=False)
+                stop_review_count=len(stop_reviews), stop_reviews=stop_reviews, publication_allowed=False)

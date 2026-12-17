@@ -391,6 +391,15 @@ def run_pipeline(
                     change_count=changes["count"],
                 )
 
+                if not build.dataset["publication_allowed"]:
+                    # Coordinate resolution requires complete Stage 1 identities. Keep the
+                    # review items instead of masking them with a Stage 2 contract error.
+                    run.set_stage("stage2", "deferred", "Resolve Stage 1 review items first.")
+                    logger.warning("pipeline.completed", "Review Stage 1 before resolving coordinates.",
+                                   data_release_created=False)
+                    run.require_review()
+                    return _result(run)
+
                 active_stage = "stage2"
                 if progress is not None:
                     progress("Stage 2", 0, 1, "resolving exit coordinates")

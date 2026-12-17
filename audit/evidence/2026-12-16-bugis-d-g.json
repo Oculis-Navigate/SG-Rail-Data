@@ -1,0 +1,221 @@
+{
+  "approved_pair": {
+    "bugis/MRT:D": {
+      "candidate_feature_index": 108,
+      "prior_destination": "Tan Quee Lan Street",
+      "rejected_destination": "Guoco Midtown II",
+      "rejected_marker_lon_lat": [
+        103.85702,
+        1.29884
+      ],
+      "retained_point_lon_lat": [
+        103.8568881761164,
+        1.299081126105537
+      ],
+      "source": "onemap",
+      "source_row": {
+        "label_cell_verbatim": "D Guoco Midtown II",
+        "row": 5,
+        "row_verbatim": [
+          "DTL",
+          "D Guoco Midtown II",
+          ""
+        ],
+        "table": 1
+      }
+    },
+    "bugis/MRT:G": {
+      "candidate_feature_index": 113,
+      "prior_destination": "Guoco Midtown II",
+      "rejected_destination": "Guoco Midtown (Basement 1)",
+      "rejected_marker_lon_lat": [
+        103.85696,
+        1.29909
+      ],
+      "retained_point_lon_lat": [
+        103.8570204,
+        1.2988371
+      ],
+      "source": "osm",
+      "source_row": {
+        "label_cell_verbatim": "G Guoco Midtown (Basement 1)",
+        "row": 8,
+        "row_verbatim": [
+          "DTL",
+          "G Guoco Midtown (Basement 1)",
+          ""
+        ],
+        "table": 1
+      }
+    }
+  },
+  "authorization": "looks good. lets stick to the old nov ones then",
+  "collection": "20261215T122138Z-landmarks-recollect",
+  "comparison": "D-050 and D-051, data-v2026.11.24.1. Current inputs: D-053, D-054 and D-043.",
+  "evidence_checked_2026_12_16": [
+    {
+      "hash_key": "diff",
+      "observation": "Guoco Midtown II changed from G to D when the map was added. No physical renumbering inferred.",
+      "source": "SgWiki, Bugis station, revision 37288 → 42384 (2 December), rows D and G. Map markers retained through 42728, features 10 and 13.",
+      "url": "https://sgwiki.miraheze.org/w/index.php?diff=42384&oldid=37288"
+    },
+    {
+      "observation": "1:00 shows D at the escalator and G ahead. 1:11 shows G at Guoco Midtown II. Frame hashes: v-5q0-yk-NXsc-60.jpg and -71.jpg.",
+      "source": "Teh C Gao Siew Dai, Bugis to Promenade walkthrough, October 2026",
+      "url": "https://www.youtube.com/watch?v=5q0-yk-NXsc&t=60s"
+    },
+    {
+      "observation": "5:40 D at escalator, 5:50 G by Guoco Midtown II / Midtown Modern. Frame hashes: v-aSfXcuP5C2M-340.jpg and -350.jpg.",
+      "source": "WanderWalk Tour, Bugis to Funan, filmed 12 October 2026 per description",
+      "url": "https://www.youtube.com/watch?v=aSfXcuP5C2M&t=340s"
+    },
+    {
+      "observation": "Adds G at the Midtown Modern connection. Node 13415193362 v1 (G) and 3973548847 v4 (D), 2025-12-29T08:25:03Z. Hashes: osmchange, osmG, osmD.",
+      "source": "OpenStreetMap contributors, changeset 176563974, 29 December 2025",
+      "url": "https://www.openstreetmap.org/changeset/176563974"
+    }
+  ],
+  "external_checks_2026_12_15": {
+    "MRT:D": {
+      "lta": {
+        "new_m": 30.201,
+        "old_m": 0.374,
+        "point": [
+          103.85689065486714,
+          1.2990788488867298
+        ],
+        "record": {
+          "EXIT_CODE": "Exit D",
+          "FMEL_UPD_D": "20251202172807",
+          "INC_CRC": "1AC0E726E51FF630",
+          "OBJECTID": 25077,
+          "STATION_NA": "BUGIS MRT STATION"
+        },
+        "url": "https://data.gov.sg/datasets/d_b39d3a0871985372d7e1637193335da5/view"
+      },
+      "marker": {
+        "coordinates": [
+          103.85702,
+          1.29884
+        ],
+        "destination_verbatim": "Guoco Midtown II",
+        "feature_index": 10,
+        "label": "D",
+        "title": "[Exit-D]Exit D"
+      },
+      "marker_url": "https://sgwiki.miraheze.org/w/api.php?action=query&prop=mapdata&revids=42728&mpdgroups=_0140377b30530e22f407f21fa11377e94722fd21&mpdparser=legacy&format=json&formatversion=2",
+      "osm": {
+        "file": "osm-bugis",
+        "name": null,
+        "new_m": 25.527,
+        "node": "3973548847",
+        "old_m": 12.639,
+        "point": [
+          103.8570012,
+          1.2990688
+        ],
+        "ref": "D",
+        "timestamp": "2025-12-29T08:25:03Z",
+        "url": "https://www.openstreetmap.org/node/3973548847/history/4",
+        "version": 4
+      }
+    },
+    "MRT:G": {
+      "lta": {
+        "new_m": 19.052,
+        "old_m": 14.269,
+        "point": [
+          103.8570674271026,
+          1.298956504761158
+        ],
+        "record": {
+          "EXIT_CODE": "Exit G",
+          "FMEL_UPD_D": "20261016110420",
+          "INC_CRC": "4E3E7666A9035690",
+          "OBJECTID": 24766,
+          "STATION_NA": "BUGIS MRT STATION"
+        },
+        "url": "https://data.gov.sg/datasets/d_b39d3a0871985372d7e1637193335da5/view"
+      },
+      "marker": {
+        "coordinates": [
+          103.85696,
+          1.29909
+        ],
+        "destination_verbatim": "Guoco Midtown",
+        "feature_index": 13,
+        "label": "G",
+        "title": "[Exit-G]Exit G"
+      },
+      "marker_url": "https://sgwiki.miraheze.org/w/api.php?action=query&prop=mapdata&revids=42728&mpdgroups=_0140377b30530e22f407f21fa11377e94722fd21&mpdparser=legacy&format=json&formatversion=2",
+      "osm": {
+        "file": "osm-bugis",
+        "name": null,
+        "new_m": 28.912,
+        "node": "13415193362",
+        "old_m": 0.0,
+        "point": [
+          103.8570204,
+          1.2988371
+        ],
+        "ref": "G",
+        "timestamp": "2025-12-29T08:25:03Z",
+        "url": "https://www.openstreetmap.org/node/13415193362/history/1",
+        "version": 1
+      }
+    }
+  },
+  "isolated_replays": [
+    "20261216T104836Z-bugis-candidate",
+    "20261216T104836Z-bugis-check"
+  ],
+  "kind": "bugis_november_pair_selection",
+  "limitations": [
+    "The signs predate the source change. They identify destinations, not survey points or a date of any physical change.",
+    "The frozen candidate feature indices are zero-based. OneMap D and OSM G were checked against D-051. The conflicting markers remain in the original inputs.",
+    "All unrelated Stage 2 findings remain open. The isolated check has 129 stale guards, 89 unresolved positions and 45 coordinate shifts. No Stage 2 baseline or release authorization."
+  ],
+  "local_reference_hashes": {
+    "diff": "281773f9725df948d8d29bc3c2cb86ceacf1b78c0437d8950bfdf9c52b77dfea",
+    "osmD": "78a130fbdb89ad322e584b84d5ea27abe3158e94d80ae1e7a4d25489ac72f4db",
+    "osmG": "ed390dd3510200fe23a5475a9f58be8200bb6e63275ea0e1debbb17fdcf1510b",
+    "osmchange": "381c7d76588fe2d6541c121d3a2ef24cd372b102657d6dfd6783293d4313a0ea",
+    "revs": "38e7c1454f287cc85438e2153fc9ada7a963cf218586b9b3b0255e231e75eb3b",
+    "v-5q0-yk-NXsc-60.jpg": "8dec694f823b5dec3e3d723781e5415c46274cc079c9acd9628132e99c102896",
+    "v-5q0-yk-NXsc-71.jpg": "03467851ba17d7f2772379bd5c37514fda616131f6c5900b35e3113cbf58bff3",
+    "v-aSfXcuP5C2M-340.jpg": "9e7ebef304baad0e222f58abc9abb3c71a1c4acc9210c4423b9b03e83bcfb2fd",
+    "v-aSfXcuP5C2M-350.jpg": "c63af5c9d3fa47f8ef7759d0f39bdee4ebaee5ac2f329ea32e83710d396d5753"
+  },
+  "lta_dataset": {
+    "sha256": "7a57cb14cf7c621203938e944f99b41891284e5e67876c43d9f8f3ee3aa88ee6",
+    "url": "https://data.gov.sg/datasets/d_b39d3a0871985372d7e1637193335da5/view"
+  },
+  "originals_and_sources_sha256": {
+    "audit/evidence/coordinate-candidates-v1.geojson": "cccac719c2a641e15df739aa943c1d3260d00d6d48ee09d6ed487b17faf66c0d",
+    "config/stage1-approved-baseline.json": "a0dfb6c743a4d237cb33bd456896eeb195f4c042c26ad2957959c81fd2d3d14d",
+    "config/stage1-reviewed-decisions.json": "b48eb844c22a710f27e2945bfa2316479f3a135aa9506de86c8b71acf94b5295",
+    "config/stage2-approved-baseline.json": "4e7bdc08aa4e934a5f6e584aa5b3cc8bdb7fc9e350a8bbac9885787e5907e0ca",
+    "config/stage2-coordinate-ledger.json": "5701000a152c19874c9d4b9e207ae34db51c50a0e34d2476476a47c78f19eb95",
+    "config/stage2-reviewed-coordinates.geojson": "9a726356ea886c1ab0a1edfb313e5b12df3600e69a683f05bb249dfc2e5b7c56",
+    "reports/2026-12-15-stage2-first-pass.json": "2d39750e9b91bdd6e697030c622848639b57038e7b5508cd98788f89984612dd",
+    "runs/20261215T122138Z-landmarks-recollect/sources/sgwiki-mapdata/snapshot.json": "a20b58e9bf990ce5f0ef2ea3264460f893c6ed91148b8edc02bf14c9874c6bee",
+    "runs/20261215T122138Z-landmarks-recollect/sources/sgwiki/snapshot.json": "e4f22b003f66b04a423797b431c7aab839a15ec85a7b08acb0c158031c750077",
+    "runs/20261215T142323Z-stage1-approved/stage2/changes.json": "dba2c662306ec41282d181633ca942c04ebda0bf2716cb67fe1565b11650c916",
+    "runs/20261215T142323Z-stage1-approved/stage2/reviews.json": "07721db04200008c8e825a5d86e95d68592b76fa861199e25905e704988b5728",
+    "runs/20261216T104836Z-bugis-check/stage2/changes.json": "4f9ab27da76fdbcbe7b47cd1616d607b2c441b1aebdda24b15c63fd85dc66d3f",
+    "runs/20261216T104836Z-bugis-check/stage2/reviews.json": "f8cc25cec8dd8b95b0dd8ddc458a3ccb9c8d378ad5d3349095db6dfb0cc29fd0",
+    "runs/20261216T104836Z-bugis-check/stage2/stations.json": "06335fa677beaab9356a138d25df8fa8b4e2eda7d2516d44d8565dd49e6a8faf"
+  },
+  "page_id": 175,
+  "pre_intervention_replay": "20261215T142323Z-stage1-approved",
+  "recommendation": "Keep November's D/G coordinates and reopen the two Stage 1 destination labels for correction.",
+  "review_date": "2026-12-16",
+  "revision_id": 42728,
+  "scope": "November values for Bugis MRT:D and MRT:G only. D-055 and D-056 implement those two destination corrections; D-057 changes how the existing coordinates are selected. No wider Stage 2 decision or publication.",
+  "target_files_sha256": {
+    "config/stage1-approved-baseline.json": "ca06728e7c28ebf03d8d949fd87d751654896c78ba675d913ac4b044784c6a7e",
+    "config/stage1-reviewed-decisions.json": "e35e7309c5315b39e55deac4b30acf01bff211c7c1e1bc5e784d3d0f8c7f71d6",
+    "config/stage2-coordinate-ledger.json": "68008ee964ffd2a86ffe4194536660cda522a37f70acbbf8e4b4104017d8a527",
+    "config/stage2-reviewed-coordinates.geojson": "d86947ca45692e30076fc43d1f10a0c93dceaa56ad7eabe31fa8025c285030ca"
+  }
+}

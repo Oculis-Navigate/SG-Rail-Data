@@ -31,6 +31,19 @@ class DatasetReleaseTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, 'inventory/service date'):
             dataset.approved_geometry(Path('.'), '2000-01-01', {'effective_states': {'approved': [release['decision_id']]}})
 
+    def test_stage3_release_also_requires_a_current_baseline_decision(self):
+        release = dataset.load(dataset.GEOMETRY_RELEASE)
+        status = {"effective_states": {"approved": [release["decision_id"]]}}
+        with patch.object(dataset, "digest", side_effect=[release["inventory_sha256"], release["baseline_sha256"]]):
+            with self.assertRaisesRegex(ValueError, "comparison baseline approval"):
+                dataset.approved_geometry(Path("."), release["service_date"], status)
+
+    def test_december_notes_identify_both_sides_of_geometry_replacements(self):
+        root = Path("changesets/2026.12.17.1")
+        notes = (root / "changes.md").read_text()
+        self.assertIn("S-112 / D-028 → D-062:", notes)
+        self.assertIn("S-114 / D-052 → D-063:", notes)
+
     def test_review_and_gate(self):
         with tempfile.TemporaryDirectory() as tmp, chdir(tmp):
 

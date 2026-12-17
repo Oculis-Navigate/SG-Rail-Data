@@ -20,6 +20,7 @@ from zipfile import BadZipFile, ZipFile
 
 from .. import __version__
 from ..contracts import ContractError
+from ..rail_network import fingerprint_archive, fingerprint_valid
 from ..station_catalog import STATION_CODE, StationCatalog, station_key
 from ..storage import OutputExistsError, atomic_write_bytes, atomic_write_json
 
@@ -267,8 +268,11 @@ def _validate_normalized_feed_information(value, service_date, context):
     )
 
 
-def active_inventory(zip_bytes, service_date):
-    """Return stations served by at least one scheduled trip on service_date."""
+def active_inventory(zip_bytes, service_date, *, include_network_fingerprint=False):
+    """Return date-specific active stations; optionally include independent physical fingerprint.
+
+    Retained historical inventories replay without the new optional field.
+    """
     require(type(zip_bytes) is bytes and 0 < len(zip_bytes) <= MAX_ZIP_BYTES,
             "GTFS ZIP is empty or oversized")
     try:
@@ -355,7 +359,13 @@ def active_inventory(zip_bytes, service_date):
                        "child_stop_ids": sorted(station_children[station_id]),
                        "route_ids": route_ids, "route_names": route_names})
     require(result, "No active GTFS stations were derived")
-    return {"schema_version": 1, "status": "complete", "kind": "lta_gtfs_active_train_stations",
+    network = {}
+    if include_network_fingerprint:
+        try:
+            network["network_fingerprint"] = fingerprint_archive(zip_bytes)
+        except ValueError as error:
+            raise GtfsSourceError(str(error)) from error
+    return {**network, "schema_version": 1, "status": "complete", "kind": "lta_gtfs_active_train_stations",
             "service_date": service_date.isoformat(), "source_zip_sha256": digest(zip_bytes),
             "feed_info": feed_information,
             "active_service_count": len(active_services), "active_trip_count": len(active_trips),
@@ -366,7 +376,8 @@ def match_stage1_stations(stage1, inventory):
     """Map every active LTA GTFS station to exactly one SgWiki semantic station."""
     fields(inventory, {"schema_version", "status", "kind", "service_date", "feed_info",
                        "source_zip_sha256", "active_service_count", "active_trip_count",
-                       "active_station_count", "stations"}, "GTFS active inventory")
+                       "active_station_count", "stations"} | ({"network_fingerprint"} if isinstance(inventory, dict) and "network_fingerprint" in inventory else set()), "GTFS active inventory")
+    require("network_fingerprint" not in inventory or fingerprint_valid(inventory["network_fingerprint"]), "GTFS network fingerprint invalid")
     require(inventory["schema_version"] == 1 and inventory["status"] == "complete"
             and inventory["kind"] == "lta_gtfs_active_train_stations",
             "Unsupported/incomplete GTFS active inventory")
@@ -722,7 +733,7 @@ def collect_lta_gtfs(
         prefix="download",
     )
     zip_path = atomic_write_bytes(root / "GTFSScheduleTrain.zip", download.body)
-    inventory = active_inventory(download.body, service_date)
+    inventory = active_inventory(download.body, service_date, include_network_fingerprint=True)
     snapshot_path = atomic_write_json(root / "active-stations.json", inventory)
     manifest_path = atomic_write_json(root / "collection.json", {
         "schema_version": 1,
@@ -749,7 +760,8 @@ def match_catalog_stations(
     fields(inventory, {
         "schema_version", "status", "kind", "service_date", "source_zip_sha256", "feed_info",
         "active_service_count", "active_trip_count", "active_station_count", "stations",
-    }, "GTFS active inventory")
+    } | ({"network_fingerprint"} if isinstance(inventory, dict) and "network_fingerprint" in inventory else set()), "GTFS active inventory")
+    require("network_fingerprint" not in inventory or fingerprint_valid(inventory["network_fingerprint"]), "GTFS network fingerprint invalid")
     require(
         inventory["schema_version"] == 1
         and inventory["status"] == "complete"

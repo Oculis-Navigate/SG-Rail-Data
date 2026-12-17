@@ -1,0 +1,24 @@
+{
+  "approved_manifest": {
+    "asset_sha256": "4846cb018cae742c88fd02beabd65fbd72e3a297cb4b13282d45eed46454dd43",
+    "baseline_sha256": "33edd8a9374897db4d1d57fa006ec64741aea67120a502f7fef6487b5aeddc0c",
+    "decision_id": "D-063",
+    "inventory_sha256": "0fa6ac1a45d95936735c54efab2b0975f7bd1fe0127df0c9cc3b5935b88cae2d",
+    "publication_allowed": true,
+    "scope": "Physical passenger track geometry only; no timetable or routing claims.",
+    "service_date": "2026-12-15"
+  },
+  "authorization_reference": "audit/evidence/2026-12-17-authorization.json#authorization",
+  "comparison_only": true,
+  "repeat_preview_sha256": {
+    "changes.json": "cc9356f89e3e977afcb39da07a90f2a8f3d28e48dac807ff98d730aaa0df37d2",
+    "continuity.json": "4086f6532ae5b7f4331eb14f5784fe5854cc3332085ec03c8348bac3f3aaf484",
+    "coverage.json": "b1acd10248669d43155c683e1450d8847b855cc3a7d353b0db3f2ebd13d0a68b",
+    "preview-data.js": "b8b1a0e99440fec5bd6e5326284d8435dc152d899836d727ac56184de4ed37c1",
+    "rail-lines.geojson": "e9e2d29c946a3fda0e293922518d7c47754dadae135a7b765bc9783d532d60dd",
+    "rail-network.json": "ccd1c7413a3cf220ba59541fddc172ff7b47b20e8cec94c26770989996beab0c",
+    "stations.geojson": "fcf53174e685ed849faa80a415249cbf4b8e148875e391b5b5302fe203b4e57b"
+  },
+  "scope": "Only scripts/dataset.py geometry_bytes output for D-063 can be packaged. No approval of preview files, routing, timetable, passenger discrepancy corrections or deployment.",
+  "source": "D-062; audit/evidence/2026-12-17-stage3-geometry.json"
+}

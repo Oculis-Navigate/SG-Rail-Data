@@ -46,12 +46,13 @@ def bukit_panjang_station():
         ("MRT", "D"),
     )
     links = (
-        ("45009", "45009 Bt Panjang Int Petir Rd", ["A", "B"]),
-        ("44029", "44029 Bt Panjang Stn Exit A/LRT Upp Bt Timah Rd", ["A"]),
+        ("45009", "45009 Bt Panjang Int 2 Petir Rd", ["A", "D"]),
+        ("44029", "44029 Bt Panjang Stn Exit A/LRT 1 Upp Bt Timah Rd", ["A"]),
         ("44021", "44021 Bt Panjang Stn Exit B Upp Bt Timah Rd", ["B"]),
         ("44251", "44251 Bt Panjang Stn/Blk 604 Bt Panjang Rd", ["C"]),
         ("44031", "44031 Aft Bt Panjang Stn Upp Bt Timah Rd", ["A"]),
         ("44259", "44259 Blk 183 Bt Panjang Rd", ["A"]),
+        ("44739", "44739 Blk 180 2 Jelebu Rd", ["A"]),
         ("44909", "44909 Blk 184 Bt Panjang Rd", ["A"]),
         ("44859", "44859 Opp Bt Panjang Stn Petir Rd", ["A"]),
     )
@@ -59,7 +60,7 @@ def bukit_panjang_station():
         "station": "Bukit Panjang",
         "codes": ["DT1", "BP6"],
         "page_id": 342,
-        "revision_id": 36376,
+        "revision_id": 42346,
         "source_inventory_status": "complete",
         "source_inventory_evidence_kind": "sgwiki_exit_table",
         "exits": [{"label": label, "scopes": [scope]} for scope, label in identities],
@@ -133,8 +134,10 @@ class Stage1ReviewedDecisionTests(unittest.TestCase):
     def test_bukit_panjang_reviewed_mapping_and_exclusions(self):
         station = self.build(bukit_panjang_station())["stations"][0]
         exits = {item["id"]: item for item in station["exits"]}
-        self.assertEqual(exits["LRT:A"]["bus_stop_codes"], ["45009", "44031", "44859"])
-        self.assertEqual(exits["LRT:B"]["bus_stop_codes"], ["45009"])
+        self.assertEqual(exits["LRT:A"]["bus_stop_codes"], ["45009", "44031", "44739", "44859"])
+        self.assertEqual(exits["LRT:B"]["bus_stop_codes"], [])
+        self.assertEqual(exits["LRT:D"]["bus_stop_codes"], ["45009"])
+        self.assertEqual(exits["MRT:D"]["bus_stop_codes"], [])
         self.assertEqual(exits["MRT:A1"]["bus_stop_codes"], ["44029"])
         self.assertEqual(exits["MRT:A2"]["bus_stop_codes"], ["44029"])
         self.assertEqual(exits["MRT:B"]["bus_stop_codes"], ["44021"])
@@ -145,7 +148,7 @@ class Stage1ReviewedDecisionTests(unittest.TestCase):
         )
         self.assertEqual(
             [item["bus_stop_code"] for item in station["bus_links"]],
-            ["45009", "44029", "44021", "44251", "44031", "44859"],
+            ["45009", "44029", "44021", "44251", "44031", "44739", "44859"],
         )
 
     def use_historical_overrides(self):

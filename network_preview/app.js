@@ -58,7 +58,7 @@
     const checks = data.coverage.checks.filter(row => row.stop_id === station.stop_id);
     marker.bindPopup(
       `<strong>${escapeHtml(station.name)}</strong> (${escapeHtml(displayCodes.join(", "))})<br>` +
-      checks.map(row => `${escapeHtml(row.line_id)}: ${row.distance_metres.toFixed(1)} m from geometry`).join("<br>")
+      checks.map(row => `${escapeHtml(row.line_id)}: ${row.distance_metres.toFixed(1)} m from ${station.line_coordinates ? "platform reference" : "station pin"} to track`).join("<br>")
     );
     stationLayers.push({ lineIds: station.line_ids, layer: marker });
   }
@@ -66,7 +66,10 @@
   const seenPatterns = new Set();
   for (const pattern of data.network.patterns) {
     const pathIds = data.display_paths?.[pattern.id] ?? pattern.station_stop_ids;
-    const coordinates = pathIds.map(id => stations[id]).filter(Boolean).map(s => [s.coordinates[1], s.coordinates[0]]);
+    const coordinates = pathIds.map(id => stations[id]).filter(Boolean).map(station => {
+      const [lon, lat] = station.line_coordinates?.[pattern.line_id] ?? station.coordinates;
+      return [lat, lon];
+    });
     if (coordinates.length < 2) continue;
     const signature = `${pattern.line_id}:${coordinates.map(c => c.join(",")).join(";")}`;
     if (seenPatterns.has(signature)) continue;
@@ -122,6 +125,7 @@
     ["Geometry changes", data.manifest.geometry_change_count],
     ["Physical pairs checked", data.manifest.physical_pair_count],
     ["Physical gaps to review", data.manifest.physical_pair_review_count],
+    ["OSM stops to review", data.manifest.stop_match_review_count ?? "Not checked"],
     ["Proximity reviews", data.manifest.coverage_review_count],
     ["Maximum distance", `${data.coverage.maximum_distance_metres.toFixed(1)} m`],
   ];

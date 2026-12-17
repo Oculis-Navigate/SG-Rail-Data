@@ -1,0 +1,503 @@
+{
+  "authorization_reference": "audit/evidence/2026-12-17-authorization.json#authorization",
+  "baseline": "D-028",
+  "candidate": {
+    "decision_id": "D-062",
+    "file_sha256": "33edd8a9374897db4d1d57fa006ec64741aea67120a502f7fef6487b5aeddc0c"
+  },
+  "changed_ways": [
+    {
+      "line": "SKLRT",
+      "max_vertex_to_other_line_m": 14.8104,
+      "nearest_station": "Bakau",
+      "new_timestamp": "2026-10-26T11:53:05Z",
+      "new_version": 46,
+      "old_timestamp": "2026-10-22T17:15:34Z",
+      "old_version": 45,
+      "relations": [
+        2312985
+      ],
+      "way": 22652367
+    },
+    {
+      "line": "SKLRT",
+      "max_vertex_to_other_line_m": 9.3614,
+      "nearest_station": "Renjong",
+      "new_timestamp": "2026-10-27T08:52:12Z",
+      "new_version": 31,
+      "old_timestamp": "2026-07-10T07:09:34Z",
+      "old_version": 29,
+      "relations": [
+        9663108
+      ],
+      "way": 33197280
+    },
+    {
+      "line": "NSL",
+      "max_vertex_to_other_line_m": 2.44,
+      "nearest_station": "Sembawang",
+      "new_timestamp": "2026-07-10T07:09:34Z",
+      "new_version": 27,
+      "old_timestamp": "2026-07-10T07:09:34Z",
+      "old_version": 27,
+      "relations": [
+        2312797
+      ],
+      "way": 37583826
+    },
+    {
+      "line": "SKLRT",
+      "max_vertex_to_other_line_m": 4.5252,
+      "nearest_station": "Fernvale",
+      "new_timestamp": "2026-10-27T08:52:12Z",
+      "new_version": 24,
+      "old_timestamp": "2026-10-05T12:27:00Z",
+      "old_version": 23,
+      "relations": [
+        1146941
+      ],
+      "way": 173144830
+    },
+    {
+      "line": "PGLRT",
+      "max_vertex_to_other_line_m": 12.0003,
+      "nearest_station": "Punggol",
+      "new_timestamp": "2026-10-27T08:52:12Z",
+      "new_version": 24,
+      "old_timestamp": "2026-07-10T07:09:34Z",
+      "old_version": 23,
+      "relations": [
+        9663920
+      ],
+      "way": 173144832
+    },
+    {
+      "line": "PGLRT",
+      "max_vertex_to_other_line_m": 2.4701,
+      "nearest_station": "Soo Teck",
+      "new_timestamp": "2026-10-27T08:52:12Z",
+      "new_version": 23,
+      "old_timestamp": "2026-07-10T07:09:34Z",
+      "old_version": 22,
+      "relations": [
+        2312984
+      ],
+      "way": 173144836
+    },
+    {
+      "line": "SKLRT",
+      "max_vertex_to_other_line_m": 9.3614,
+      "nearest_station": "Renjong",
+      "new_timestamp": "2026-10-26T11:53:05Z",
+      "new_version": 16,
+      "old_timestamp": "2026-10-08T12:29:57Z",
+      "old_version": 15,
+      "relations": [
+        2312985,
+        9663108
+      ],
+      "way": 173144839
+    },
+    {
+      "line": "PGLRT",
+      "max_vertex_to_other_line_m": 12.0003,
+      "nearest_station": "Punggol",
+      "new_timestamp": "2026-10-27T08:52:12Z",
+      "new_version": 13,
+      "old_timestamp": "2026-07-10T07:09:34Z",
+      "old_version": 12,
+      "relations": [
+        1146942,
+        9663920
+      ],
+      "way": 218215445
+    },
+    {
+      "line": "PGLRT",
+      "max_vertex_to_other_line_m": 0.5035,
+      "nearest_station": "Punggol",
+      "new_timestamp": "2026-07-10T07:09:34Z",
+      "new_version": 16,
+      "old_timestamp": "2026-07-10T07:09:34Z",
+      "old_version": 16,
+      "relations": [
+        9663919
+      ],
+      "way": 218215447
+    },
+    {
+      "line": "PGLRT",
+      "max_vertex_to_other_line_m": 1.1753,
+      "nearest_station": "Punggol",
+      "new_timestamp": "2026-07-10T07:09:34Z",
+      "new_version": 15,
+      "old_timestamp": "2026-07-10T07:09:34Z",
+      "old_version": 15,
+      "relations": [
+        1146942
+      ],
+      "way": 218215448
+    },
+    {
+      "line": "SKLRT",
+      "max_vertex_to_other_line_m": 6.7559,
+      "nearest_station": "Cheng Lim",
+      "new_timestamp": "2026-10-27T08:52:12Z",
+      "new_version": 10,
+      "old_timestamp": "2026-07-10T07:09:34Z",
+      "old_version": 9,
+      "relations": [
+        9663108
+      ],
+      "way": 218220538
+    },
+    {
+      "line": "SKLRT",
+      "max_vertex_to_other_line_m": 5.7565,
+      "nearest_station": "Sengkang",
+      "new_timestamp": "2026-10-08T12:29:57Z",
+      "new_version": 10,
+      "old_timestamp": "2026-10-08T12:29:57Z",
+      "old_version": 10,
+      "relations": [
+        1146941,
+        9663107
+      ],
+      "way": 218220562
+    },
+    {
+      "line": "SKLRT",
+      "max_vertex_to_other_line_m": 9.5394,
+      "nearest_station": "Bakau",
+      "new_timestamp": "2026-10-26T13:58:19Z",
+      "new_version": 24,
+      "old_timestamp": "2026-07-10T07:09:34Z",
+      "old_version": 22,
+      "relations": [
+        9663107
+      ],
+      "way": 218220563
+    },
+    {
+      "line": "NSL",
+      "max_vertex_to_other_line_m": 2.1019,
+      "nearest_station": "Sembawang",
+      "new_timestamp": "2026-07-10T07:09:34Z",
+      "new_version": 21,
+      "old_timestamp": "2026-07-10T07:09:34Z",
+      "old_version": 21,
+      "relations": [
+        445768
+      ],
+      "way": 233926981
+    },
+    {
+      "line": "DTL",
+      "max_vertex_to_other_line_m": 0.1756,
+      "nearest_station": "King Albert Park",
+      "new_timestamp": "2026-11-15T02:30:42Z",
+      "new_version": 38,
+      "old_timestamp": "2026-10-04T15:30:22Z",
+      "old_version": 37,
+      "relations": [
+        2313458
+      ],
+      "way": 380508287
+    },
+    {
+      "line": "PGLRT",
+      "max_vertex_to_other_line_m": 0.5035,
+      "nearest_station": "Punggol",
+      "new_timestamp": "2026-10-27T08:52:12Z",
+      "new_version": 7,
+      "old_timestamp": "2026-07-10T07:09:34Z",
+      "old_version": 6,
+      "relations": [
+        9663919
+      ],
+      "way": 1098207684
+    },
+    {
+      "line": "PGLRT",
+      "max_vertex_to_other_line_m": 12.0003,
+      "nearest_station": "Punggol",
+      "new_timestamp": "2026-10-27T08:52:12Z",
+      "new_version": 6,
+      "old_timestamp": "2026-07-10T07:09:34Z",
+      "old_version": 5,
+      "relations": [
+        1146942
+      ],
+      "way": 1098207685
+    },
+    {
+      "line": "SKLRT",
+      "max_vertex_to_other_line_m": 5.7565,
+      "nearest_station": "Sengkang",
+      "new_timestamp": "2026-10-27T08:52:12Z",
+      "new_version": 7,
+      "old_timestamp": "2026-07-10T07:09:34Z",
+      "old_version": 5,
+      "relations": [
+        1146941
+      ],
+      "way": 1339041656
+    },
+    {
+      "line": "SKLRT",
+      "max_vertex_to_other_line_m": 5.5472,
+      "nearest_station": "Sengkang",
+      "new_timestamp": "2026-10-27T08:52:12Z",
+      "new_version": 7,
+      "old_timestamp": "2026-10-08T12:29:57Z",
+      "old_version": 6,
+      "relations": [
+        1146941
+      ],
+      "way": 1339041657
+    }
+  ],
+  "comparison": {
+    "changes": 19,
+    "covered": 216,
+    "discovery_sha256": "73ba941dcad8ee3c8e8de4c5ab64813f06c89905d048d3485bc173b83e305194",
+    "distinct_stop_nodes": 434,
+    "feature_count": 283,
+    "gtfs_sha256": "59357f69cad7fe56a1fb9fbd78f7741d4011e357430713442cc776db6505513c",
+    "kind": "local validation only; October list, December responses independently verified against Dresel Asia",
+    "manifest_sha256": "10c8d2e615b4ab417a234627e897c298149be6ed27684206da152aa487800557",
+    "maximum_distance": 106.1,
+    "pairs": 427,
+    "publication_allowed": false,
+    "relation_count": 26,
+    "relation_stop_members": 514,
+    "reverse_only": [
+      [
+        "CCL",
+        "CC32",
+        "CC33"
+      ],
+      [
+        "CCL",
+        "CC33",
+        "CC34"
+      ]
+    ],
+    "sha256": {
+      "changes": "736388328e31fb87bd1392883e6bb806663d503e5b7048ef01f791890d3201d9",
+      "continuity": "4086f6532ae5b7f4331eb14f5784fe5854cc3332085ec03c8348bac3f3aaf484",
+      "coverage": "b1acd10248669d43155c683e1450d8847b855cc3a7d353b0db3f2ebd13d0a68b",
+      "display-paths": "9453d7255dd1279b2b5b1102519f0013ec3437d7cd468613f51a3394b1588d34",
+      "rail-network": "ccd1c7413a3cf220ba59541fddc172ff7b47b20e8cec94c26770989996beab0c"
+    },
+    "station_points": 186,
+    "stop_reviews": 0
+  },
+  "limitations": [
+    "Comparison only. The release asset requires separate authorization.",
+    "Relation member order does not establish passenger service direction. CC32 to CC33 and CC33 to CC34 have reverse-order evidence only.",
+    "Track alignments are OSM drawings, not surveyed positions, transfer paths or timetables."
+  ],
+  "original_findings": [
+    "Primary Overpass failed (HTTP 502); Private.coffee returned an error despite HTTP 200. Independently verified all 26 in-scope IDs and tags with Dresel Asia.",
+    "423 of 427 pairs with the parent-point matcher. Four Tampines EWL misses. Original relation responses preserved. Line-specific matching resolves all four without widening the radius."
+  ],
+  "prior_sha256": "e95e79d33d1aaf3a20efdaa25a9cbff2c18fd6c48b3bc6ec7a1aeb199e32ffaf",
+  "retained_evidence": {
+    "contents": "current-osm: original Dresel discovery and 26 OSM API responses. comparison: October discovery and known-route manifest, original warnings, changes, checks and OSM changesets.",
+    "path": "audit/evidence/2026-12-17-stage3-osm.zip",
+    "sha256": "e97a5940162a6ee4150a183baaad112821b02fb1a05d3a1f010023b8a9a885a5"
+  },
+  "scope": "Comparison only. D-063 separately pins the derived release file.",
+  "sources": {
+    "attribution": "© OpenStreetMap contributors, https://www.openstreetmap.org/copyright (ODbL 1.0)",
+    "discovery": "https://ovp.dresel.systems/api-as/interpreter?data=%5Bout%3Ajson%5D%5Btimeout%3A120%5D%3Brel%5B%22type%22%3D%22route%22%5D%5B%22route%22~%22%5E%28subway%7Clight_rail%7Cmonorail%29%24%22%5D%281.13%2C103.6%2C1.48%2C104.1%29%3Bout+tags%3B",
+    "gtfs_service_date": "2026-12-15",
+    "relations": [
+      {
+        "line_id": "NSL",
+        "relation_id": 445768,
+        "response_sha256": "c7a1491f7def9ebea6c64a3cf985c4acd35bb5458488a724def2ab0556a80c14",
+        "timestamp": "2025-12-05T15:23:15Z",
+        "version": 70
+      },
+      {
+        "line_id": "NSL",
+        "relation_id": 2312797,
+        "response_sha256": "a3cc0197df8a1508ba17176817f83236b80604264805d86b4f1a143b2daa00c4",
+        "timestamp": "2025-12-05T15:23:15Z",
+        "version": 54
+      },
+      {
+        "line_id": "EWL",
+        "relation_id": 445764,
+        "response_sha256": "7a851bdfe42f42a20038b0e90aabc2c50310672b52bd54a690a0fc3bb5554cb6",
+        "timestamp": "2026-12-01T13:17:54Z",
+        "version": 82
+      },
+      {
+        "line_id": "EWL",
+        "relation_id": 2312796,
+        "response_sha256": "961cdb115d4943f4c0a07b0482acce3b23f9f9cb6dee15a526f35c2479dc53a1",
+        "timestamp": "2026-12-01T13:17:54Z",
+        "version": 62
+      },
+      {
+        "line_id": "EWL",
+        "relation_id": 7981690,
+        "response_sha256": "f33f973a5b2798f1fb7b163bae60ab6290dce9d69fa9a3aa3f72a103ad968b7b",
+        "timestamp": "2026-05-16T06:31:16Z",
+        "version": 16
+      },
+      {
+        "line_id": "EWL",
+        "relation_id": 7981691,
+        "response_sha256": "2f46a0736b70642f4e54924db5952158b785d44e3aabe34af3e0be2c42daf3be",
+        "timestamp": "2026-05-16T06:31:16Z",
+        "version": 18
+      },
+      {
+        "line_id": "NEL",
+        "relation_id": 2293545,
+        "response_sha256": "cc9930a9d60b382679ebb208e48e256a33d5dd4e6cca18858f0924802f427990",
+        "timestamp": "2026-12-11T13:23:55Z",
+        "version": 50
+      },
+      {
+        "line_id": "NEL",
+        "relation_id": 7981648,
+        "response_sha256": "ee01924cbdd88f4f9fe94b00464a874680be78ebf46b6e73b36eaaec5ef8e21e",
+        "timestamp": "2026-12-01T13:17:54Z",
+        "version": 35
+      },
+      {
+        "line_id": "CCL",
+        "relation_id": 2076291,
+        "response_sha256": "7882cf288d81aaf8f08c4daef3441c1e97892a1f1aa4a08ecdd1768dbb7aa820",
+        "timestamp": "2026-07-11T17:21:14Z",
+        "version": 78
+      },
+      {
+        "line_id": "CCL",
+        "relation_id": 7981667,
+        "response_sha256": "962a7e118fb77be77c91b46fdea15cfef71914ff1df8cd704102a0dc209d455f",
+        "timestamp": "2026-07-11T17:21:14Z",
+        "version": 33
+      },
+      {
+        "line_id": "CCL",
+        "relation_id": 7981668,
+        "response_sha256": "3bde32730840af40c8030e49db812489c66d364954d23f4c778d2ac1c3ec968b",
+        "timestamp": "2026-08-04T19:07:08Z",
+        "version": 41
+      },
+      {
+        "line_id": "CCL",
+        "relation_id": 7981669,
+        "response_sha256": "873b92aa58a6d853049926fffac836c50a2aa4d3cc5f2660423e619628bfbc9c",
+        "timestamp": "2026-07-11T17:21:14Z",
+        "version": 34
+      },
+      {
+        "line_id": "DTL",
+        "relation_id": 2313458,
+        "response_sha256": "367ad235a73354d248cadc7f80cd6a0491114f8c3d0e599b006335ebd4fc3661",
+        "timestamp": "2026-09-22T17:09:02Z",
+        "version": 95
+      },
+      {
+        "line_id": "DTL",
+        "relation_id": 7981642,
+        "response_sha256": "c7d8bb6c4e847cfb57fb0ca0b779c95b2fe8e1f7bee122985fb7b9350db83207",
+        "timestamp": "2026-12-01T13:17:54Z",
+        "version": 49
+      },
+      {
+        "line_id": "TEL",
+        "relation_id": 2383439,
+        "response_sha256": "f523351e58e14f609015e93b2379e8c07a437cdc473d95f4cf3e77c302cd5790",
+        "timestamp": "2026-08-03T17:26:36Z",
+        "version": 55
+      },
+      {
+        "line_id": "TEL",
+        "relation_id": 9627856,
+        "response_sha256": "f442d285990e52a3a4624b983ef79cdc2d7f5ff0815689b0f9ad48a17215a5c1",
+        "timestamp": "2026-08-03T17:26:36Z",
+        "version": 41
+      },
+      {
+        "line_id": "BPLRT",
+        "relation_id": 1159434,
+        "response_sha256": "3645b65bb1c11648e942e3911cde5f9671eddf76b304c358f01f0287fb7358be",
+        "timestamp": "2024-08-02T09:07:36Z",
+        "version": 22
+      },
+      {
+        "line_id": "BPLRT",
+        "relation_id": 9664084,
+        "response_sha256": "c933c99a7aabc4dd2217c7835ecabc0f388d09966f17c3faa948010fb0759fe5",
+        "timestamp": "2024-08-02T09:07:36Z",
+        "version": 7
+      },
+      {
+        "line_id": "SKLRT",
+        "relation_id": 1146941,
+        "response_sha256": "d5ba7bd22fa0a11906ff98019701ed413f10cf60508a06d6f644d2fb394b0abf",
+        "timestamp": "2026-12-01T13:58:58Z",
+        "version": 22
+      },
+      {
+        "line_id": "SKLRT",
+        "relation_id": 2312985,
+        "response_sha256": "9a30c754e7030f10eed2f3b698f3f93178d5d2b088244ef70a0f12a0368a10a3",
+        "timestamp": "2026-12-01T13:58:58Z",
+        "version": 21
+      },
+      {
+        "line_id": "SKLRT",
+        "relation_id": 9663107,
+        "response_sha256": "74cac63c566d9c62fee8a2c40114ba6ffaf07a7c8c53e404375c3b63e2599229",
+        "timestamp": "2026-12-01T13:58:58Z",
+        "version": 14
+      },
+      {
+        "line_id": "SKLRT",
+        "relation_id": 9663108,
+        "response_sha256": "9c43d1dcd2b2d1424fb87de4682c94eda8e52c62183839ad2a7c17f3504a3651",
+        "timestamp": "2026-12-01T13:58:58Z",
+        "version": 12
+      },
+      {
+        "line_id": "PGLRT",
+        "relation_id": 1146942,
+        "response_sha256": "33a6b30d3075d2ed431cc6dff00c962f867f7b94f83707071d495f7cb8d6e322",
+        "timestamp": "2026-12-01T13:58:58Z",
+        "version": 25
+      },
+      {
+        "line_id": "PGLRT",
+        "relation_id": 2312984,
+        "response_sha256": "0ecbd7309a36b7bfcb71a4d9ed51b694df4bcae076effeef945168ccfa7456c8",
+        "timestamp": "2026-12-01T13:58:58Z",
+        "version": 27
+      },
+      {
+        "line_id": "PGLRT",
+        "relation_id": 9663919,
+        "response_sha256": "5fa663c6951070bd8783b9973c3bab232de6ba48b152a80365dea11fb3a77206",
+        "timestamp": "2026-12-01T13:58:58Z",
+        "version": 15
+      },
+      {
+        "line_id": "PGLRT",
+        "relation_id": 9663920,
+        "response_sha256": "de5282ea04f33da312050af3aaf3b6b3db12695bc7f5140b71240a3d041f2653",
+        "timestamp": "2026-12-01T13:58:58Z",
+        "version": 17
+      }
+    ],
+    "retrieved": "2026-12-16",
+    "timestamp_osm_base": "2026-12-15T21:21:14Z"
+  }
+}

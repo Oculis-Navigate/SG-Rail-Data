@@ -196,13 +196,19 @@ def discover_embedded_map(
     node = maps[0]
     if set(node.attrs) != _MAP_ATTRIBUTES:
         raise SgWikiMapDataError("SgWiki embedded-map attributes changed")
-    if set(node.get("class", [])) != {"mw-kartographer-map", "notheme"}:
+    # MediaWiki's December figure renderer changes the three presentation fields
+    # together. Do not mix old and new shapes or relax map/overlay provenance.
+    classes = set(node.get("class", []))
+    legacy = {"mw-kartographer-map", "notheme"}
+    figure = classes == legacy | {"mw-file-description"}
+    if not figure and classes != legacy:
         raise SgWikiMapDataError("SgWiki embedded-map classes changed")
     height_text = node["data-height"]
+    prefix = "min-" if figure else ""
     if (
         node["data-style"] != "."
         or node["data-width"] != "full"
-        or node["style"] != f"width: 100%; height: {height_text}px;"
+        or node["style"] != f"{prefix}width: 100%; {prefix}height: {height_text}px;"
     ):
         raise SgWikiMapDataError("SgWiki embedded-map display contract changed")
     heading = node.find_previous(["h2", "h3"])
@@ -232,9 +238,11 @@ def discover_embedded_map(
     overlay_id = overlays[0]
 
     images = node.find_all("img", recursive=False)
-    if len(images) != 1 or set(images[0].attrs) != {
-        "src", "width", "height", "decoding", "alt"
-    }:
+    image_attrs = {"src", "width", "height", "decoding", "alt"}
+    if figure:
+        image_attrs.add("class")
+    if (len(images) != 1 or set(images[0].attrs) != image_attrs
+            or (figure and images[0]["class"] != ["mw-file-element"])):
         raise SgWikiMapDataError("SgWiki map snapshot image markup changed")
     image = images[0]
     if (

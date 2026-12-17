@@ -427,15 +427,53 @@ class Stage2Tests(unittest.TestCase):
             providers[source["source"]] = providers.get(source["source"], 0) + 1
             expected_method = "assistant_evidence_selection" if props["station_id"] in {"expo", "farrer-park"} else "owner_accepted_candidate"
             self.assertEqual(source["decision_method"], expected_method)
-        self.assertEqual(providers, {"lta_geojson": 31, "osm": 7, "onemap": 2})
+        self.assertEqual(providers, {"lta_geojson": 30, "osm": 5, "onemap": 2})
+        # Keep the November regression paired with its pre-December imports.
+        prior_onemap, prior_supplemental = load("audit/decisions/D-060.json")["targets"]
+        ledger, reviewed = load("audit/decisions/D-043.json")["targets"]
         result = build_stage2(
-            load("config/stage1-approved-baseline.json"),
+            load("audit/decisions/D-050.json")["targets"][0]["after"],
             {"schema_version": 1, "kind": "sgwiki_kartographer_exit_overlays", "overlays": [], "unmatched_markers": []},
-            load("config/stage2-reviewed-coordinates.geojson"), load("config/stage2-coordinate-ledger.json"),
-            load("config/stage2-trusted-onemap-baseline.geojson"), document,
+            reviewed["after"], ledger["after"],
+            prior_onemap["before"], prior_supplemental["before"],
         )
         self.assertEqual(result.dataset["summary"]["trusted_supplemental_baseline_exit_count"], 40)
         self.assertEqual(result.dataset["summary"]["resolved_exit_count"], 321)
+
+    def test_live_inputs_never_resolve_an_outdated_coordinate_guard(self):
+        root = Path(__file__).resolve().parents[1] / "config"
+        def load(name):
+            return json.loads((root / name).read_bytes())
+
+        current = load("stage1-approved-baseline.json")
+        reviewed = load("stage2-reviewed-coordinates.geojson")
+        trusted = load("stage2-trusted-onemap-baseline.geojson")
+        extra = load("stage2-trusted-supplemental-baseline.geojson")
+        result = build_stage2(
+            current,
+            {"schema_version": 1, "kind": "sgwiki_kartographer_exit_overlays",
+             "overlays": [], "unmatched_markers": []},
+            reviewed, load("stage2-coordinate-ledger.json"), trusted, extra,
+        )
+        exits = {(s["id"], e["id"]): (s["source"], e)
+                 for s in result.dataset["stations"] for e in s["exits"]}
+        reviewed_ids = {f["id"] for f in reviewed["features"]}
+        for doc in (reviewed, trusted, extra):
+            for feature in doc["features"]:
+                props = feature["properties"]
+                source, row = exits[props["station_id"], props["exit_id"]]
+                if doc is not reviewed and feature["id"] in reviewed_ids:
+                    # The reviewed feature was checked above. No shadowed fallback can win.
+                    if row["coordinates"] is not None:
+                        self.assertEqual(row["coordinate_source"]["kind"], "human_reviewed")
+                    continue
+                guard = props.get("source_guard")
+                revision = (guard["sgwiki_revision_id"] if guard is not None
+                            else props["coordinate_source"]["revision_id"])
+                if revision != source["revision_id"]:
+                    self.assertIsNone(row["coordinates"], feature["id"])
+                else:
+                    self.assertEqual(row["coordinates"], feature["geometry"]["coordinates"], feature["id"])
 
     def test_resolution_precedence_unresolved_reviews_and_provenance(self):
         maps = kartographer(
@@ -723,9 +761,8 @@ class Stage2Tests(unittest.TestCase):
 
     def test_checked_in_trusted_onemap_baseline_passes_strict_contract(self):
         root = Path(__file__).resolve().parents[1]
-        current = json.loads((root / "config/stage1-approved-baseline.json").read_text())
-        reviewed = json.loads((root / "config/stage2-reviewed-coordinates.geojson").read_text())
-        ledger = json.loads((root / "config/stage2-coordinate-ledger.json").read_text())
+        current = json.loads((root / "config/stage1-approved-baseline.json").read_bytes())
+        ledger, reviewed = json.loads((root / "audit/decisions/D-059.json").read_bytes())["targets"]
         trusted = json.loads(
             (root / "config/stage2-trusted-onemap-baseline.geojson").read_text()
         )
@@ -737,16 +774,16 @@ class Stage2Tests(unittest.TestCase):
                 "overlays": [],
                 "unmatched_markers": [],
             },
-            reviewed,
-            ledger,
+            reviewed["after"],
+            ledger["after"],
             trusted,
         )
         self.assertEqual(
-            result.dataset["summary"]["trusted_onemap_baseline_exit_count"], 253
+            result.dataset["summary"]["trusted_onemap_baseline_exit_count"], 215
         )
         self.assertEqual(result.dataset["summary"]["reviewed_gap_fill_exit_count"], 27)
-        self.assertEqual(result.dataset["summary"]["reviewed_override_exit_count"], 1)
-        self.assertEqual(result.dataset["summary"]["resolved_exit_count"], 281)
+        self.assertEqual(result.dataset["summary"]["reviewed_override_exit_count"], 6)
+        self.assertEqual(result.dataset["summary"]["resolved_exit_count"], 248)
 
     def test_reviewed_identity_absent_from_stage1_is_retained_as_error(self):
         reviewed, ledger = review_inputs(("MRT:B", "gap_fill", [103.81, 1.31]))

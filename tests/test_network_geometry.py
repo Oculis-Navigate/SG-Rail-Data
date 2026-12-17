@@ -6,10 +6,13 @@ from tempfile import TemporaryDirectory
 import unittest
 from zipfile import ZipFile
 
+from sg_rail_station_data.network_continuity import check_continuity
 from sg_rail_station_data.network_geometry import (
     NetworkGeometryError,
+    _reviewed_display_paths,
     build_coverage,
     build_gtfs_network,
+    build_network_preview,
     collect_osm_geometry,
     compare_geometry,
     validate_geometry_baseline,
@@ -20,7 +23,7 @@ from sg_rail_station_data.sources.lta_gtfs import active_inventory
 SERVICE_DATE = date.fromisoformat("2026-10-04")
 
 
-def network_gtfs_zip() -> bytes:
+def network_gtfs_zip(**overrides: str) -> bytes:
     files = {
         "feed_info.txt": (
             "feed_publisher_name,feed_publisher_url,feed_lang,feed_start_date,feed_end_date,feed_version\n"
@@ -43,6 +46,7 @@ def network_gtfs_zip() -> bytes:
         ),
         "calendar_dates.txt": "service_id,date,exception_type\n",
     }
+    files.update(overrides)
     output = BytesIO()
     with ZipFile(output, "w") as archive:
         for name, content in files.items():
@@ -107,6 +111,30 @@ def full_relation(*, railway: str = "subway") -> dict[str, object]:
     }
 
 
+def interchange_network(second_ew_longitude="103.945"):
+    raw = network_gtfs_zip(**{
+        "routes.txt": "route_id,route_short_name,route_type\nEWL,EW,1\nDTL,DT,1\n",
+        "trips.txt": ("route_id,service_id,trip_id,trip_headsign,direction_id\n"
+                      "EWL,DAILY,T1,East,0\nEWL,DAILY,T2,West,1\nDTL,DAILY,T3,South,0\n"),
+        "stops.txt": ("stop_id,stop_code,stop_name,stop_lat,stop_lon,location_type,parent_station\n"
+                      "DT32,DT32,Tampines,1.35,103.941,1,\n"
+                      "one,EW2,Tampines A,1.35,103.945,0,DT32\n"
+                      f"two,EW2,Tampines B,1.35,{second_ew_longitude},0,DT32\n"
+                      "three,DT32,Tampines A,1.35,103.941,0,DT32\n"
+                      "unused,,Unused platform,1.35,103.944,0,DT32\n"
+                      "EW3,EW3,Simei,1.35,103.955,1,\n"
+                      "DT33,DT33,Tampines East,1.36,103.941,1,\n"),
+        "stop_times.txt": ("trip_id,stop_id,stop_sequence\nT1,one,1\nT1,EW3,2\n"
+                           "T2,EW3,1\nT2,two,2\nT3,three,1\nT3,DT33,2\n"),
+    })
+    with TemporaryDirectory() as temporary:
+        gtfs = Path(temporary) / "train.zip"
+        inventory = Path(temporary) / "active.json"
+        gtfs.write_bytes(raw)
+        inventory.write_text(json.dumps(active_inventory(raw, SERVICE_DATE)))
+        return build_gtfs_network(gtfs, inventory)
+
+
 class NetworkGeometryTests(unittest.TestCase):
     def test_continuity_requires_shared_nodes_and_no_intervening_stop(self):
         from sg_rail_station_data.network_continuity import _connected
@@ -144,6 +172,79 @@ class NetworkGeometryTests(unittest.TestCase):
         self.assertEqual(network["stations"][0]["display_codes"], ["NS1"])
         self.assertEqual(stations["features"][1]["geometry"]["coordinates"], [103.81, 1.31])
 
+    def test_line_points_come_from_active_calls_without_moving_the_parent_pin(self):
+        network, stations = interchange_network()
+        station = next(s for s in network["stations"] if s["stop_id"] == "DT32")
+        pin = next(f for f in stations["features"] if f["id"] == "DT32")
+        self.assertEqual(station["line_coordinates"], {"EWL": [103.945, 1.35], "DTL": [103.941, 1.35]})
+        self.assertEqual(station["coordinates"], [103.941, 1.35])
+        self.assertEqual(pin["geometry"]["coordinates"], station["coordinates"])
+        self.assertNotIn("line_coordinates", pin["properties"])
+        geometry = {"features": [
+            {"properties": {"line_ids": ["EWL"]}, "geometry": {"coordinates": [[103.945, 1.35], [103.955, 1.35]]}},
+            {"properties": {"line_ids": ["DTL"]}, "geometry": {"coordinates": [[103.941, 1.35], [103.941, 1.36]]}},
+        ]}
+        self.assertEqual(build_coverage(network, geometry)["maximum_distance_metres"], 0)
+
+    def test_platform_disagreement_and_invalid_points_block_instead_of_using_parent(self):
+        for longitude, reason in [("103.946", "DT32/EWL"), ("nan", "outside"), ("", "invalid")]:
+            with self.subTest(longitude=longitude), self.assertRaisesRegex(NetworkGeometryError, reason):
+                interchange_network(longitude)
+
+    def test_continuity_requires_name_and_line_point_within_250_metres(self):
+        network, _ = interchange_network()
+        network["patterns"] = [p for p in network["patterns"] if p["line_id"] == "EWL"]
+        data = full_relation()
+        first, second, way, relation = data["elements"]
+        second.update(lat=1.35, lon=103.955, tags={"name": "Simei"})
+        relation["tags"]["ref"] = "EWL"
+        relation["members"][:0] = [{"type": "node", "role": "stop", "ref": i} for i in (1, 2)]
+        manifest = {"responses": [{"line_id": "EWL", "relation_id": 10, "file": "10.json"}]}
+        with TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            for name, lon, warnings in [("Tampines", 103.945, 0), ("Tampines", 103.941, 2),
+                                        ("Tampines", 103.9473, 2), ("Other", 103.945, 2)]:
+                with self.subTest(name=name, lon=lon):
+                    first.update(lat=1.35, lon=lon, tags={"name": name})
+                    (root / "10.json").write_text(json.dumps(data))
+                    result = check_continuity(network, manifest, root)
+                    self.assertEqual(result["pair_count"], 2)
+                    self.assertEqual(result["review_count"], warnings)
+                    self.assertEqual(result["stop_review_count"], 1 if warnings else 0)
+
+            # A well-matched track must not hide a bad name on the other track.
+            first.update(lat=1.35, lon=103.945, tags={"name": "Other"})
+            (root / "10.json").write_text(json.dumps(data))
+            relation["id"] = 11
+            first.update(id=3, tags={"name": "Tampines"})
+            relation["members"][0]["ref"] = 3
+            way["nodes"][0] = 3
+            (root / "11.json").write_text(json.dumps(data))
+            manifest["responses"].append({"line_id": "EWL", "relation_id": 11, "file": "11.json"})
+            result = check_continuity(network, manifest, root)
+            self.assertEqual(result["review_count"], 0)
+            self.assertEqual(result["stop_review_count"], 1)
+            self.assertEqual(result["stop_reviews"][0]["relation_id"], 10)
+            self.assertEqual(result["stop_reviews"][0]["reason"], "unmatched_stop")
+
+    def test_december_yishun_overlay_requires_ordered_physical_evidence_and_is_display_only(self):
+        short = {"id": "36315303a59b4eb2", "gtfs_route_id": "NSL_NS13_NS28",
+                 "station_stop_ids": ["NS13", "NS18", "NS19"]}
+        via = ["NS14", "NS15", "NS16", "CC15"]
+        expanded = ["NS13", *via, "NS18", "NS19"]
+        network = {"gtfs_zip_sha256": "59357f69cad7fe56a1fb9fbd78f7741d4011e357430713442cc776db6505513c",
+                   "patterns": [short, {"id": "126cee7ebdde9e4d", "station_stop_ids": expanded}]}
+        evidence = {"direction": "ordered", "via": via, "relation_id": 2312797}
+        continuity = {"pairs": [{"from_stop": "NS13", "to_stop": "NS18", "pattern_ids": [short["id"]],
+                                 "evidence": [evidence]}]}
+        self.assertEqual(_reviewed_display_paths(network, continuity), {short["id"]: expanded})
+        self.assertEqual(short["station_stop_ids"], ["NS13", "NS18", "NS19"])
+        evidence["direction"] = "reverse"
+        with self.assertRaisesRegex(NetworkGeometryError, "physical path"):
+            _reviewed_display_paths(network, continuity)
+        network["gtfs_zip_sha256"] = "0" * 64
+        self.assertEqual(_reviewed_display_paths(network, continuity), {})
+
     def test_osm_collection_keeps_raw_evidence_and_normalizes_member_way(self):
         calls = []
 
@@ -172,6 +273,42 @@ class NetworkGeometryTests(unittest.TestCase):
         self.assertEqual(geometry["features"][0]["properties"]["line_ids"], ["NSL"])
         self.assertEqual(manifest["relations"][0]["way_ids"], [20])
         self.assertFalse(geometry["metadata"]["publication_allowed"])
+
+    def test_retained_december_relations_replay_offline_without_october_override(self):
+        from unittest.mock import patch
+        from sg_rail_station_data.storage import read_json
+        root = Path(__file__).resolve().parents[1]
+        expected = read_json(root / "config/stage3-approved-geometry-baseline.geojson")
+        with TemporaryDirectory() as tmp:
+            gtfs = Path(tmp) / "gtfs"
+            gtfs.mkdir()
+            for name in ("active-stations.json", "GTFSScheduleTrain.zip"):
+                (gtfs / name).touch()
+            # Replay the reviewed network without bundling the licensed timetable ZIP.
+            with ZipFile(root / expected["metadata"]["reconstruction"]["evidence_archive"]) as archive:
+                network = json.loads(archive.read("comparison/december-network.json"))
+                continuity = json.loads(archive.read("comparison/december-continuity.json"))
+                coverage = json.loads(archive.read("comparison/december-coverage.json"))
+            with patch("sg_rail_station_data.network_geometry.build_gtfs_network", return_value=(network, {})):
+                result = build_network_preview(
+                    gtfs_directory=gtfs, output_directory=Path(tmp) / "preview", repo_root=root,
+                    overpass_endpoint="https://overpass-api.de/api/interpreter",
+                    api_endpoint="https://api.openstreetmap.org/api/0.6", timeout_seconds=1,
+                    max_attempts=1, initial_backoff_seconds=0, maximum_backoff_seconds=0,
+                    minimum_interval_seconds=0, replay_reviewed_osm=True,
+                    approved_baseline_path=root / "config/stage3-approved-geometry-baseline.geojson",
+                    http_get=lambda *args, **kwargs: self.fail("Unexpected network access"),
+                )
+            manifest = read_json(result.output_directory / "manifest.json")
+            self.assertIsNone(manifest["geometry_override"])
+            self.assertEqual(manifest["geometry_change_count"], 0)
+            self.assertEqual(manifest["osm_relation_count"], 26)
+            self.assertEqual(manifest["physical_pair_count"], 427)
+            self.assertEqual(manifest["stop_match_review_count"], 0)
+            self.assertEqual(read_json(result.output_directory / "continuity.json"), continuity)
+            self.assertEqual(read_json(result.coverage_path), coverage)
+            self.assertFalse(manifest["publication_allowed"])
+            self.assertEqual(read_json(result.geojson_path)["features"], expected["features"])
 
     def test_non_operational_osm_way_is_rejected(self):
         def fake_get(url, *, timeout, max_bytes):

@@ -133,6 +133,18 @@ class SgWikiMapDataTests(unittest.TestCase):
         self.assertEqual(query["revids"], ["2"])
         self.assertEqual(query["mpdgroups"], [OVERLAY_ID])
 
+    def test_figure_renderer_requires_the_complete_shape_and_same_provenance(self):
+        figure = (MAP_HTML.replace('notheme"', 'notheme mw-file-description"')
+                  .replace('width: 100%; height:', 'min-width: 100%; min-height:')
+                  .replace('<img', '<img class="mw-file-element"'))
+        def discover(html):
+            return discover_embedded_map(html, title="Example station", revision_id=2, endpoint=ENDPOINT)
+        self.assertEqual(discover(figure), discover(MAP_HTML))
+        for changed in (figure.replace('min-width', 'width'), figure.replace('mw-file-element', 'other'),
+                        figure.replace('mw-file-description', 'other'), figure.replace('revid=2', 'revid=3')):
+            with self.subTest(changed=changed), self.assertRaises(SgWikiMapDataError):
+                discover(changed)
+
     def test_missing_preview_revision_still_pins_mapdata_to_page_revision(self):
         result = discover_embedded_map(
             MAP_HTML.replace("&amp;revid=2", ""), title="Example station",

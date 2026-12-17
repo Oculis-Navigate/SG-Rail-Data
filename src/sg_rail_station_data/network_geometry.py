@@ -28,7 +28,7 @@ from typing import Callable, Mapping
 
 from .sources.lta_gtfs import active_inventory
 from .station_catalog import station_codes_for_display
-from .network_continuity import check_continuity
+from .network_continuity import MATCH_RADIUS_METRES, check_continuity, line_point
 from .storage import atomic_write_bytes, atomic_write_json, read_json
 
 
@@ -47,6 +47,11 @@ LINE_DETAILS = {
 OSM_ROUTE_TYPES = frozenset({"subway", "light_rail", "monorail"})
 MAX_HTTP_BYTES = 32 * 1024 * 1024
 BBOX = (1.13, 103.60, 1.48, 104.10)
+DRESEL_ASIA = "https://ovp.dresel.systems/api-as/interpreter"
+REVIEWED_OSM = {
+    "D-028": "audit/evidence/2026-10-25-network-geometry-baseline-approval.json",
+    "D-062": "audit/evidence/2026-12-17-stage3-geometry.json",
+}
 
 
 class NetworkGeometryError(RuntimeError):
@@ -139,6 +144,17 @@ def _active_services(
     return active
 
 
+def _gtfs_point(stop: dict[str, str]) -> tuple[float, float]:
+    try:
+        longitude = float(stop['stop_lon'])
+        latitude = float(stop['stop_lat'])
+    except (KeyError, ValueError) as error:
+        raise NetworkGeometryError(f"GTFS stop {stop['stop_id']} has invalid coordinates") from error
+    if not (1.0 <= latitude <= 1.6 and 103.5 <= longitude <= 104.2):
+        raise NetworkGeometryError(f"GTFS stop {stop['stop_id']} is outside Singapore bounds")
+    return longitude, latitude
+
+
 def build_gtfs_network(gtfs_zip: Path, inventory_path: Path) -> tuple[dict[str, object], dict[str, object]]:
     """Validate a retained GTFS source and derive active station points/patterns."""
 
@@ -150,7 +166,7 @@ def build_gtfs_network(gtfs_zip: Path, inventory_path: Path) -> tuple[dict[str, 
         selected_date = date.fromisoformat(str(inventory["service_date"]))
     except (KeyError, ValueError) as error:
         raise NetworkGeometryError("GTFS active inventory has an invalid service_date") from error
-    rebuilt = active_inventory(raw, selected_date)
+    rebuilt = active_inventory(raw, selected_date, include_network_fingerprint="network_fingerprint" in inventory)
     if rebuilt != inventory:
         raise NetworkGeometryError(
             "GTFS ZIP does not reproduce the retained active-stations.json exactly"
@@ -180,6 +196,9 @@ def build_gtfs_network(gtfs_zip: Path, inventory_path: Path) -> tuple[dict[str, 
 
     patterns: dict[tuple[object, ...], dict[str, object]] = {}
     active_line_ids: set[str] = set()
+    # Associate platforms with lines through active calls, never stop ID suffixes
+    # or a cross-product of the parent's children and routes.
+    line_stops: dict[tuple[str, str], set[str]] = defaultdict(set)
     for trip_id, trip in active_trips.items():
         route_id = trip["route_id"]
         line_id = _line_id(route_id)
@@ -188,6 +207,7 @@ def build_gtfs_network(gtfs_zip: Path, inventory_path: Path) -> tuple[dict[str, 
         for _sequence, child_id in sorted(times_by_trip[trip_id]):
             child = stops[child_id]
             parent_id = child.get("parent_station") or child_id
+            line_stops[parent_id, line_id].add(child_id)
             if not parent_stops or parent_stops[-1] != parent_id:
                 parent_stops.append(parent_id)
         if len(parent_stops) < 2:
@@ -215,15 +235,17 @@ def build_gtfs_network(gtfs_zip: Path, inventory_path: Path) -> tuple[dict[str, 
     stations = []
     for row in inventory["stations"]:
         stop_id = row["stop_id"]
-        stop = stops[stop_id]
-        try:
-            latitude = float(stop["stop_lat"])
-            longitude = float(stop["stop_lon"])
-        except (KeyError, ValueError) as error:
-            raise NetworkGeometryError(f"GTFS station {stop_id} has invalid coordinates") from error
-        if not (1.0 <= latitude <= 1.6 and 103.5 <= longitude <= 104.2):
-            raise NetworkGeometryError(f"GTFS station {stop_id} is outside Singapore bounds")
+        longitude, latitude = _gtfs_point(stops[stop_id])
         line_ids = sorted({_line_id(route_id) for route_id in row["route_ids"]}, key=LINE_ORDER.index)
+        line_coordinates = {}
+        for line in line_ids:
+            children = sorted(line_stops[stop_id, line])
+            points = {_gtfs_point(stops[child]) for child in children}
+            if len(points) != 1:
+                raise NetworkGeometryError(
+                    f"GTFS {stop_id}/{line} needs review: no common platform point for {children}"
+                )
+            line_coordinates[line] = list(points.pop())
         station = {
             "stop_id": stop_id,
             "name": row["name"],
@@ -232,7 +254,7 @@ def build_gtfs_network(gtfs_zip: Path, inventory_path: Path) -> tuple[dict[str, 
             "line_ids": line_ids,
             "coordinates": [longitude, latitude],
         }
-        stations.append(station)
+        stations.append({**station, "line_coordinates": line_coordinates})
         station_features.append({
             "type": "Feature",
             "id": stop_id,
@@ -368,7 +390,8 @@ def collect_osm_geometry(
     """Collect route relations and normalize their member ways to GeoJSON."""
 
     overpass = _validate_endpoint(
-        overpass_endpoint, host="overpass-api.de", context="OSM Overpass endpoint"
+        overpass_endpoint, host="ovp.dresel.systems" if overpass_endpoint == DRESEL_ASIA else "overpass-api.de",
+        context="OSM Overpass endpoint"
     )
     api = _validate_endpoint(api_endpoint, host="api.openstreetmap.org", context="OSM API endpoint")
     source_directory.mkdir(parents=True, exist_ok=False)
@@ -381,6 +404,8 @@ def collect_osm_geometry(
         maximum_backoff_seconds=maximum_backoff_seconds, http_get=http_get,
     )
     atomic_write_bytes(source_directory / "discovery.json", discovery_raw)
+    if discovery.get("remark"):
+        raise NetworkGeometryError("OSM discovery reported a potentially incomplete response")
     elements = discovery.get("elements")
     if type(elements) is not list:
         raise NetworkGeometryError("OSM discovery response has no elements array")
@@ -605,7 +630,7 @@ def validate_geometry_baseline(document: object) -> dict[str, object]:
         or metadata["status"] != "approved"
         or metadata["publication_allowed"] is not False
         or metadata["approval_scope"] != "comparison_baseline_not_production_release"
-        or metadata["decision_id"] != "D-028"
+        or not isinstance(metadata["decision_id"], str) or metadata["decision_id"] not in REVIEWED_OSM
     ):
         raise NetworkGeometryError("Geometry baseline approval metadata is invalid")
     if type(document["features"]) is not list or metadata["feature_count"] != len(document["features"]):
@@ -701,8 +726,9 @@ def build_coverage(network: dict[str, object], geometry: dict[str, object]) -> d
     checks = []
     for station in network["stations"]:
         for line_id in station["line_ids"]:
+            point = line_point(station, line_id)
             distance = min(
-                _point_segment_metres(station["coordinates"], coordinates[index - 1], coordinates[index])
+                _point_segment_metres(point, coordinates[index - 1], coordinates[index])
                 for coordinates in by_line[line_id]
                 for index in range(1, len(coordinates))
             )
@@ -711,7 +737,7 @@ def build_coverage(network: dict[str, object], geometry: dict[str, object]) -> d
                 "station_name": station["name"],
                 "line_id": line_id,
                 "distance_metres": round(distance, 1),
-                "status": "review" if distance > 250 else "within_preview_tolerance",
+                "status": "review" if distance > MATCH_RADIUS_METRES else "within_preview_tolerance",
             })
     review_checks = [row for row in checks if row["status"] == "review"]
     return {
@@ -719,7 +745,7 @@ def build_coverage(network: dict[str, object], geometry: dict[str, object]) -> d
         "kind": "preview_rail_geometry_coverage",
         "status": "review_required" if review_checks else "preview_complete",
         "publication_allowed": False,
-        "tolerance_metres": 250,
+        "tolerance_metres": MATCH_RADIUS_METRES,
         "station_line_check_count": len(checks),
         "review_count": len(review_checks),
         "maximum_distance_metres": max((row["distance_metres"] for row in checks), default=0),
@@ -735,7 +761,10 @@ def build_coverage(network: dict[str, object], geometry: dict[str, object]) -> d
 
 def _reviewed_display_paths(network: dict, continuity: dict) -> dict:
     """Waypoints for drawing tracks only. Never rewrite scheduled stops/times."""
-    if network['gtfs_zip_sha256'] != '7a4f56076869e1c71d4019d34b23cec90fe0137d1a729967c66bfc8c18793d7f':
+    if network['gtfs_zip_sha256'] not in {
+        '7a4f56076869e1c71d4019d34b23cec90fe0137d1a729967c66bfc8c18793d7f',
+        '59357f69cad7fe56a1fb9fbd78f7741d4011e357430713442cc776db6505513c',
+    }:
         return {}
     patterns = {p['id']: p for p in network['patterns']}
     short = patterns.get('36315303a59b4eb2', {})
@@ -746,7 +775,7 @@ def _reviewed_display_paths(network: dict, continuity: dict) -> dict:
             or expanded != patterns.get('126cee7ebdde9e4d', {}).get('station_stop_ids')
             or not any(short['id'] in row['pattern_ids'] and row['from_stop'] == 'NS13'
                        and row['to_stop'] == 'NS18' and any(e['direction'] == 'ordered' and e['via'] == via
-                                                            for e in row['evidence'])
+                                                            and e['relation_id'] == 2312797 for e in row['evidence'])
                        for row in continuity['pairs'])):
         raise NetworkGeometryError('Reviewed Yishun–Braddell physical path evidence changed')
     return {short['id']: expanded}
@@ -799,8 +828,20 @@ def build_network_preview(
     output.mkdir(parents=True, exist_ok=False)
     network, stations = build_gtfs_network(gtfs_zip, inventory_path)
     active_line_ids = {line["id"] for line in network["lines"]}
+    baseline_document = (
+        read_json(approved_baseline_path)
+        if approved_baseline_path is not None and approved_baseline_path.is_file()
+        else None
+    )
+    replay_decision = None
     if replay_reviewed_osm:
-        approval = read_json(repo_root / 'audit/evidence/2026-10-25-network-geometry-baseline-approval.json')
+        baseline = validate_geometry_baseline(baseline_document)
+        replay_decision = baseline['metadata']['decision_id']
+        approval = read_json(repo_root / REVIEWED_OSM[replay_decision])
+        if sha256(approved_baseline_path.read_bytes()).hexdigest() != approval['candidate']['file_sha256']:
+            raise NetworkGeometryError('Reviewed OSM baseline hash mismatch')
+        if replay_decision == 'D-062':
+            overpass_endpoint = DRESEL_ASIA
         evidence = approval['retained_evidence']
         archive_path = repo_root / evidence['path']
         if sha256(archive_path.read_bytes()).hexdigest() != evidence['sha256']:
@@ -834,19 +875,21 @@ def build_network_preview(
         http_get=http_get,
     )
     continuity = check_continuity(network, source_manifest, output / 'sources/osm')
-    baseline_document = (
-        read_json(approved_baseline_path)
-        if approved_baseline_path is not None and approved_baseline_path.is_file()
-        else None
-    )
     raw_changes = compare_geometry(geometry, baseline_document)
     override = None
-    if replay_reviewed_osm:
+    if replay_decision == 'D-062':
+        meta = baseline_document['metadata']
+        if (geometry['features'] != baseline_document['features']
+                or source_manifest['source_timestamp'] != meta['osm_snapshot_timestamp']
+                or source_manifest['discovery_sha256'] != meta['reconstruction']['discovery_sha256']
+                or [(r['relation_id'], r['sha256']) for r in source_manifest['responses']]
+                != [(r['relation_id'], r['response_sha256']) for r in meta['source_relations']]):
+            raise NetworkGeometryError('December OSM replay differs from the reviewed D-062 evidence')
+    if replay_decision == 'D-028':
         # The hash-checked archive contains the response shortly AFTER the
         # approved October snapshot. Retain the later response for evidence,
         # but use D-028's reviewed coordinates for its one documented move.
-        if (baseline_document is None or sha256(approved_baseline_path.read_bytes()).hexdigest()
-                != approval['candidate']['file_sha256'] or raw_changes['count'] != 1
+        if (raw_changes['count'] != 1
                 or raw_changes['items'][0]['way_id'] != 380508287
                 or raw_changes['items'][0]['fields'] != ['geometry']):
             raise NetworkGeometryError('October fallback no longer matches the reviewed D-028 difference')
@@ -874,11 +917,12 @@ def build_network_preview(
         "station_count": len(network["stations"]),
         "geometry_feature_count": len(geometry["features"]),
         "osm_relation_count": len(source_manifest["relations"]),
-        "osm_source_mode": "retained October 2026 evidence" if replay_reviewed_osm else "live collection",
+        "osm_source_mode": f"retained {replay_decision} evidence" if replay_decision else "live collection",
         "coverage_review_count": coverage["review_count"],
         "geometry_override": override,
         "physical_pair_count": continuity['pair_count'],
         "physical_pair_review_count": continuity['review_count'],
+        "stop_match_review_count": continuity['stop_review_count'],
         "geometry_change_count": changes["count"],
         "approved_geometry_baseline": (
             {

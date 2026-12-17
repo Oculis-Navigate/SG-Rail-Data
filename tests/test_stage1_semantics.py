@@ -17,12 +17,20 @@ BUS_STOPS = (BusStop("99999", "Test Road", "Example Station Exit A", 1.3, 103.8)
 
 
 class Stage1SemanticsTests(unittest.TestCase):
-    def build(self, snapshot=None):
+    def build(self, snapshot=None, *, lift_reviews=None, destination_reviews=None):
         temporary = TemporaryDirectory()
         self.addCleanup(temporary.cleanup)
         root = Path(temporary.name)
         config = write_test_project(root)
         catalog = load_station_catalog(config.paths.station_catalog, expected_count=1)
+        if lift_reviews is not None or destination_reviews is not None:
+            path = config.paths.stage1_reviewed_decisions
+            document = json.loads(path.read_bytes())
+            if lift_reviews is not None:
+                document["lift_access_reviews"] = lift_reviews
+            if destination_reviews is not None:
+                document["destination_reviews"] = destination_reviews
+            path.write_text(json.dumps(document), encoding="utf-8")
         decisions = load_reviewed_decisions(config.paths.stage1_reviewed_decisions)
         return build_full_stage1(
             sgwiki_snapshot=snapshot or sgwiki_snapshot(),
@@ -195,6 +203,59 @@ class Stage1SemanticsTests(unittest.TestCase):
         self.assertEqual(accessibility["status"], "not_accessible")
         self.assertEqual(accessibility["evidence"], ["sgwiki_crossed_wheelchair_icon"])
         self.assertEqual(result.dataset["summary"]["not_accessible_exit_identity_count"], 1)
+
+    def test_destination_correction_is_guarded_and_preserves_source_evidence(self):
+        snapshot = sgwiki_snapshot()
+        source = snapshot["stations"][0]["source"]
+        key = "example/MRT:A"
+        rule = {"codes": ["NS99"], "page_id": source["page_id"], "revision_id": source["revision_id"],
+                "row_verbatim": ["A Test Landmark"], "evidence": ["Sign at A"],
+                "from_destination": "Test Landmark", "to_destination": "Station Street"}
+        original = self.build(snapshot).dataset["stations"][0]
+        corrected = self.build(snapshot, destination_reviews={key: rule}).dataset["stations"][0]
+        original["exits"][0]["destinations"] = ["Station Street"]
+        self.assertEqual(corrected, original)
+        self.assertEqual(source["entries"][0]["destination_verbatim"], "Test Landmark")
+        for patch in ({"codes": ["EW1"]}, {"page_id": 99}, {"revision_id": 99},
+                      {"row_verbatim": ["A Elsewhere"]}, {"from_destination": "Elsewhere"},
+                      {"to_destination": "Test Landmark"}, {"to_destination": ""}, {"evidence": []}):
+            with self.subTest(patch=patch), self.assertRaises(ContractError):
+                self.build(snapshot, destination_reviews={key: {**rule, **patch}})
+        with self.assertRaisesRegex(ContractError, "reviewed exits missing"):
+            self.build(snapshot, destination_reviews={"example/LRT:A": rule})
+        source["entries"].append(copy.deepcopy(source["entries"][0]))
+        with self.assertRaisesRegex(ContractError, "reviewed destination source changed"):
+            self.build(snapshot, destination_reviews={key: rule})
+
+    def test_operator_lift_requires_exact_review_not_just_an_absent_icon(self):
+        snapshot = sgwiki_snapshot()
+        source = snapshot["stations"][0]["source"]
+        key = "example/MRT:A"
+        rule = {"codes": ["NS99"], "page_id": source["page_id"], "revision_id": source["revision_id"],
+                "row_verbatim": ["A Test Landmark"], "evidence": ["Operator: lift at A"]}
+        self.assertEqual(self.build().dataset["stations"][0]["exits"][0]["accessibility"]["status"],
+                         "not_classified")
+        result = self.build(snapshot, lift_reviews={key: rule})
+        self.assertEqual(result.dataset["stations"][0]["exits"][0]["accessibility"], {
+            "status": "accessible", "evidence": rule["evidence"], "uninterpreted_source_icon": False,
+        })
+        self.assertEqual(source["entries"][0]["wheelchair_access"], "not_classified")
+        for patch in ({"codes": ["EW1"]}, {"page_id": 99}, {"revision_id": 99},
+                      {"row_verbatim": ["A Elsewhere"]}, {"evidence": []}, {"extra": True}):
+            with self.subTest(patch=patch), self.assertRaises(ContractError):
+                self.build(snapshot, lift_reviews={key: {**rule, **patch}})
+        with self.assertRaisesRegex(ContractError, "reviewed exits missing"):
+            self.build(snapshot, lift_reviews={"example/LRT:A": rule})
+        for patch in ({"has_uninterpreted_icon": True}, {"wheelchair_access": "not_accessible"}):
+            changed = copy.deepcopy(snapshot)
+            changed["stations"][0]["source"]["entries"][0].update(patch)
+            with self.subTest(patch=patch), self.assertRaisesRegex(ContractError, "conflicts"):
+                self.build(changed, lift_reviews={key: rule})
+        source["exit_statuses"] = [{"labels": ["A"], "scopes": ["MRT"], "destination_verbatim": "Test Landmark",
+                                    "status": "closed", "alternative_exits": [], "status_verbatim": "(Closed)",
+                                    "status_markup": "small.d-block.mx-auto.fw-normal.tx-center"}]
+        with self.assertRaisesRegex(ContractError, "conflicts"):
+            self.build(snapshot, lift_reviews={key: rule})
 
     def test_source_reported_closure_and_operating_hours_are_structured(self):
         snapshot = sgwiki_snapshot()

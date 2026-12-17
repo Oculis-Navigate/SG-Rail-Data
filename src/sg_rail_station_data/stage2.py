@@ -260,7 +260,11 @@ def _stage1_identity_index(
             _array(row["exits"], f"{context}.exits", nonempty=True)
         ):
             exit_context = f"{context}.exits[{exit_index}]"
-            exit_row = require_fields(exit_value, STAGE1_EXIT_FIELDS, exit_context)
+            fields = STAGE1_EXIT_FIELDS
+            if type(exit_value) is dict and "nearby_landmarks" in exit_value:
+                fields = fields | {"nearby_landmarks"}
+                _string_array(exit_value["nearby_landmarks"], f"{exit_context}.nearby_landmarks")
+            exit_row = require_fields(exit_value, fields, exit_context)
             identity, identity_label = _exit_id(exit_row["id"], f"{exit_context}.id")
             label = exact_str(exit_row["label"], f"{exit_context}.label")
             if label != identity_label:

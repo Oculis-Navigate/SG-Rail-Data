@@ -8,7 +8,7 @@ Every decision is guarded by the exact source facts it was reviewed against.
 
 from __future__ import annotations
 
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from hashlib import sha256
 import json
 from pathlib import Path
@@ -24,6 +24,8 @@ from .contracts import (
     string_list,
 )
 
+
+from .landmarks import validate_reviews
 
 SYSTEM_ORDER = {"MRT": 0, "LRT": 1}
 EXIT_LABEL = re.compile(r"[A-Z0-9]+")
@@ -52,6 +54,9 @@ class ReviewedDecisions:
     bus_overrides: dict[str, dict[str, Any]]
     station_connection_contracts: dict[str, dict[str, Any]]
     review_acceptances: dict[str, dict[str, Any]]
+    landmark_reviews: dict[str, dict[str, Any]] = field(default_factory=dict)
+    lift_access_reviews: dict[str, dict[str, Any]] = field(default_factory=dict)
+    destination_reviews: dict[str, dict[str, Any]] = field(default_factory=dict)
 
 
 def _exact_array(value: object, context: str, *, nonempty: bool = False) -> list[object]:
@@ -425,6 +430,33 @@ def _station_connection_contract(
     }
 
 
+def _exit_reviews(table: dict, kind: str) -> dict[str, dict[str, Any]]:
+    """Single-row reviews bind an intervention to one exit and one source revision."""
+    value = table.get(kind, {})
+    if type(value) is not dict:
+        fail(kind, "expected an object keyed by station ID/scoped exit ID")
+    fields = {"codes", "page_id", "revision_id", "row_verbatim", "evidence"}
+    if kind == "destination_reviews":
+        fields.update({"from_destination", "to_destination"})
+    for key, rule in value.items():
+        if not re.fullmatch(r"[a-z0-9-]+/(MRT|LRT|SHARED):[A-Z0-9]+", key):
+            fail(kind, f"invalid scoped identity {key}")
+        require_fields(rule, fields, key)
+        if kind == "destination_reviews":
+            old = exact_str(rule["from_destination"], f"{key}.from_destination")
+            new = exact_str(rule["to_destination"], f"{key}.to_destination")
+            if old == new:
+                fail(key, "destination review must change the displayed destination")
+        for field_name in ("page_id", "revision_id"):
+            exact_int(rule[field_name], f"{key}.{field_name}", minimum=1)
+        for field_name in ("codes", "evidence"):
+            string_list(rule[field_name], f"{key}.{field_name}", nonempty=True)
+        cells = _exact_array(rule["row_verbatim"], f"{key}.row_verbatim", nonempty=True)
+        for cell in cells:
+            exact_str(cell, f"{key}.row_verbatim", nonempty=False)
+    return value
+
+
 def load_reviewed_decisions(path: str | Path) -> ReviewedDecisions:
     """Load the complete reviewed-decision file using an exact schema."""
 
@@ -443,6 +475,7 @@ def load_reviewed_decisions(path: str | Path) -> ReviewedDecisions:
             "bus_exit_overrides",
             "station_connection_contracts",
             "review_acceptances",
+            *({"landmark_reviews", "lift_access_reviews", "destination_reviews"}.intersection(document) if isinstance(document, dict) else set()),
         },
         "stage1 reviewed decisions",
     )
@@ -527,6 +560,9 @@ def load_reviewed_decisions(path: str | Path) -> ReviewedDecisions:
         bus_overrides=bus_overrides,
         station_connection_contracts=station_connection_contracts,
         review_acceptances=review_acceptances,
+        landmark_reviews=validate_reviews(table.get("landmark_reviews", {})),
+        lift_access_reviews=_exit_reviews(table, "lift_access_reviews"),
+        destination_reviews=_exit_reviews(table, "destination_reviews"),
     )
 
 

@@ -3,6 +3,150 @@
     {
       "geometry": {
         "coordinates": [
+          103.8568881761164,
+          1.299081126105537
+        ],
+        "type": "Point"
+      },
+      "id": "bugis:MRT:D",
+      "properties": {
+        "approved_at": "2026-12-16T10:48:36.561713+00:00",
+        "based_on_coordinates": [
+          103.8568881761164,
+          1.299081126105537
+        ],
+        "based_on_source": "onemap",
+        "edit_id": "277bd1d2-facc-56cc-b059-85f4734ebddd",
+        "exit_id": "MRT:D",
+        "label": "D",
+        "ledger_entry_hash": "bc546bfd4a74a771cb8c598ce46b0cf0f70e879e96e21b0a3a786dd3809c07e7",
+        "mode": "override",
+        "review_note": "D-057: Retain the November MRT:D point from D-051, candidate 108 (onemap). Reject the competing SgWiki 42728 marker. Signs distinguish D at the escalator from G at the Guoco Midtown II doorway.",
+        "scope": "MRT",
+        "source_guard": {
+          "sgwiki_page_id": 175,
+          "sgwiki_revision_id": 42728
+        },
+        "station_codes": [
+          "EW12",
+          "DT14"
+        ],
+        "station_id": "bugis",
+        "station_name": "Bugis"
+      },
+      "type": "Feature"
+    },
+    {
+      "geometry": {
+        "coordinates": [
+          103.8574894,
+          1.2992995
+        ],
+        "type": "Point"
+      },
+      "id": "bugis:MRT:E",
+      "properties": {
+        "approved_at": "2026-12-17T06:51:27.693638+00:00",
+        "based_on_coordinates": [
+          103.8574894,
+          1.2992995
+        ],
+        "based_on_source": "osm",
+        "edit_id": "5f10314f-e778-5afa-9e50-710a6e6314e2",
+        "exit_id": "MRT:E",
+        "label": "E",
+        "ledger_entry_hash": "110f813e661d4fd9f680da481042269494e158727b17ac451622dc81d1d0f2f1",
+        "mode": "override",
+        "review_note": "D-059: Retain D-051 bugis:MRT:E, candidate 110 (osm) over SgWiki 42728. The existing point matches OSM E. SBS confirms the lift, not its precise coordinates. No evidence of relocation; avoid changing a reviewed point for a 4.7 m difference.",
+        "scope": "MRT",
+        "source_guard": {
+          "sgwiki_page_id": 175,
+          "sgwiki_revision_id": 42728
+        },
+        "station_codes": [
+          "EW12",
+          "DT14"
+        ],
+        "station_id": "bugis",
+        "station_name": "Bugis"
+      },
+      "type": "Feature"
+    },
+    {
+      "geometry": {
+        "coordinates": [
+          103.85714752525624,
+          1.299638234031808
+        ],
+        "type": "Point"
+      },
+      "id": "bugis:MRT:F",
+      "properties": {
+        "approved_at": "2026-12-17T06:51:27.693836+00:00",
+        "based_on_coordinates": [
+          103.85714752525624,
+          1.299638234031808
+        ],
+        "based_on_source": "lta_geojson",
+        "edit_id": "649c3e1b-c156-5f6d-ae61-1c79b29839e4",
+        "exit_id": "MRT:F",
+        "label": "F",
+        "ledger_entry_hash": "2b44732564a8023c0907bcbbb20d98dccd7e5b9dfef0d6c61577d4f19f12a490",
+        "mode": "override",
+        "review_note": "D-059: Retain D-051 bugis:MRT:F, candidate 111 (lta_geojson) over SgWiki 42728. Both are DUO basement connections. November F matches the LTA F record exactly. No F-labelled OSM node in this check. Retain the LTA point rather than move it 27.6 m toward E.",
+        "scope": "MRT",
+        "source_guard": {
+          "sgwiki_page_id": 175,
+          "sgwiki_revision_id": 42728
+        },
+        "station_codes": [
+          "EW12",
+          "DT14"
+        ],
+        "station_id": "bugis",
+        "station_name": "Bugis"
+      },
+      "type": "Feature"
+    },
+    {
+      "geometry": {
+        "coordinates": [
+          103.8570204,
+          1.2988371
+        ],
+        "type": "Point"
+      },
+      "id": "bugis:MRT:G",
+      "properties": {
+        "approved_at": "2026-12-16T10:48:36.563868+00:00",
+        "based_on_coordinates": [
+          103.8570204,
+          1.2988371
+        ],
+        "based_on_source": "osm",
+        "edit_id": "97f02300-3594-58ea-aaa4-958d878702e1",
+        "exit_id": "MRT:G",
+        "label": "G",
+        "ledger_entry_hash": "2fede26e35999f374f3167d10cf3e223f04a2061b8a23c8e9b19aece2aab18b9",
+        "mode": "override",
+        "review_note": "D-057: Retain the November MRT:G point from D-051, candidate 113 (osm). Reject the competing SgWiki 42728 marker. Signs distinguish D at the escalator from G at the Guoco Midtown II doorway.",
+        "scope": "MRT",
+        "source_guard": {
+          "sgwiki_page_id": 175,
+          "sgwiki_revision_id": 42728
+        },
+        "station_codes": [
+          "EW12",
+          "DT14"
+        ],
+        "station_id": "bugis",
+        "station_name": "Bugis"
+      },
+      "type": "Feature"
+    },
+    {
+      "geometry": {
+        "coordinates": [
           103.76306757330894,
           1.3779767448213691
         ],
@@ -25,7 +169,7 @@
         "scope": "LRT",
         "source_guard": {
           "sgwiki_page_id": 342,
-          "sgwiki_revision_id": 36376
+          "sgwiki_revision_id": 42346
         },
         "station_codes": [
           "DT1",
@@ -61,7 +205,7 @@
         "scope": "LRT",
         "source_guard": {
           "sgwiki_page_id": 342,
-          "sgwiki_revision_id": 36376
+          "sgwiki_revision_id": 42346
         },
         "station_codes": [
           "DT1",
@@ -97,7 +241,7 @@
         "scope": "LRT",
         "source_guard": {
           "sgwiki_page_id": 342,
-          "sgwiki_revision_id": 36376
+          "sgwiki_revision_id": 42346
         },
         "station_codes": [
           "DT1",
@@ -133,7 +277,7 @@
         "scope": "LRT",
         "source_guard": {
           "sgwiki_page_id": 342,
-          "sgwiki_revision_id": 36376
+          "sgwiki_revision_id": 42346
         },
         "station_codes": [
           "DT1",
@@ -169,7 +313,7 @@
         "scope": "MRT",
         "source_guard": {
           "sgwiki_page_id": 342,
-          "sgwiki_revision_id": 36376
+          "sgwiki_revision_id": 42346
         },
         "station_codes": [
           "DT1",
@@ -205,7 +349,7 @@
         "scope": "MRT",
         "source_guard": {
           "sgwiki_page_id": 342,
-          "sgwiki_revision_id": 36376
+          "sgwiki_revision_id": 42346
         },
         "station_codes": [
           "DT1",
@@ -241,7 +385,7 @@
         "scope": "MRT",
         "source_guard": {
           "sgwiki_page_id": 342,
-          "sgwiki_revision_id": 36376
+          "sgwiki_revision_id": 42346
         },
         "station_codes": [
           "DT1",
@@ -277,7 +421,7 @@
         "scope": "MRT",
         "source_guard": {
           "sgwiki_page_id": 342,
-          "sgwiki_revision_id": 36376
+          "sgwiki_revision_id": 42346
         },
         "station_codes": [
           "DT1",
@@ -313,7 +457,7 @@
         "scope": "MRT",
         "source_guard": {
           "sgwiki_page_id": 342,
-          "sgwiki_revision_id": 36376
+          "sgwiki_revision_id": 42346
         },
         "station_codes": [
           "DT1",
@@ -572,6 +716,41 @@
     {
       "geometry": {
         "coordinates": [
+          103.7845287516226,
+          1.293215985642286
+        ],
+        "type": "Point"
+      },
+      "id": "kent-ridge:MRT:D",
+      "properties": {
+        "approved_at": "2026-12-17T06:51:27.693860+00:00",
+        "based_on_coordinates": [
+          103.7845287516226,
+          1.293215985642286
+        ],
+        "based_on_source": "onemap",
+        "edit_id": "ec87997a-4b58-5c05-86b6-d53c5d63b568",
+        "exit_id": "MRT:D",
+        "label": "D",
+        "ledger_entry_hash": "b3079892908aac9691c13d10442cd3db65564b4c9a6456615d1466bfdddb64c6",
+        "mode": "override",
+        "review_note": "D-059: Retain D-051 kent-ridge:MRT:D, candidate 377 (onemap) over SgWiki 42084. November is closer to both LTA D and the OSM D basement entrance. The new pin is 1.6 m from OSM lift node 12106452469, not the D entrance node. A lift and an exit can differ.",
+        "scope": "MRT",
+        "source_guard": {
+          "sgwiki_page_id": 292,
+          "sgwiki_revision_id": 42084
+        },
+        "station_codes": [
+          "CC24"
+        ],
+        "station_id": "kent-ridge",
+        "station_name": "Kent Ridge"
+      },
+      "type": "Feature"
+    },
+    {
+      "geometry": {
+        "coordinates": [
           103.78515,
           1.2929
         ],
@@ -594,7 +773,7 @@
         "scope": "MRT",
         "source_guard": {
           "sgwiki_page_id": 292,
-          "sgwiki_revision_id": 41023
+          "sgwiki_revision_id": 42084
         },
         "station_codes": [
           "CC24"
@@ -979,7 +1158,7 @@
         "scope": "MRT",
         "source_guard": {
           "sgwiki_page_id": 233,
-          "sgwiki_revision_id": 28239
+          "sgwiki_revision_id": 42166
         },
         "station_codes": [
           "NE11"
@@ -991,11 +1170,11 @@
     }
   ],
   "metadata": {
-    "feature_count": 28,
+    "feature_count": 33,
     "kind": "stage2_reviewed_exit_coordinates",
     "ledger_file": "config/stage2-coordinate-ledger.json",
-    "ledger_head_entry_hash": "2bb772ff1849a876d858dcaedfd84da228a134a8209d4f25905ce06662fa7fe2",
-    "ledger_sha256": "5701000a152c19874c9d4b9e207ae34db51c50a0e34d2476476a47c78f19eb95",
+    "ledger_head_entry_hash": "b3079892908aac9691c13d10442cd3db65564b4c9a6456615d1466bfdddb64c6",
+    "ledger_sha256": "d75a79d6843b4ffb64c4af64e3140877f7bb3edd15acd0202dc9f7f1f7b92f91",
     "migrated_from": {
       "candidate_sha256": "cccac719c2a641e15df739aa943c1d3260d00d6d48ee09d6ed487b17faf66c0d",
       "kind": "human_reviewed_exit_coordinate_ssot",
@@ -1003,7 +1182,7 @@
       "repository": "mrt-data-v2",
       "ssot_sha256": "38dbd0886d5b16bf4571454c98e438b5d8ed27d828c25a67e4b9fe5df99ed3ec"
     },
-    "revision": 31,
+    "revision": 36,
     "schema_version": 1,
     "selection_policy": [
       "An exact human-reviewed override replaces Kartographer.",

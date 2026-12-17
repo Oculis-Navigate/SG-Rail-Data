@@ -1,0 +1,41 @@
+{
+  "approved_targets": {
+    "D-059": {
+      "config/stage2-coordinate-ledger.json": "d75a79d6843b4ffb64c4af64e3140877f7bb3edd15acd0202dc9f7f1f7b92f91",
+      "config/stage2-reviewed-coordinates.geojson": "e54b4b371d9946edd24c5ebfcf48311e1dde44b844f5bc2ee371d83190d694d7"
+    },
+    "D-060": {
+      "config/stage2-trusted-onemap-baseline.geojson": "384871a9b46498349606f4f24434e53ebf182f7fc0dfd3b6e7b5caec15eb7a05",
+      "config/stage2-trusted-supplemental-baseline.geojson": "b67ab89d1645b3b109c718c83ce12f35d90d967c810f66a022710d8a843b65a2"
+    },
+    "D-061": {
+      "config/stage2-approved-baseline.json": "12c8ae43ba3550ff05f542e086fd994b997a66a127fdf6e1ad763c17aa82c5be"
+    },
+    "D-062": {
+      "config/stage3-approved-geometry-baseline.geojson": "33edd8a9374897db4d1d57fa006ec64741aea67120a502f7fef6487b5aeddc0c"
+    },
+    "D-063": {
+      "config/stage3-release.json": "670f580475e2d7f6f6e99bdc4c601b533532f10aa6d30c7deeb297400c80c784"
+    }
+  },
+  "authorization": "the discrepancy what do we need to do?\n\napprove everything first then lets handle the discrepancies",
+  "basis": "Batch authorization in the owner conversation. The implementation derived the file hashes and verified replays; the owner did not separately inspect or sign hashes.",
+  "date_singapore": "2026-12-17",
+  "derived_asset_sha256": "4846cb018cae742c88fd02beabd65fbd72e3a297cb4b13282d45eed46454dd43",
+  "previous_files_sha256": {
+    "config/stage2-approved-baseline.json": "4e7bdc08aa4e934a5f6e584aa5b3cc8bdb7fc9e350a8bbac9885787e5907e0ca",
+    "config/stage2-coordinate-ledger.json": "68008ee964ffd2a86ffe4194536660cda522a37f70acbbf8e4b4104017d8a527",
+    "config/stage2-reviewed-coordinates.geojson": "d86947ca45692e30076fc43d1f10a0c93dceaa56ad7eabe31fa8025c285030ca",
+    "config/stage2-trusted-onemap-baseline.geojson": "ca602368eb9e3731d6702e7e6cfa75d9487192b0fc1cdb99a30e5d3097c21e34",
+    "config/stage2-trusted-supplemental-baseline.geojson": "d26396aacc4929d8c70f5b22ea9e0e28118283d4a37e5c12fe3a6b7da1ec7fda",
+    "config/stage3-approved-geometry-baseline.geojson": "e95e79d33d1aaf3a20efdaa25a9cbff2c18fd6c48b3bc6ec7a1aeb199e32ffaf",
+    "config/stage3-release.json": "9daaa114580dfa77b5a9fd3b898aee56079d6268602b1db6fdfaeba98d0470ed"
+  },
+  "review_material": {
+    "reports/2026-12-15-stage2-first-pass.json": "2d39750e9b91bdd6e697030c622848639b57038e7b5508cd98788f89984612dd",
+    "reports/2026-12-15-stage2-first-pass.md": "1097da2394c3f694c2e76f767e6791156a21531f5c2745fbcef84dd7cc748633",
+    "reports/2026-12-16-interchanges.md": "106b2482823fad6cc7d64bbef9e4452fbcfca998eed642ad331cb7e7b6c0b326",
+    "reports/2026-12-16-stage3-first-pass.md": "7f27e73a5e358ae363fdb5f56ae5c64f96bd0e358660cec1fe10a1b0cf860c13"
+  },
+  "scope": "Response to the pending Stage 2 coordinate batch, the 19 December track changes and the new geometry baseline and release manifest. Applies to these selections only. Excludes the separate platform and passenger guidance discrepancies, PR, deployment, signing, publishing and tag operations."
+}

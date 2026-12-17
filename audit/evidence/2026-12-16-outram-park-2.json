@@ -1,0 +1,158 @@
+{
+  "authorization": "lets accept december for outram. ready for stage 3?",
+  "baseline": "D-051",
+  "basis": "Coordinate selection, not survey or a claim of construction. The OSM entrance and the SBS diagram support the proposed placement; LTA agrees with November. The diagram cannot prove exact coordinates.",
+  "collection": "20261215T122138Z-landmarks-recollect",
+  "comparisons_retrieved_on": "2026-12-15",
+  "context": "The question was whether to accept the December adjustment for Outram Park Exit 2.",
+  "decision_date": "2026-12-16",
+  "effective_date": null,
+  "isolated_fallback_retirement_trial": {
+    "id": "20261216T110205Z-outram-2-only",
+    "removed_in_trial_only": "outram-park:MRT:2",
+    "result": "Exit 2 remains the selected SgWiki point. Only its stale guard finding disappears. All 614 output exit rows match the reviewed run. This trial remains blocked by other stations and exits.",
+    "sha256": "6977c8717f0579b11c31dd375e5ec7d1c378f7111493323a1afef4733066ec1e"
+  },
+  "original_guard_finding": {
+    "actual_page_id": 178,
+    "actual_revision_id": 42658,
+    "actual_station_codes": [
+      "EW16",
+      "NE3",
+      "TE17"
+    ],
+    "actual_station_name": "Outram Park",
+    "candidate_id": "MRT:1",
+    "exit_id": "MRT:2",
+    "expected_page_id": 178,
+    "expected_revision_id": 36647,
+    "expected_station_codes": [
+      "EW16",
+      "NE3",
+      "TE17"
+    ],
+    "expected_station_name": "Outram Park",
+    "original_exit_id": "MRT:2",
+    "reason": "trusted_onemap_source_guard_changed",
+    "severity": "ERROR",
+    "station_id": "outram-park"
+  },
+  "references": {
+    "lta-raw": {
+      "sha256": "7a57cb14cf7c621203938e944f99b41891284e5e67876c43d9f8f3ee3aa88ee6",
+      "url": "https://data.gov.sg/datasets/d_b39d3a0871985372d7e1637193335da5/view"
+    },
+    "osm-outram": {
+      "sha256": "9e4ab64060898310edb6bff6200efd229c3ac9f4ac1c27e646d6a289e54ed827",
+      "url": "https://api.openstreetmap.org/api/0.6/map?bbox=103.8380000,1.2798000,103.8409000,1.2820000"
+    },
+    "outram": {
+      "sha256": "d7e3b507e5cdf0b847aeabcf70654d485aab9eb92eee683b0013f8242f2ca267",
+      "url": "https://www.sbstransit.com.sg/Service/TrainInformation?TrainLine=NEL&Station=OTP"
+    }
+  },
+  "reviewed_run": "20261216T105108Z-bugis-applied",
+  "scope": "Accept only the December Outram Park MRT:2 source marker for the eventual Stage 2 baseline. Not approval of any other exit, full baseline, source retirement batch, Stage 3 or publication.",
+  "sha256": {
+    "config/stage2-approved-baseline.json": "4e7bdc08aa4e934a5f6e584aa5b3cc8bdb7fc9e350a8bbac9885787e5907e0ca",
+    "config/stage2-trusted-onemap-baseline.geojson": "ca602368eb9e3731d6702e7e6cfa75d9487192b0fc1cdb99a30e5d3097c21e34",
+    "reports/2026-12-15-stage2-first-pass.json": "2d39750e9b91bdd6e697030c622848639b57038e7b5508cd98788f89984612dd",
+    "runs/20261215T122138Z-landmarks-recollect/sources/sgwiki-mapdata/snapshot.json": "a20b58e9bf990ce5f0ef2ea3264460f893c6ed91148b8edc02bf14c9874c6bee",
+    "runs/20261216T105108Z-bugis-applied/stage2/changes.json": "4f9ab27da76fdbcbe7b47cd1616d607b2c441b1aebdda24b15c63fd85dc66d3f",
+    "runs/20261216T105108Z-bugis-applied/stage2/reviews.json": "f8cc25cec8dd8b95b0dd8ddc458a3ccb9c8d378ad5d3349095db6dfb0cc29fd0",
+    "runs/20261216T105108Z-bugis-applied/stage2/stations.json": "06335fa677beaab9356a138d25df8fa8b4e2eda7d2516d44d8565dd49e6a8faf",
+    "runs/20261216T110205Z-outram-2-only/stage2/reviews.json": "d5655d63a846b5c2d7851e4fad12cec173834da884ae5d94a4c549945cfde52c",
+    "runs/20261216T110205Z-outram-2-only/stage2/stations.json": "d405463feb778de369461b7d5ed769e05e4b2c91306ed443f40271fbb1fbab08"
+  },
+  "shift": {
+    "distance_metres": 35.583,
+    "exit_id": "MRT:2",
+    "from_coordinates": [
+      103.8389348373492,
+      1.281675345841593
+    ],
+    "reason": "coordinate_moved",
+    "review_threshold_metres": 25.0,
+    "severity": "WARNING",
+    "station_id": "outram-park",
+    "to_coordinates": [
+      103.83922,
+      1.28153
+    ]
+  },
+  "source_observation": {
+    "candidate": [
+      103.83922,
+      1.28153
+    ],
+    "destination": "Outram Road",
+    "distance": 35.583,
+    "exit_id": "MRT:2",
+    "focus": true,
+    "guard": true,
+    "label": "2",
+    "links": [
+      "https://www.sbstransit.com.sg/Service/TrainInformation?TrainLine=NEL&Station=OTP",
+      "https://landtransportguru.net/outram-park-station/"
+    ],
+    "lta": {
+      "new_m": 35.583,
+      "old_m": 0.0,
+      "point": [
+        103.8389348372173,
+        1.2816753456885712
+      ],
+      "record": {
+        "EXIT_CODE": "Exit 2",
+        "FMEL_UPD_D": "20251202172807",
+        "INC_CRC": "E6EE8657F042CAA7",
+        "OBJECTID": 24699,
+        "STATION_NA": "OUTRAM PARK MRT STATION"
+      },
+      "url": "https://data.gov.sg/datasets/d_b39d3a0871985372d7e1637193335da5/view"
+    },
+    "marker": {
+      "coordinates": [
+        103.83922,
+        1.28153
+      ],
+      "destination_verbatim": "Outram Road",
+      "feature_index": 12,
+      "label": "2",
+      "title": "[Exit-2]Exit 2"
+    },
+    "marker_url": "https://sgwiki.miraheze.org/w/api.php?action=query&prop=mapdata&revids=42658&mpdgroups=_2db8a5fa1ed195da40dd32f2fcd41d028eb82bc9&mpdparser=legacy&format=json&formatversion=2",
+    "note": "LTA aligns with November. December matches the OSM 2 entrance within 1 m and places it northeast of 1, as on the SBS locality diagram. Prefer December for the entrance, but the diagram is not survey evidence.",
+    "old": [
+      103.8389348373492,
+      1.281675345841593
+    ],
+    "old_source": "OneMap",
+    "osm": {
+      "file": "osm-outram",
+      "name": "Outram Park",
+      "new_m": 0.642,
+      "node": "1839614173",
+      "old_m": 35.955,
+      "point": [
+        103.8392251,
+        1.2815327
+      ],
+      "ref": "2",
+      "timestamp": "2024-12-31T07:38:28Z",
+      "url": "https://www.openstreetmap.org/node/1839614173/history/6",
+      "version": 6
+    },
+    "proposed": [
+      103.83922,
+      1.28153
+    ],
+    "revision_from": 36647,
+    "revision_to": 42658,
+    "severity": "WARNING",
+    "sgwiki": "https://sgwiki.miraheze.org/index.php?oldid=42658",
+    "station": "Outram Park",
+    "station_id": "outram-park",
+    "suggestion": "move"
+  }
+}
