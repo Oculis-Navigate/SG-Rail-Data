@@ -6,9 +6,10 @@ import re
 import shutil
 import subprocess
 import tempfile
-from datetime import date
+from datetime import date, datetime
 from hashlib import sha256
 from pathlib import Path
+from zoneinfo import ZoneInfo
 
 from sg_rail_station_data.audit import audit_status
 
@@ -256,9 +257,25 @@ def review_keys(base, rows):
     ]
 
 
-def prepare(v, run, base, collection, finding_runs=()):
+def activation(candidate, *, promotion_day=None):
+    """Optional, review-bound Singapore service day; not the version or collection date."""
+    if "effective_from" not in candidate:
+        return None  # Historical releases and ordinary refreshes activate on publication.
+    value = candidate["effective_from"]
+    require(isinstance(value, str) and re.fullmatch(r"[0-9]{4}-[0-9]{2}-[0-9]{2}", value),
+            "Use YYYY-MM-DD for effective_from")
+    day = date.fromisoformat(value)
+    require(value == candidate["service_date"], "Replay the opening-day inventory for effective_from")
+    require(promotion_day is None or promotion_day >= day,
+            f"Cannot promote before {value} (Asia/Singapore)")
+    return day
+
+
+def prepare(v, run, base, collection, finding_runs=(), *, effective_from=None):
     root = Path("changesets") / v
     manifest = load(run / "manifest.json")
+    timing = {} if effective_from is None else {"effective_from": effective_from}
+    activation({**timing, "service_date": manifest["configuration"]["service_date"]})
     require(
         manifest["status"] == "complete" and manifest["data_release_created"] is True,
         "Need a completed final replay after review",
@@ -305,6 +322,7 @@ def prepare(v, run, base, collection, finding_runs=()):
             "base": base,
             "run_id": manifest["run_id"],
             "service_date": manifest["configuration"]["service_date"],
+            **timing,
             "ledger_head": audit["ledger_head"],
             "collection_run": live["run_id"],
             "finding_runs": history,
@@ -327,6 +345,7 @@ def prepare(v, run, base, collection, finding_runs=()):
 
 
 def notes(root, m):
+    start = activation(m)
     r = load(root / "review.json")
 
     def prose(text):
@@ -401,6 +420,7 @@ def notes(root, m):
             "",
             prose(r["summary"]),
             "",
+            *([f"Effective from: {start} (Asia/Singapore).", ""] if start else []),
             "## Changes",
             *(
                 [f"- {key} — {prose(r['explanations'][key])}" for key in keys]
@@ -421,9 +441,10 @@ def notes(root, m):
     )
 
 
-def verify(v, out=None):
+def verify(v, out=None, *, for_promotion=False):
     root = Path("changesets") / v
     m = load(root / "candidate.json")
+    activation(m, promotion_day=datetime.now(ZoneInfo("Asia/Singapore")).date() if for_promotion else None)
     require(
         m["version"] == v and re.fullmatch("[0-9a-f]{40}", m["base"]),
         "Invalid candidate identity",
@@ -590,8 +611,10 @@ def main():
                            help="Additional matching evidence outside the collection/replay runs directories")
             p.add_argument("--run-dir", type=Path, required=True)
             p.add_argument("--base", default="HEAD")
+            p.add_argument("--effective-from", help="First Singapore service day (YYYY-MM-DD); must match replay")
         if cmd == "verify":
             p.add_argument("--out", type=Path)
+            p.add_argument("--for-promotion", action="store_true", help="Reject a future effective_from before tagging")
     p = sub.add_parser("gate")
     p.add_argument("base")
     p.add_argument("--staged", action="store_true")
@@ -601,12 +624,13 @@ def main():
     v = args.version
     version(v)
     if args.cmd == "prepare":
-        return prepare(v, args.run_dir, args.base, args.collection, args.finding_run)
+        return prepare(v, args.run_dir, args.base, args.collection, args.finding_run,
+                       effective_from=args.effective_from)
     root = Path("changesets") / v
     if args.cmd == "notes":
         (root / "changes.md").write_text(notes(root, load(root / "candidate.json")))
     else:
-        verify(v, args.out)
+        verify(v, args.out, for_promotion=args.for_promotion)
 
 
 if __name__ == "__main__":

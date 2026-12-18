@@ -62,6 +62,14 @@ For affirmative lift access, use `lift_access_reviews` in the Stage 1 decisions 
 
 6. Stage inputs, approved decisions, ledger and complete candidate together. The pre-commit hook checks the staged data change against `origin/main`, rejects missing/rewritten packages and verifies offline reproduction. The commit-message hook checks the documented categories and run ID for a staged review. Pre-push runs tests/config/audit. Use `git log` or `git blame` on `changesets/<version>/review.json` and follow its sign-offs to the ledger; the GitHub PR records the authenticated review. Hooks are not access controls. CI independently validates the PR diff and replay with no source credentials. Draft audit records alone do not publish anything. Rebase and regenerate if the reviewed base is stale.
 
+## Prepare a network opening in advance
+
+For an opening, collect and replay the **opening service day** with `--service-date YYYY-MM-DD` and pass the same date to `dataset.py prepare` as `--effective-from YYYY-MM-DD`. Review the official opening evidence and timing in the PR. Do not infer opening from a tag, a GTFS download date, or a future stop appearing in a timetable. Omission means the ordinary, immediately usable release contract. The version remains independent of both dates.
+
+`effective_from` is an inclusive Singapore date for the **whole** reference, including aliases, exits and track geometry. It appears in `candidate.json`, verified release notes and `manifest.json`. Different opening days need separate generations. A dated candidate must replay that service day, including the normal geometry and intervention approvals. The date is not a claim that trains run at midnight: consumers must still use each trip's GTFS service day, including times past 24:00.
+
+Review and `verify --out <new-directory>` can happen early. The protected workflow uses `verify --for-promotion` before tagging. It rejects early promotion so older clients that only know `latest` cannot switch early. Dispatch on or after the date once opening is confirmed, not on an unattended timer. If delayed, hold promotion and re-review a corrected candidate; do not change a published tag. Pair a new Journey graph with the exact new Rail manifest and fingerprint. No future generation is published by merging its PR.
+
 ## Required GitHub administration (not configured by a checkout)
 
 Before enabling promotion:

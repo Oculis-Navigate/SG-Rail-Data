@@ -47,7 +47,7 @@ jobs:
           test "$ENABLED" = true
           test "$(gh api "repos/$GITHUB_REPOSITORY/commits/main" --jq .sha)" = "$GITHUB_SHA"
           uv run python -m unittest discover -s tests -q
-          uv run python scripts/dataset.py verify "$VERSION" --out "$RUNNER_TEMP/assets"
+          uv run python scripts/dataset.py verify "$VERSION" --for-promotion --out "$RUNNER_TEMP/assets"
           candidate="changesets/$VERSION/candidate.json"
           previous=$(jq -r '.previous // empty' "$candidate")
           releases=$(gh api --paginate "repos/$GITHUB_REPOSITORY/releases?per_page=100" --jq '.[] | select((.draft or .prerelease) | not) | .tag_name')

@@ -2,6 +2,7 @@ import json
 import tempfile
 import unittest
 from contextlib import chdir
+from datetime import date
 from pathlib import Path
 from unittest.mock import patch
 
@@ -16,6 +17,19 @@ class DatasetReleaseTests(unittest.TestCase):
         for v in ["../tag", "2026.02.31.1", "2026.10.06.0", "2026.10.06.01"]:
             with self.assertRaises(ValueError):
                 dataset.version(v)
+
+    def test_activation_is_optional_but_never_inferred_or_early(self):
+        m = {"service_date": "2026-12-26"}
+        eve, opening = date(2026, 12, 25), date(2026, 12, 26)
+        self.assertIsNone(dataset.activation(m, promotion_day=eve))
+        for invalid in (None, 20261226, "", "20261226", "2026-02-29", "2026-12-25", "2026-12-26T00:00:00Z"):
+            with self.subTest(invalid=invalid), self.assertRaises(ValueError):
+                dataset.activation({**m, "effective_from": invalid})
+        m["effective_from"] = m["service_date"]
+        self.assertEqual(dataset.activation(m), opening)  # Offline replay before opening.
+        with self.assertRaisesRegex(ValueError, "Cannot promote"):
+            dataset.activation(m, promotion_day=eve)
+        self.assertEqual(dataset.activation(m, promotion_day=opening), opening)
 
     def test_stage3_release_artifact_is_pinned_and_attributed(self):
         import hashlib
@@ -118,6 +132,9 @@ class DatasetReleaseTests(unittest.TestCase):
             self.assertIn(
                 "Stage 2 stations/admiralty/A: coordinates", dataset.notes(root, m)
             )
+            self.assertNotIn("Effective from:", dataset.notes(root, m))
+            m["effective_from"] = m["service_date"]
+            self.assertIn("Effective from: 2026-11-01 (Asia/Singapore).", dataset.notes(root, m))
             dataset.write(root / "candidate.json", m)
             dataset.git("add", ".")
             with patch.object(dataset, "verify") as verify:
