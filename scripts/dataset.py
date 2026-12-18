@@ -271,11 +271,37 @@ def activation(candidate, *, promotion_day=None):
     return day
 
 
+# LTA's 24 November factsheet, paragraph 2 (see docs/dataset-releases.md).
+# This is a lower bound on publishing to legacy `latest` consumers, not a
+# general rule about first trains, nor evidence that the opening took place.
+EAST_OPENING = datetime(2026, 12, 26, 12, tzinfo=ZoneInfo("Asia/Singapore"))
+EAST_STATIONS = {"bedok-south", "sungei-bedok", "xilin"}
+
+
+def check_opening(base, effective, *, now=None):
+    """Apply the additional gate only when first adding the opening inventory."""
+    def station_ids(doc):
+        return {s["id"] for s in doc["stations"]}
+
+    current = station_ids(load(BASELINES[0]))
+    if not current & EAST_STATIONS:
+        return False
+    previous = station_ids(json.loads(git("show", f"{base}:{BASELINES[0]}")))
+    if not (current - previous) & EAST_STATIONS:
+        return False
+    require(EAST_STATIONS <= current, "Incomplete TEL5 / DTL3e opening inventory")
+    require(effective is not None and effective >= EAST_OPENING.date(),
+            "TEL5 / DTL3e requires an effective_from on or after 2026-12-26")
+    require(now is None or now >= EAST_OPENING,
+            "Cannot promote TEL5 / DTL3e before 2026-12-26 12:00 (Asia/Singapore)")
+    return True
+
+
 def prepare(v, run, base, collection, finding_runs=(), *, effective_from=None):
     root = Path("changesets") / v
     manifest = load(run / "manifest.json")
     timing = {} if effective_from is None else {"effective_from": effective_from}
-    activation({**timing, "service_date": manifest["configuration"]["service_date"]})
+    start = activation({**timing, "service_date": manifest["configuration"]["service_date"]})
     require(
         manifest["status"] == "complete" and manifest["data_release_created"] is True,
         "Need a completed final replay after review",
@@ -290,6 +316,7 @@ def prepare(v, run, base, collection, finding_runs=(), *, effective_from=None):
     require(audit["status"] == "valid", "Pending audit decision")
     check_exit_review_approvals(audit)
     base = git("rev-parse", "--verify", base + "^{commit}").decode().strip()
+    check_opening(base, start)
     previous = prior(base)
     require(not previous or version(v) > version(previous), "Version must increase")
     live = load(collection / "manifest.json")
@@ -346,6 +373,7 @@ def prepare(v, run, base, collection, finding_runs=(), *, effective_from=None):
 
 def notes(root, m):
     start = activation(m)
+    opening = check_opening(m["base"], start)
     r = load(root / "review.json")
 
     def prose(text):
@@ -421,6 +449,8 @@ def notes(root, m):
             prose(r["summary"]),
             "",
             *([f"Effective from: {start} (Asia/Singapore).", ""] if start else []),
+            *(["TEL5 / DTL3e: not before 26 December 2026, 12:00 (Asia/Singapore). "
+               "Check operator notices for first passenger trains.", ""] if opening else []),
             "## Changes",
             *(
                 [f"- {key} — {prose(r['explanations'][key])}" for key in keys]
@@ -444,7 +474,8 @@ def notes(root, m):
 def verify(v, out=None, *, for_promotion=False):
     root = Path("changesets") / v
     m = load(root / "candidate.json")
-    activation(m, promotion_day=datetime.now(ZoneInfo("Asia/Singapore")).date() if for_promotion else None)
+    now = datetime.now(ZoneInfo("Asia/Singapore")) if for_promotion else None
+    start = activation(m, promotion_day=now.date() if now else None)
     require(
         m["version"] == v and re.fullmatch("[0-9a-f]{40}", m["base"]),
         "Invalid candidate identity",
@@ -457,6 +488,7 @@ def verify(v, out=None, *, for_promotion=False):
     require(
         re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9._-]{0,127}", m["run_id"]), "Invalid run ID"
     )
+    check_opening(m["base"], start, now=now)
     status = audit_status(Path.cwd())
     require(
         status["status"] == "valid" and status["ledger_head"] == m["ledger_head"],
