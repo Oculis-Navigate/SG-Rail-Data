@@ -70,6 +70,12 @@ For an opening, collect and replay the **opening service day** with `--service-d
 
 Review and `verify --out <new-directory>` can happen early. The protected workflow uses `verify --for-promotion` before tagging. It rejects early promotion so older clients that only know `latest` cannot switch early. Dispatch on or after the date once opening is confirmed, not on an unattended timer. If delayed, hold promotion and re-review a corrected candidate; do not change a published tag. Pair a new Journey graph with the exact new Rail manifest and fingerprint. No future generation is published by merging its PR.
 
+### TEL5 and DTL3e: 26 December 2026
+
+The [LTA factsheet of 24 November, paragraph 2](https://www.lta.gov.sg/content/ltagov/en/newsroom/2026/11/news-releases/factsheet--lta-launches-new-3d-animated-series-to-introduce-chil.html) specifies **12:00 Singapore time (04:00 UTC)**. Retrieved 18 December; SHA-256 `68b3462c826951adac8dd5bb70090898f667e3f27501e418be51e7ad7a1e692c`. The first inventory adding Xilin, Bedok South or Sungei Bedok must contain all three and declare `--effective-from` on or after 26 December. `verify --for-promotion` checks both the reviewed date and the announced noon minimum. Earlier offline review still works. Ordinary later updates do not inherit a mandatory date.
+
+This protects readers that use `latest` immediately. It does not retime the GTFS archive or certify the opening. The 18 December Saturday template includes pre-noon extension calls. Check operator instructions for morning service and first trains, and **wait for confirmation even after noon**. Hold a delayed opening; never substitute construction or comparison tracks for approved physical geometry. After protected promotion, qualify Journey against the new Rail manifest digest, not just the calendar date.
+
 ## Required GitHub administration (not configured by a checkout)
 
 Before enabling promotion:
