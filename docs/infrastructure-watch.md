@@ -30,7 +30,7 @@ uv run --frozen python scripts/watch_rail.py validate   # offline inputs only
 uv run --frozen python scripts/watch_rail.py scan       # public, normally a few minutes
 ```
 
-Exit 0 = no monitored difference; 2 = inspect findings; 1 = incomplete or invalid. The workflow also reports timeouts and setup failures. The GitHub summary links to affected pages. Untrusted headlines are not interpolated into Markdown or shell commands.
+Exit 0 = no monitored difference; 2 = inspect findings; 1 = incomplete or invalid. The workflow also reports timeouts and setup failures. The GitHub summary links to affected pages. For a remote check, `gh run view RUN_ID --log | grep '"stations_expected"'` shows the coverage counts, failed source IDs, error types and HTTP status (if any), changed keys and station IDs. An incomplete scan can still find a real change. Check every missing source separately; do not accept a partial snapshot. Untrusted headlines are not interpolated into Markdown or shell commands.
 
 ## Resolve a finding
 
