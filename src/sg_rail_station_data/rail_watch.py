@@ -14,6 +14,8 @@ from urllib.request import HTTPRedirectHandler, Request, build_opener
 
 from bs4 import BeautifulSoup
 
+from .opening_notices import dated_opening, upcoming
+
 
 WIKI = 'https://sgwiki.miraheze.org/w/api.php'
 SBS = 'https://www.sbstransit.com.sg/Service/TrainInformation'
@@ -22,6 +24,8 @@ NEWS = {
             'li.item h5.title a[href]', '/content/ltagov/en/newsroom/'),
     'SMRT': ('https://www.smrt.com.sg/news-publications/newsroom/media-releases/',
              'a[href]', '/news-publications/newsroom/media-releases/'),
+    'SMRTService': ('https://www.smrt.com.sg/news-publications/newsroom/service-announcements/',
+                    'a[href]', '/news-publications/newsroom/service-announcements/'),
     'SBS': ('https://www.sbstransit.com.sg/news', 'a[href]', '/news/'),
 }
 LINES = {'DTL': 'NEW', 'NEL': 'CQY'}
@@ -125,12 +129,26 @@ def station_page(text, line, code):
                        **{k: digest(v) for k, v in sections.items()}}
 
 
-def news_index(text, name):
+def news_index(text, name, notices=None, failures=None):
     _, selector, prefix = NEWS[name]
     soup = BeautifulSoup(text, 'html.parser')
-    items = unique((n['href'], clean(n)) for n in soup.select(selector)
-                   if n['href'].startswith(prefix) and n['href'] != prefix)
+    nodes = [n for n in soup.select(selector) if n['href'].startswith(prefix) and n['href'] != prefix]
+    items = unique((n['href'], clean(n)) for n in nodes)
     require(len(items) >= 3 and all(items.values()), 'empty or incomplete notice index')
+    if notices is not None:
+        malformed = False
+        for node in nodes:
+            try:
+                lead = dated_opening(name, node, items[node['href']])
+            except ValueError:
+                if failures is None:
+                    raise
+                malformed = True
+                continue  # A bad card must not suppress other leads or the general index diff.
+            if lead:
+                notices.append(lead)
+        if malformed:
+            failures.append({'source': 'notice:'+name, 'error': 'invalid_opening_card'})
     # Include all items, not a keyword filter. Keep compact locators for recent additions.
     recent = list(items.items())
     if name == 'LTA':
@@ -145,7 +163,7 @@ def collect(stations, get=fetch, pause=time.sleep, *, include_wiki=True):
     if include_wiki:
         pages = unique((row['source']['page_id'], row) for row in stations)
         require(pages, 'no station pages')
-    failures, wiki, signals, headlines = [], [], {}, {}
+    failures, wiki, signals, headlines, notices = [], [], {}, {}, []
 
     def check(key, url, parse):
         try:
@@ -164,7 +182,7 @@ def collect(stations, get=fetch, pause=time.sleep, *, include_wiki=True):
         wiki.extend(check(f'SgWiki:{offset+1}-{offset+len(batch)}', url,
                           lambda text: wiki_batch(text, batch)) or [])
     for name, (url, _, _) in NEWS.items():
-        result = check('notice:'+name, url, lambda text: news_index(text, name))
+        result = check('notice:'+name, url, lambda text: news_index(text, name, notices, failures))
         if result:
             signals['notice:'+name], headlines[name] = result
     for line, seed in LINES.items():
@@ -185,7 +203,7 @@ def collect(stations, get=fetch, pause=time.sleep, *, include_wiki=True):
             elif current != inventory:
                 failures.append({'source': key, 'error': 'inventory_changed_during_scan'})
     return {'failed': failures, 'wiki': sorted(wiki, key=lambda x: x['station']),
-            'signals': signals, 'headlines': headlines}
+            'signals': signals, 'headlines': headlines, 'notices': notices}
 
 
 def validate_reference(reference, today):
@@ -243,4 +261,5 @@ def compare_scan(reference, stage, scan, today):
     if today >= service:
         due.extend('provisional_layout:'+r['id'] for r in stage['stations']
                    if r['layout_coverage'].get('provisional'))
-    return {'failed': scan['failed'], 'wiki': scan['wiki'], 'changes': changes, 'due': due}
+    return {'failed': scan['failed'], 'wiki': scan['wiki'], 'changes': changes, 'due': due,
+            'openings': upcoming(scan.get('notices', []), today)}

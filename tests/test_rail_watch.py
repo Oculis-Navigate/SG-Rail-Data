@@ -70,7 +70,7 @@ class PublicInputsTests(unittest.TestCase):
         self.assertEqual(len(calls), len(watch.NEWS) + len(watch.LINES))
         self.assertFalse(any(url.startswith(watch.WIKI) for url in calls))
         self.assertEqual({row['source'] for row in result['failed']},
-                         {'notice:LTA', 'notice:SMRT', 'notice:SBS', 'DTL:NEW', 'NEL:CQY'})
+                         {'notice:LTA', 'notice:SMRT', 'notice:SMRTService', 'notice:SBS', 'DTL:NEW', 'NEL:CQY'})
 
     def test_failed_sources_do_not_hide_other_findings(self):
         def get(url):
@@ -78,7 +78,7 @@ class PublicInputsTests(unittest.TestCase):
                 return query({**PAGE, 'lastrevid': 6})
             raise TimeoutError('server content must not escape')
         result = watch.collect([STATION], get=get, pause=lambda _: None)
-        self.assertEqual(len(result['failed']), 5)
+        self.assertEqual(len(result['failed']), 6)
         self.assertEqual(result['wiki'][0]['to'], 6)
         self.assertNotIn('server content', str(result))
 

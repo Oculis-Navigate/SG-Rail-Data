@@ -9,7 +9,9 @@ on:
       - 'monitoring/**'
       - 'config/stage*-approved-baseline.json'
       - 'src/sg_rail_station_data/rail_watch.py'
+      - 'src/sg_rail_station_data/opening_notices.py'
       - 'scripts/watch_rail.py'
+      - 'scripts/notify_openings.py'
       - '.github/workflows/watch-infrastructure.yml'
 
 permissions: {}
@@ -28,6 +30,9 @@ jobs:
       event: ${{ steps.watch.outputs.event }}
       stations: ${{ steps.watch.outputs.stations }}
       failures: ${{ steps.watch.outputs.failures }}
+      openings: ${{ steps.watch.outputs.openings }}
+      only_openings: ${{ steps.watch.outputs.only_openings }}
+      quarterly: ${{ steps.watch.outputs.quarterly }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -49,8 +54,17 @@ jobs:
           # The rendered summary isn't available via gh run view --log. Keep
           # diagnostics to structured source IDs, classes, status codes and keys.
           if [[ -s "$result" ]]; then
-            jq -c '{status,scope,stations_expected,signals_received,failed:[.failed[] | {source,error,http}],changed:(.changes|keys),affected}' "$result"
+            jq -c '{status,scope,stations_expected,signals_received,failed:[.failed[] | {source,error,http}],changed:(.changes|keys),affected,opening_days:([.openings[].day]|unique)}' "$result"
             jq -e '.scope == "operators_only" and .stations_expected == 0 and .wiki == []' "$result" >/dev/null
+            openings=$(jq -ce '{rows:.openings,complete:([.failed[].source|startswith("notice:")]|any|not)}' "$result")
+            [[ ${#openings} -lt 16000 ]] || exit 1
+            echo "openings=$openings" >> "$GITHUB_OUTPUT"
+            if jq -e '.openings != [] and .changes == {} and .due == [] and .failed == []' "$result" >/dev/null; then
+              echo 'only_openings=true' >> "$GITHUB_OUTPUT"
+            fi
+            if jq -e '.due | index("quarterly_local_collection") != null' "$result" >/dev/null; then
+              echo 'quarterly=true' >> "$GITHUB_OUTPUT"
+            fi
           fi
           if [[ $rc != 0 ]]; then
             failures=$(jq -er '.failed | length' "$result")
@@ -69,23 +83,25 @@ jobs:
           exit "$rc"
 
   notify:
-    # No checkout, raw notices, secrets or write access to releases. Validate IDs again below.
-    if: >-
-      always() && github.ref == 'refs/heads/main' && github.repository == 'Oculis-Navigate/SG-Rail-Data'
-      && (needs.scan.result == 'failure' || needs.scan.result == 'cancelled')
+    # Also reconcile outstanding dates when the last notice disappears on a clean scan.
+    if: always() && github.ref == 'refs/heads/main' && github.repository == 'Oculis-Navigate/SG-Rail-Data'
     needs: scan
     runs-on: ubuntu-24.04
     permissions:
+      contents: read
       issues: write
     timeout-minutes: 3
+    env:
+      OWNER: ${{ vars.RAIL_MAINTAINER || vars.DATASET_MAINTAINER || 'Oculis-Navigate/dataset-admins' }}
     steps:
-      - name: Keep one open review thread; do not auto-close or accept old findings
+      - name: Keep one open operator thread; do not auto-close or accept old findings
+        if: needs.scan.result != 'success' && needs.scan.outputs.only_openings != 'true'
         env:
           GH_TOKEN: ${{ github.token }}
           EVENT: ${{ needs.scan.outputs.event }}
           FAILURES: ${{ needs.scan.outputs.failures }}
           STATIONS: ${{ needs.scan.outputs.stations }}
-          OWNER: ${{ vars.RAIL_MAINTAINER || vars.DATASET_MAINTAINER || 'Oculis-Navigate/dataset-admins' }}
+          QUARTERLY: ${{ needs.scan.outputs.quarterly }}
         shell: bash
         run: |
           set -euo pipefail
@@ -104,6 +120,9 @@ jobs:
           fi
           body="$marker
           ${prefix}$coverage [Check the operator scan and source diagnostics]($link). SgWiki is outside this scan. Confirm effective dates and physical paths before retiming. [Review procedure](https://github.com/Oculis-Navigate/SG-Rail-Data/blob/main/docs/infrastructure-watch.md)."
+          if [[ $QUARTERLY == true ]]; then
+            body+=$'\n- [ ] Quarterly full local collection due: refresh LTA GTFS and all SgWiki stations, then run the [impact report](https://github.com/Oculis-Navigate/SG-Rail-Data/blob/main/docs/infrastructure-watch.md#generate-the-timing-worklist).'
+          fi
           if [[ -n "$STATIONS" ]]; then
             read -ra stations <<< "$STATIONS"
             for sid in "${stations[@]}"; do
@@ -124,3 +143,24 @@ jobs:
           if [[ ${last:-$original} != "$marker" ]]; then
             gh api -X POST "$api/$hits/comments" -f body="$body" --silent
           fi
+
+      - name: Require the opening result from every completed scan
+        if: always() && needs.scan.outputs.openings == '' && (needs.scan.result == 'success' || needs.scan.outputs.event != '')
+        run: exit 1
+
+      # Only the notifier at the same trusted main SHA. No PR checkout,
+      # project imports, dependency setup or free-form issue prose.
+      - name: Read the opening notifier from the workflow commit
+        if: always() && needs.scan.outputs.openings != ''
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: /scripts/notify_openings.py
+      - name: Reconcile dated opening checklists and final collection reminders
+        if: always() && needs.scan.outputs.openings != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+          OPENINGS: ${{ needs.scan.outputs.openings }}
+        run: python3 -I -S scripts/notify_openings.py
