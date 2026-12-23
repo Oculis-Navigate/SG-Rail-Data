@@ -139,10 +139,12 @@ def news_index(text, name):
     return {'count': len(items), 'index': digest(items), 'recent': sorted(recent)}, recent
 
 
-def collect(stations, get=fetch, pause=time.sleep):
-    """Continue independent checks after errors, but never checkpoint a partial scan."""
-    pages = unique((row['source']['page_id'], row) for row in stations)
-    require(pages, 'no station pages')
+def collect(stations, get=fetch, pause=time.sleep, *, include_wiki=True):
+    """Skip SgWiki at the source boundary on hosted runs; never swallow a requested check's failure."""
+    pages = {}
+    if include_wiki:
+        pages = unique((row['source']['page_id'], row) for row in stations)
+        require(pages, 'no station pages')
     failures, wiki, signals, headlines = [], [], {}, {}
 
     def check(key, url, parse):

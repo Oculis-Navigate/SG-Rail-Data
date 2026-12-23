@@ -2,6 +2,7 @@
 import argparse
 from datetime import datetime
 import json
+import os
 from pathlib import Path
 import re
 import subprocess
@@ -49,7 +50,11 @@ def public(args, today):
     if args.command == 'validate':
         return 0, {'status': 'valid_inputs', 'live_checks': False}
     stage = stages[0]
-    scan = watch.collect(stage['stations'])
+    # Live SgWiki collection is local. Actions replays the reviewed snapshots
+    # in the dataset gate, not the public operator scan.
+    include_wiki = not args.operators_only and os.getenv('GITHUB_ACTIONS') != 'true'
+    watch.require(include_wiki or not args.snapshot, 'reference updates require a full local scan')
+    scan = watch.collect(stage['stations'], include_wiki=include_wiki)
     result = watch.compare_scan(reference, stage, scan, today)
     code = 1 if result['failed'] else 2 if any(result.values()) else 0
     if args.snapshot:
@@ -60,7 +65,8 @@ def public(args, today):
             json.dump(candidate, stream, indent=2, sort_keys=True, ensure_ascii=False)
             stream.write('\n')
     return code, {'status': ('no_delta', 'incomplete', 'review_required')[code],
-                  'observed': today.isoformat(), 'stations_expected': len(stage['stations']),
+                  'observed': today.isoformat(), 'scope': 'full_local' if include_wiki else 'operators_only',
+                  'stations_expected': len(stage['stations']) if include_wiki else 0,
                   'signals_received': len(scan['signals']), 'event': watch.digest(result), **result}
 
 
@@ -80,9 +86,11 @@ def affected_stations(result):
 
 def summary(result, path):
     # No external text in Markdown, annotations, job outputs, or issue bodies.
+    scope = ('Operator checks only; SgWiki is collected locally' if result['scope'] == 'operators_only'
+             else f"{result['stations_expected']} SgWiki station pages expected")
     lines = ['## Station infrastructure watch',
              f"{result['observed']} SGT: **{result['status']}**. "
-             f"{result['stations_expected']} station pages expected; {result['signals_received']} operator/notice signals received."]
+             f"{scope}; {result['signals_received']} operator/notice signals received."]
     for row in result['failed']:
         lines.append(f"- Incomplete: `{row['source']}` ({row['error']}). Do not infer a removal.")
     for item in result['wiki']:
@@ -110,7 +118,8 @@ def main(argv=None):
     p = sub.add_parser('guards', help='offline dependencies for timing evidence')
     p.add_argument('--base', help='Git ref; defaults to the working baselines')
     p = sub.add_parser('scan', help='public read-only checks; no DataMall access')
-    p.add_argument('--snapshot', type=Path, help='write a NEW candidate monitoring reference for review')
+    p.add_argument('--operators-only', action='store_true', help='skip SgWiki (always skipped on GitHub Actions)')
+    p.add_argument('--snapshot', type=Path, help='write a NEW candidate monitoring reference after a full local scan')
     p.add_argument('--summary', type=Path, help='append safe Markdown for GitHub Actions')
     p = sub.add_parser('impact', help='compare an immutable Git base with the working baselines or one run')
     p.add_argument('--base', required=True, help='prior reviewed Git commit or ref, not the candidate')
