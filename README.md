@@ -1,5 +1,7 @@
 # sg-rail-station-data
 
+[Station infrastructure alerts and timing review](docs/infrastructure-watch.md) · [Directed interchange seed review](docs/interchange-seeds.md). The daily watch checks public sources only. It cannot change approved station data or publish releases.
+
 `sg-rail-station-data` builds reviewed station data for Singapore's MRT and LRT
 network. It combines operational stations, layouts, exit details, bus
 connections, and exit coordinates in one deterministic pipeline.

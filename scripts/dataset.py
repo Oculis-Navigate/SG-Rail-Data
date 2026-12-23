@@ -12,6 +12,7 @@ from pathlib import Path
 from zoneinfo import ZoneInfo
 
 from sg_rail_station_data.audit import audit_status
+from sg_rail_station_data import routing_impact
 
 BASELINES = [f"config/stage{i}-approved-baseline.json" for i in (1, 2)]
 PRODUCTS = ["stage1/stations.json", "stage2/stations.json", "stage2/exits.geojson"]
@@ -250,8 +251,15 @@ def finding_history(collection, final, extra=()):
     return sorted(runs), list(unique.values())
 
 
-def review_keys(base, rows):
-    return changes(base) + [
+def review_keys(base, rows, release):
+    # Historical release notes remain byte-reproducible. New releases must
+    # increase from the December baseline. No optional manifest bypass.
+    routing = []
+    if version(release) > version('2026.12.17.1'):
+        before = [json.loads(git('show', f'{base}:{path}')) for path in BASELINES]
+        report = routing_impact.impact(before, [load(p) for p in BASELINES])
+        routing = routing_impact.review_keys(report)
+    return changes(base) + routing + [
         f"Finding {i}: {row['stage']} {row.get('reason') or row['finding']['reason']}"
         for i, row in enumerate(rows, 1)
     ]
@@ -365,7 +373,7 @@ def prepare(v, run, base, collection, finding_runs=(), *, effective_from=None):
             "summary": "",
             "evidence": "",
             "signoffs": [],
-            "explanations": {key: "" for key in review_keys(base, rows)},
+            "explanations": {key: "" for key in review_keys(base, rows, v)},
         },
     )
     print(f"Complete {root}/review.json, then run notes {v}.")
@@ -398,7 +406,7 @@ def notes(root, m):
             origins = row.get("run_ids", [])
             require(origins and origins == sorted(set(origins)) and set(origins) <= set(runs),
                     "Missing or unknown finding origin")
-    keys = review_keys(m["base"], rows)
+    keys = review_keys(m["base"], rows, m['version'])
     require(
         set(r["explanations"]) == set(keys),
         "Review identities differ from baseline diff",
@@ -427,6 +435,10 @@ def notes(root, m):
         )
     for key in keys:
         reason = prose(r["explanations"][key])
+        if key.startswith('Routing '):
+            require(re.match(r'^(Retest|Verified|Withdraw):\s+\S', reason)
+                    and re.search(r'\b(?:https://|audit/|reports/|changesets/)\S+', reason),
+                    f'{key}: start with Retest:, Verified: or Withdraw: and cite evidence or follow-up')
         require(
             set(re.findall(r"\bS-\d+\b", reason)) & human_events,
             f"{key}: cite the applicable new sign-off in the explanation",

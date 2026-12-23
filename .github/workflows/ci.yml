@@ -42,6 +42,9 @@ jobs:
       - name: Validate configuration
         run: uv run sg-rail-station-data config validate
 
+      - name: Check station monitoring reference and cross-stage identities (offline)
+        run: uv run --frozen python scripts/watch_rail.py validate
+
       - name: Validate audit ledger
         if: steps.scope.outputs.kind != 'regular'
         run: uv run sg-rail-station-data audit validate

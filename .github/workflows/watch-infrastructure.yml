@@ -1,0 +1,106 @@
+name: Watch station infrastructure
+on:
+  schedule:
+    - cron: '17 22 * * *' # 06:17 Singapore
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'monitoring/**'
+      - 'config/stage*-approved-baseline.json'
+      - 'src/sg_rail_station_data/rail_watch.py'
+      - 'scripts/watch_rail.py'
+      - '.github/workflows/watch-infrastructure.yml'
+
+permissions: {}
+concurrency:
+  group: station-infrastructure-watch
+  cancel-in-progress: false
+
+jobs:
+  scan:
+    if: github.ref == 'refs/heads/main' && github.repository == 'Oculis-Navigate/SG-Rail-Data'
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: read
+    timeout-minutes: 12
+    outputs:
+      event: ${{ steps.watch.outputs.event }}
+      stations: ${{ steps.watch.outputs.stations }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@bec219d24cd3e171d82865faccec33120bb574f4e # v10.1.0
+        with:
+          enable-cache: false
+          version: latest-known
+      - run: uv python install 3.12 && uv sync --frozen
+      - name: Compare public station and operator signals (no credentials)
+        id: watch
+        shell: bash
+        run: |
+          set -euo pipefail
+          result=$(mktemp "$RUNNER_TEMP/rail-watch.XXXXXXXX")
+          trap 'rm -f "$result"' EXIT
+          rc=0
+          uv run --frozen python scripts/watch_rail.py scan --summary "$GITHUB_STEP_SUMMARY" > "$result" || rc=$?
+          if [[ $rc != 0 ]]; then
+            event=$(jq -er '.event | select(test("^[0-9a-f]{64}$"))' "$result") || exit 1
+            [[ $event =~ ^[0-9a-f]{64}$ ]] || exit 1
+            echo "event=$event" >> "$GITHUB_OUTPUT"
+            ids=$(jq -er '.affected | map(select(test("^[a-z0-9-]{1,70}$"))) | .[:25] | join(" ")' "$result")
+            echo "stations=$ids" >> "$GITHUB_OUTPUT"
+            echo '::warning::Station infrastructure needs attention. See the job summary.'
+          fi
+          exit "$rc"
+
+  notify:
+    # No checkout, raw notices, secrets or write access to releases. Validate IDs again below.
+    if: >-
+      always() && github.ref == 'refs/heads/main' && github.repository == 'Oculis-Navigate/SG-Rail-Data'
+      && (needs.scan.result == 'failure' || needs.scan.result == 'cancelled')
+    needs: scan
+    runs-on: ubuntu-24.04
+    permissions:
+      issues: write
+    timeout-minutes: 3
+    steps:
+      - name: Keep one open review thread; do not auto-close or accept old findings
+        env:
+          GH_TOKEN: ${{ github.token }}
+          EVENT: ${{ needs.scan.outputs.event }}
+          STATIONS: ${{ needs.scan.outputs.stations }}
+          OWNER: ${{ vars.RAIL_MAINTAINER || vars.DATASET_MAINTAINER || 'Oculis-Navigate/dataset-admins' }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          [[ $EVENT =~ ^[0-9a-f]{64}$ ]] || EVENT=incomplete
+          api="repos/$GITHUB_REPOSITORY/issues"
+          title='Station infrastructure: source or calibration review required'
+          link="$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"
+          marker="<!-- rail-watch:$EVENT -->"
+          prefix=''
+          if [[ "$OWNER" =~ ^(Oculis-Navigate/)?[A-Za-z0-9][A-Za-z0-9-]{0,99}$ ]]; then prefix="@$OWNER "; fi
+          body="$marker
+          ${prefix}[Check all changes or the failure log]($link). Confirm effective dates and physical paths before retiming. See docs/infrastructure-watch.md."
+          if [[ -n "$STATIONS" ]]; then
+            read -ra stations <<< "$STATIONS"
+            for sid in "${stations[@]}"; do
+              [[ "$sid" =~ ^[a-z0-9-]{1,70}$ ]] || exit 1
+              body+=$'\n'"- [$sid — check indexed walking videos](https://github.com/Oculis-Navigate/SG-Journey-Data/blob/main/walking-evidence.md#$sid) if affected. No entry means evidence is needed."
+            done
+          fi
+          hits=$(gh api --paginate "$api?state=open&creator=github-actions%5Bbot%5D&per_page=100" \
+            | jq -rs --arg title "$title" '[.[][] | select(.title==$title and (has("pull_request")|not))] | .[0].number // empty')
+          if [[ -z $hits ]]; then
+            gh api -X POST "$api" -f title="$title" -f body="$body" --silent
+            exit 0
+          fi
+          [[ $hits =~ ^[0-9]+$ ]] || exit 1
+          original=$(gh api "$api/$hits" --jq '.body | split("\n")[0]')
+          last=$(gh api --paginate "$api/$hits/comments?per_page=100" \
+            | jq -rs '[.[][] | select(.user.login=="github-actions[bot]") | .body | split("\n")[0]] | last // empty')
+          if [[ ${last:-$original} != "$marker" ]]; then
+            gh api -X POST "$api/$hits/comments" -f body="$body" --silent
+          fi

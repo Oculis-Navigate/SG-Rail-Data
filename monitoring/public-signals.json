@@ -1,0 +1,464 @@
+{
+  "observed": "2026-12-22",
+  "schema_version": 1,
+  "signals": {
+    "DTL:BCL": {
+      "exits": "5f02ffe156e0ce59c56bdacbf556ccb28b053d4f9bf8b7778114a5bb65f573bc",
+      "lifts": "efe235ad2f182e80f1f466794d13699d0045a40cc989df7bb6b70463fd31223c",
+      "maps": "deb06043078fd2cba84b453551e725035387f586d15e69cb1a16ae30de9a732c",
+      "name": "Bencoolen",
+      "other": "71ad77173c73d808d8b5ad69f0b1073ee30e46374df4a878f6e74210617181ea"
+    },
+    "DTL:BDM": {
+      "exits": "3fcfa5e5640919c8c1080a9fff11813ca346d12dd860a651997c23743387fdea",
+      "lifts": "1a20c1db8a917881c273fef933a089369619665303f45a5af071f37a9116b09c",
+      "maps": "fed3ed319e00b899c3919f8297ec023fc23710f31620b254c083bc45b8d46316",
+      "name": "Bendemeer",
+      "other": "f50a2cdb1c8bb37e5b31a81fab18114e5c708a0748a55c8253541ce90eeab715"
+    },
+    "DTL:BDN": {
+      "exits": "64c4e4de958e2ac19ad686167d6c0dc673bd0a3afaa26ffb41dfd15d7253dcbf",
+      "lifts": "548a854716b77cf670b69cf89b32791ec19cab348c83395c8e9a9b72e49ceae2",
+      "maps": "ed6022fd3024511442b5ddd3f854b503bfd8bb500e598dad2198d89952a1a0d5",
+      "name": "Bedok North",
+      "other": "4c13c5972be41ea31e574d253cf00f4b4e7c24526427c92d184585051d842a7c"
+    },
+    "DTL:BDR": {
+      "exits": "5efd4080a7c53151f89051d454796c6ca9782f7cf4a19158d61664527c0bf926",
+      "lifts": "1a20c1db8a917881c273fef933a089369619665303f45a5af071f37a9116b09c",
+      "maps": "91cd52cb838532d9d76e8911553a74f7d63c92ce42204f2ec4f43d70d404de4c",
+      "name": "Bedok Reservoir",
+      "other": "e663fd4682d4b6e0cb524cc636d0b74f556531520faa52dd51831669c166423c"
+    },
+    "DTL:BFT": {
+      "exits": "bd3e43bc89193b1dfa55919ef8e0244f7d02b352c4bfa2b437a4e1130b5bcc74",
+      "lifts": "ae3beb3327196ea2666098e31017a4e17f14a7e2df1236092b66788302532de2",
+      "maps": "6a43b62b11f6818bb830786b911f504f5744cb0291aec8474efc5b5b364a228e",
+      "name": "Bayfront",
+      "other": "8f0ddb5d6af161216917bffd8a0fdbac72ba42b6c38f9d35137c7884e06e8159"
+    },
+    "DTL:BGS": {
+      "exits": "d57bad1b871f50c5067c3dfe5e8b1d9f151a5c0092bc2cdebcd0e76c4cf5841a",
+      "lifts": "4bec92afc8bf15ee2602c5a22f1fea07c52468c7c8a93a713254af697f28c0ca",
+      "maps": "a97df2e07d5a881e5111867083ae3434625b96beb2758c17e6cebcee017f3dd9",
+      "name": "Bugis",
+      "other": "db4cfe45cd46246e11776b1041a575ea34f06d1025d8db8444e4b23ac0490d27"
+    },
+    "DTL:BKP": {
+      "exits": "61f9d5c21411821eda3d508f2c13c1b53408a362dd89247efc07e9e6d6548dee",
+      "lifts": "042e8c0949a3d366dff4062bd41fad2be622d93228c441f75581dd441eea8be4",
+      "maps": "582c85093341a78f5fb186ab9941662962dee985fc018cb4ee32edc729ebf932",
+      "name": "Bukit Panjang",
+      "other": "b249a6c6cb93c6281874e8c2e8d97d7bb63b27fea6cc3b2c80d96db8e63f2e95"
+    },
+    "DTL:BTN": {
+      "exits": "ecb3af76ac5b5a687d4915991c7b14110d156b111add45601e26392eefda2390",
+      "lifts": "625a373df9f3487b34dff56fc812cdb9b17dc7c7621ef52a9b28d4b7ce2c1999",
+      "maps": "b8f9b675e1ac89df048d1ebcd18dd84b045700dc81b11c437311a7e8c9a31b5b",
+      "name": "Botanic Gardens",
+      "other": "17f5aaa57607946ebac0d90965541d46675c2278875a64582d57001a1a5426d1"
+    },
+    "DTL:BTW": {
+      "exits": "0ab0eced68c267b9531d8654d80116406eae2724948eddb56886b1e3583a8041",
+      "lifts": "d39e255064585f772f0a5925621115f22ddf8c9271927658d48532dc73ed406a",
+      "maps": "884d4b15dc8ac8837fcf3fc7b8797d6321afdfb63256db6a9320518820e74edf",
+      "name": "Beauty World",
+      "other": "074de31926ce1cdc6a5234513dde2490fccb23e3edec602321b7a5b567623bef"
+    },
+    "DTL:CNT": {
+      "exits": "c00a537ff7f959a11d1420e7b3c3206091ec763d422d02653da8cf00547f3594",
+      "lifts": "1b0c23d198906aa81556305e8c3ecfc54e88ce476646abfa05adf9b22983262b",
+      "maps": "aa80c620199145f4da8ba06d3c140dfec16c2ed0614126fb8a091649634c979a",
+      "name": "Chinatown",
+      "other": "0120592b639e05af7be83d16b7db39d72a6d5e79ada2e0c57b5e12b646883f7b"
+    },
+    "DTL:CSW": {
+      "exits": "70eb342b0862e5b080ff902b5aa7faf54aef7f5cbe4f1a5ccd58166702e09f16",
+      "lifts": "55a91f5186929e509b78b60f0d81a6a3d588420c634f3fba185e1c890e1b5b7f",
+      "maps": "a2746a2ce473801a92cf6c3da164b61e63b469c8038093bd57cee608fec11609",
+      "name": "Cashew",
+      "other": "d0235764526ebef838fc45da05f7073e540e466fbc162381a1ad06e88a271c62"
+    },
+    "DTL:DTN": {
+      "exits": "42f220e3fcc2f1c7ccf204b40ded777500ca9c051deea4ba261ce3ec43f740d3",
+      "lifts": "becc17f97f51fd9f9d0161b0a7e283a871e1ea000833552e8a0e0ebe13720bad",
+      "maps": "6fc366fb759fe692c0f5283e735725471d97bf80228aeaacc95f634d01a8eee1",
+      "name": "Downtown",
+      "other": "5cca4b060a0820d859cda1f9dcdbff288dfdfdf8ae52f2eff2c6a02e53c522b2"
+    },
+    "DTL:FCN": {
+      "exits": "fae0b8e638e193fe2a1597f7410bc96a256d9baa0df3a1f3fdb2bbc19202c542",
+      "lifts": "1a20c1db8a917881c273fef933a089369619665303f45a5af071f37a9116b09c",
+      "maps": "4713b7e3df5578e32b41dc35cd26e82b4b57ed10f91eb7302bf5e3fd3b18838b",
+      "name": "Fort Canning",
+      "other": "24088bede86ee761fb3c743ffb6ed4db4554dd7e5b9400c23ebabf934f776899"
+    },
+    "DTL:GLB": {
+      "exits": "d40bbd2f795a5089db06da186d6caec3a44ad9874394cd26ddc4dd9a29ca3f12",
+      "lifts": "1a20c1db8a917881c273fef933a089369619665303f45a5af071f37a9116b09c",
+      "maps": "2b036aaec8dea1b95a7a320e89861fac615582b2ae28536653b1f26229f46b4c",
+      "name": "Geylang Bahru",
+      "other": "d0235764526ebef838fc45da05f7073e540e466fbc162381a1ad06e88a271c62"
+    },
+    "DTL:HUM": {
+      "exits": "e77836919ad605edaa37536b7878da5513a8ba626a27b33aed245e7264a4b49f",
+      "lifts": "2bf4b2cd29f6e80d5021cd7f952f14d3de2c58c017aebc4dd5bf918cf2abbc3c",
+      "maps": "718c3e1d69ea28ba745b2a104d47c03a44ccc79ada31dce2687096ef09cf0c34",
+      "name": "Hume",
+      "other": "b8646907deb415bc39ca7e83214f9ebce289a2c46b38f9493407163f30bf0ab2"
+    },
+    "DTL:HVW": {
+      "exits": "16404e29e5c1517a7773a4d2459f3dd27f7acb93ca1396790274725f19c8f29a",
+      "lifts": "68f4f46c3fae2f5481dceaa2cc69b5206819902c40a052e312038bed0e8469c7",
+      "maps": "d8cf7fd059cc4bcf24c216adfdf43b5b8e51d0436691a29899dd8e0044b9daae",
+      "name": "Hillview",
+      "other": "429c1261d18ae50c10dd4c9f9173bb08e226ca76d7ff9ccfbf4e285baa17721c"
+    },
+    "DTL:JLB": {
+      "exits": "8f7177ac0d3f7cff076c1e0db775cbab21004ccd16c42e630d4ace6165af777e",
+      "lifts": "1a20c1db8a917881c273fef933a089369619665303f45a5af071f37a9116b09c",
+      "maps": "e8bc17306fb06287344e61f040a844fbc25e728d70b0f14a7545d5a8570cd584",
+      "name": "Jalan Besar",
+      "other": "6b2cdad2e2ad6779c73b5581c4ed4f23a57a3c62192cee0ebe0380cac132e8a5"
+    },
+    "DTL:KAP": {
+      "exits": "6d5f7ffa71454aa07c9c874d3c2109d49da8fef08ddae50c0173f3ed4a410ca6",
+      "lifts": "109c11d0547f6515c761b1219d3c95b979bd509d7ca77af3e72cfe996e364fc3",
+      "maps": "11f5a55813dab4d84f0ac84a90c40016262367c5d3a075d30869c722d6296eed",
+      "name": "King Albert Park",
+      "other": "e5ef53dd1a3c5015216fbbe0fceb05a59a59bb21dbfbd0b2d6ca246b5347efd8"
+    },
+    "DTL:KKB": {
+      "exits": "f9713ae464b356b47b6d6bbe10393a45ce8d661f447193856dc6187d9c101aff",
+      "lifts": "1a20c1db8a917881c273fef933a089369619665303f45a5af071f37a9116b09c",
+      "maps": "13df1b10a1a4deba9146fb0d11db781657e05e246d83225d720c4a14c7d0a103",
+      "name": "Kaki Bukit",
+      "other": "b9978637ebb037bd8cb493dc60522cda5a217a2a7ad8c4ffe7acc46bfda6e373"
+    },
+    "DTL:LTI": {
+      "exits": "678955d1972626462dbee40182b678cadd09470b6d3bc222626ddc25db723620",
+      "lifts": "c48e89f679c40106d8c796360d1fb6a7bbff022a1dc80eb467e91af2394ad94f",
+      "maps": "8206957e34c049ae9244179459dbfa8b39dc5d7fdc001166e03e11491c5bccf9",
+      "name": "Little India",
+      "other": "aecdd93d2562fadbc8130c8f8a3db636c070468250725d56337ca49fdd3c7123"
+    },
+    "DTL:MPS": {
+      "exits": "f93acacc8c199e5a1d57f7e168317877e3b9e61f0557c791ea2844e47c8cbb14",
+      "lifts": "2fbfcb7201bb722cd8762f0da0c5413fc3bd7c88d5765411aa693581ad10b51b",
+      "maps": "8d55afad4f9ddbbba6bb1aa6dd2026d75860955941a39f5f1ff5444ef75fdb07",
+      "name": "MacPherson",
+      "other": "60ae845c9ad8f730f45d4a14e8b7213191c2d5c809560368aa153784eac2a0e1"
+    },
+    "DTL:MTR": {
+      "exits": "c92995ef5221fa88f6d5df97161b990510239881a94a80166d77c3ebbf2d6169",
+      "lifts": "1a20c1db8a917881c273fef933a089369619665303f45a5af071f37a9116b09c",
+      "maps": "d11e22bdf7b4beb8de624a1db78e46d1c99824c512092be15740810806219dc0",
+      "name": "Mattar",
+      "other": "9d0b800a113a32280fbe610d6df1515865148ce0672eba219d829b85f717ab09"
+    },
+    "DTL:NEW": {
+      "exits": "5024d65b170a40e046c33af63faf51d691855084d455058a6c8cc725d8cf410f",
+      "lifts": "e30c59b95563c23894031d6da622cd401fee77d324ebe8c1375d244199cc91ce",
+      "maps": "3a996eef169f5581dc6ca65cf77e823721a9132ee148ab3d31c9e930e2741fb9",
+      "name": "Newton",
+      "other": "40a814ecd2256e8d71955f906c7beb784c3eb0bf22cd5036fa5798169baa6e21"
+    },
+    "DTL:PMN": {
+      "exits": "9e44c5697aa298de5f31dff23aee8c1e3144beb5628660fdb0d218d3aeed5c5e",
+      "lifts": "4dd133e1f03b8fe4944c6e0cd668fcd020e2deeb278170660f346ade3597cd4c",
+      "maps": "86fe386fcd8ef8240d6906ca66adc5cacc75887b85dbe18dd4584df75720fe22",
+      "name": "Promenade",
+      "other": "7207ccd07f5f89ff3c701412f3c09e6983f43ea06357915c4df77711d102dce8"
+    },
+    "DTL:RCR": {
+      "exits": "f60fb7783f54913d4f670707215acb2a4e8761011fddaccf11c27fa04682d21c",
+      "lifts": "68f4f46c3fae2f5481dceaa2cc69b5206819902c40a052e312038bed0e8469c7",
+      "maps": "f59af5015baec29661b6b5ebda850a71a9f9f8f6075d68255bc4f3f1df0427e0",
+      "name": "Rochor",
+      "other": "ee6c20b9e1e034d6b5aa61d1216e2c4b1284e9edb0f45f6acea4a5c7c69691d2"
+    },
+    "DTL:SAV": {
+      "exits": "d9f2403c603d14f7405161caf2ae656c288ba93cac2d2a0dcc9500c9215c2a53",
+      "lifts": "4c2459c3aa157c8131f7679370bf2360f3ff82c29e5abf9a6101347787b11080",
+      "maps": "a58f1f0bd2d05e2fcd40250d4908643dcc136d37e9c9820abd0b38560aa00f16",
+      "name": "Sixth Avenue",
+      "other": "19e5f4f27c26a21c1ef6edca8e5f8425354be8317e4f23a8a58a2efd6786d993"
+    },
+    "DTL:STV": {
+      "exits": "cba81db3f37cbf4ed6af4f1302bb60f1c4de7c2f5349afab89861082d116f4d9",
+      "lifts": "7f918bc8e2a3d8245709b30a97cb236e6c5403b7d8810ea63c2be1c9423cbf97",
+      "maps": "c0b7735d398ca630ce22fa7244e4e69748a03c3915f42ab0e61d6ee65ec7b62c",
+      "name": "Stevens",
+      "other": "0cefc4267af2b0c691304014a31c05828397060d914f78b9277c14f798b3f85a"
+    },
+    "DTL:TAM": {
+      "exits": "a0b67136d62a322e4d868d6f0e4a069ab0127c026b83fe06c1d11fd41ecef2e6",
+      "lifts": "4f599f3217af6a929c71623f3101b382f96204792f1e1e31f57cfd86b8516299",
+      "maps": "8d4e072688b09f5eec86b2894948aa9eafba5a92bbdd8d30945f5fbe5dc73462",
+      "name": "Tampines",
+      "other": "afdc5ae885953e53fa59c22b867a70f3f461961723909f0a4a96cee1b25cd34d"
+    },
+    "DTL:TKK": {
+      "exits": "d0512b81285518b8e798312adfa6eeae06e39e65c56e3bb3e3a19ba659306146",
+      "lifts": "4c2459c3aa157c8131f7679370bf2360f3ff82c29e5abf9a6101347787b11080",
+      "maps": "2dd7eecec565ea0d8bbd1ceb36b70a887dd2b7d1f12de94f3f5ca9daf2173303",
+      "name": "Tan Kah Kee",
+      "other": "e0823b01f6dd0b13b8d0d78662070e80e080a2e4a4384d68dddf529076bb5c77"
+    },
+    "DTL:TLA": {
+      "exits": "70650bdbc4e06387b928a5a866f427bccb10b3a38bb89855a2191934c8487a59",
+      "lifts": "1fc2406707e8f07a352bdcbfa53ab86f1d9a5a746ef57244668ca5a1da55b9b6",
+      "maps": "4f2cf1c1ecc2085b8255c37d447540b38c4086ce016f35a64ce64271cc2b50eb",
+      "name": "Telok Ayer",
+      "other": "94bd878641922cd99c98d1682e6fe025b8d576598ddc5c1f50280679f4aebf6b"
+    },
+    "DTL:TPE": {
+      "exits": "5f8aaa215acd0d80c9fc2b0aff51b86417203fa98526e5868e8bbb7fbdab839e",
+      "lifts": "a64abc5eff6387ef13f47aca6d73a586d0800df40d688c9b7b06f53c4de4e644",
+      "maps": "e7c4d6d13c3168355cdd93cbc133b72899d7131e62d20106a06474b23fdb869d",
+      "name": "Tampines East",
+      "other": "560ec49e06ad45916d4e376e59ce5bf2a8d6bccb64c23ee48d847f37091af396"
+    },
+    "DTL:TPW": {
+      "exits": "9c6ed08973b6bc8b0d1563681938c6de28c6db3119a69ee29fb8e76b71016dcf",
+      "lifts": "1a20c1db8a917881c273fef933a089369619665303f45a5af071f37a9116b09c",
+      "maps": "bb5067bdd62f51ba194d1812e1ba68fddf07fe0da2f797caf2b72732160edf43",
+      "name": "Tampines West",
+      "other": "9d0b800a113a32280fbe610d6df1515865148ce0672eba219d829b85f717ab09"
+    },
+    "DTL:UBI": {
+      "exits": "c11b75ca95f75baa4531d58e99b82bdb1c650d63138c9011b64c369b536784d1",
+      "lifts": "1a20c1db8a917881c273fef933a089369619665303f45a5af071f37a9116b09c",
+      "maps": "e85d8fd41e5e27c1d7ae923829e32368d59b2d33e91b41bc1913dd001619d142",
+      "name": "Ubi",
+      "other": "4303efe7de05545bdc1a5ffbbe049358dc5333c021e25ace30076fd3beb55971"
+    },
+    "DTL:UPC": {
+      "exits": "aa595a6746d5c6c7c420693c194e910bf100461a2b434ea61cc5f6dc2c898ed6",
+      "lifts": "e2d0155d3e772b0b53fb56a13b3f19c439debf3f2480302e1556d2ceedac6bfd",
+      "maps": "7970166f0a945df567257a714629248c649e0160b54462246e0c80cc1ad315f6",
+      "name": "Upper Changi",
+      "other": "7dc948dd214a066c908848fe95f1b63b995d8384a7ed62185dcf4fc152d96d95"
+    },
+    "DTL:XPO": {
+      "exits": "37a65b80cca5348cd5a1d9145fa5afabaf77af18a02dc691828ec9308d391578",
+      "lifts": "3402c7b0cb15109fa211425120aff02f699649620205b391f42ef56563de3f34",
+      "maps": "b58937f229010cc3a5610f5318950c0f963f0457610d15744a48b082c7013adb",
+      "name": "Expo",
+      "other": "e7128b9722d04aff79307e6d050782fe83e62f4307b201ead909c0537af20f3a"
+    },
+    "NEL:BGK": {
+      "exits": "c157184a95dac27e76e9a0ae35a9cc8d022924e2def3459d4172e00d75a70d25",
+      "lifts": "1a20c1db8a917881c273fef933a089369619665303f45a5af071f37a9116b09c",
+      "maps": "ee7cd4d80913a5b5378b39aa973b38b9861420c5eb25942c1222563619074fc8",
+      "name": "Buangkok",
+      "other": "82652a5d11fa64376ed209ba88ee989b5d1ff44a6b1e148e438ccc04a3ed2278"
+    },
+    "NEL:BNK": {
+      "exits": "0f3c18c382e1bfc9064af8d4336e604fce16f17347725ddd1a393748312af6e6",
+      "lifts": "548a854716b77cf670b69cf89b32791ec19cab348c83395c8e9a9b72e49ceae2",
+      "maps": "b79058dfb4649389c8b6725aa8c7ec6a84b8eb54dc6d605bdc0ea9ea83e839eb",
+      "name": "Boon Keng",
+      "other": "7f97bf6ce7af8447601c65f46833ba3ac50a157ccbe0e534e33f20983efb71c0"
+    },
+    "NEL:CNT": {
+      "exits": "c00a537ff7f959a11d1420e7b3c3206091ec763d422d02653da8cf00547f3594",
+      "lifts": "1b0c23d198906aa81556305e8c3ecfc54e88ce476646abfa05adf9b22983262b",
+      "maps": "aa80c620199145f4da8ba06d3c140dfec16c2ed0614126fb8a091649634c979a",
+      "name": "Chinatown",
+      "other": "0120592b639e05af7be83d16b7db39d72a6d5e79ada2e0c57b5e12b646883f7b"
+    },
+    "NEL:CQY": {
+      "exits": "047f4d4ce352a2e6a9a38632123caa29f730f0e51031a5677bbea4f6e52e60d2",
+      "lifts": "b9f8d2289b2f5b52197a74aec20affd726f7c648335203e9f6cee5d23512d58f",
+      "maps": "a761a7f166696fe7f3b49e7fa45d31032d4ef3fb0f9754283a1962ab52243daa",
+      "name": "Clarke Quay",
+      "other": "b1febf13f46380da54dc1ca82047613eb9fed146d735234359aa5053a25f85ae"
+    },
+    "NEL:DBG": {
+      "exits": "cbe7ec9b8b1f94f37331ee645a1db041cce65ba21f5dd8bb9da24ed9b73782f9",
+      "lifts": "9c617d3a34ad85d58fd2dedfc0ef72d0648e497e631f7e2baf0968145656b782",
+      "maps": "c4b05cb9ce7bb41a3f6feb12b5946546cb7685990aa3632c5776b3875c59fec4",
+      "name": "Dhoby Ghaut",
+      "other": "b5d454e35711e4b429430f8697355df622c438e8d4e0778f68e8089d56c2b26f"
+    },
+    "NEL:FRP": {
+      "exits": "bd70dcd340bf81e3d7ccb5a8146fb9a70c9142c4f99f6e39f3468859fac5db8d",
+      "lifts": "f9650126ef104a955e0ab55fb59cfa41093f33d127d34cce09c1ad15db24955f",
+      "maps": "c460abdee2a4d47bbf33ea020a3f82927112324582a525d7992c636df7b07e03",
+      "name": "Farrer Park",
+      "other": "1efc265c1d8c5bb6938f9ebd9519f527ddc8a2198d93b0658b958921bf1a6ee6"
+    },
+    "NEL:HBF": {
+      "exits": "8150d8132441d70810c0da404c775cb5a63c2d63447978a071f4a8bce2ca0e3e",
+      "lifts": "548a854716b77cf670b69cf89b32791ec19cab348c83395c8e9a9b72e49ceae2",
+      "maps": "81454b445a8ad4c94fbc74f9e2687a9602d36de03efea996f2aa5106491b456e",
+      "name": "HarbourFront",
+      "other": "9e9dacf71f5e435d9beb4f518b2118efc0570823d735549fd05c2450e15b6e46"
+    },
+    "NEL:HGN": {
+      "exits": "b44510bd5847154c7e39b8d41f52b5623ce49caf08c7b00f51d821b9de46a7a5",
+      "lifts": "1a20c1db8a917881c273fef933a089369619665303f45a5af071f37a9116b09c",
+      "maps": "63eb53f7786e3153d3dc58a8c21492306b5c64b98092c1bbf0ee4c4cbb11b21f",
+      "name": "Hougang",
+      "other": "a126950253dc67059ec36f0ef7174922a0f5f96c09ce67c40e7b6760e73842ec"
+    },
+    "NEL:KVN": {
+      "exits": "6853afe1de829ec128b772527751ba2e04999b0ec3a997fd24c5fd5038ef11ca",
+      "lifts": "5bd504a7d92dabc1c68427faccc628e21e539d8d61b34493c6dfceb6bbccfd6a",
+      "maps": "ab82617b9995cc0815ea9f0950c3ffe4b311d9e02419ce2e5d210bf9585faec3",
+      "name": "Kovan",
+      "other": "41318cf8314115e8f8268854c8a61d4293dbec81b078bde25104d4bee205da36"
+    },
+    "NEL:LTI": {
+      "exits": "678955d1972626462dbee40182b678cadd09470b6d3bc222626ddc25db723620",
+      "lifts": "c48e89f679c40106d8c796360d1fb6a7bbff022a1dc80eb467e91af2394ad94f",
+      "maps": "8206957e34c049ae9244179459dbfa8b39dc5d7fdc001166e03e11491c5bccf9",
+      "name": "Little India",
+      "other": "aecdd93d2562fadbc8130c8f8a3db636c070468250725d56337ca49fdd3c7123"
+    },
+    "NEL:OTP": {
+      "exits": "ae52d9622450fdd19466ad7ef8c91567c4c543dc1da9bb14b5864abfa0dbadb0",
+      "lifts": "da7be89b775c12d810020b8f43754304fce5438376c002bdf1decf72303af2f1",
+      "maps": "c6e404853b29f10d509497f1ad28b9fd2af19ff2cf4e8586836a29155f0805a0",
+      "name": "Outram Park",
+      "other": "c024280b2717294e627130fbc95248cc34287665ec1b63520f6518f207de6ac0"
+    },
+    "NEL:PGC": {
+      "exits": "4385be5260635af5fbef90c8788da4253e42219d03b7d873b33b972b2352b93c",
+      "lifts": "fc9114380f51cabad8ee6591b07a49d38026f9f3ae885120f98936254e74bfa6",
+      "maps": "bcadfae3c801ba85963837df1a10da6538c28e53e3d856eda76c550fb142c661",
+      "name": "Punggol Coast",
+      "other": "ded29769f941d0111378f13d5b2006490c6e4b711263fd86d2b860d4a8182e35"
+    },
+    "NEL:PGL": {
+      "exits": "69148501ab6e342f2d296fb5c3e6931c3a7a6aa342a92be7aa9b9578fb882acb",
+      "lifts": "e921f13a9276369181d69dad86f4747b535353a6eb04eef9cca1084a14ec835b",
+      "maps": "9992c1720a58c810358d72f87e78cb3f39c9dba80e00d67a39a1ae562065a5ea",
+      "name": "Punggol",
+      "other": "e453953eaaf55b974d6272b7414b185ac8a049cc9b0af68ba1ee9ed681a9860c"
+    },
+    "NEL:PTP": {
+      "exits": "1c21d7bbd1470efaab55779eaf396b00c234bf18f796f443d7eeb7600cff8d33",
+      "lifts": "93d80f6ab75afc3b19e35cb427378cd1398f6b01a2070cfa373b58b5c7cea2c5",
+      "maps": "824b0a7145a2ad6df3b1fd20723b3cd60b51be45e7d5ce6cf4644c717e0cbc00",
+      "name": "Potong Pasir",
+      "other": "b6d6241665e8834f3bf695d01668601d9ea784ca577a3032426cd7ce01f8b74e"
+    },
+    "NEL:SER": {
+      "exits": "c27cbfb42f429586162bbcb1f92ea989c8c261ebfa9f9545a08e0d9cf03c77bc",
+      "lifts": "91972af28c3dd9f2c9d9af237d28592799fb80bfc26a5dc1c878079ea932218f",
+      "maps": "604837806ad8582824507a6b8d7c7e6c3f5da2a0cc23c34562dddd55bd194a34",
+      "name": "Serangoon",
+      "other": "ff61b22c9947293b75bc721b874cff55acf343039b1600a9417f8a35397a64b7"
+    },
+    "NEL:SKG": {
+      "exits": "4cf3e05182f26c101660aaa29765c27eb47b417fdd4d7e674106cd2bd056ff1e",
+      "lifts": "55f6788c1d6f5079dc832c47a7bf1924ce253c6a594f0cfef3d2f26403a1627f",
+      "maps": "94d5ed848a73055570c04d2813500e9cfe9fe592489793eb1850100dddfb5d29",
+      "name": "Sengkang",
+      "other": "e746f69738535890ff96ee26a8b5a8e4b1bcb8f66c84fc41d7ad7752c2255951"
+    },
+    "NEL:WLH": {
+      "exits": "be9fa7c98932ff4f52975bd1f502986675537ef92c4da46a1d0d1fcf530863f0",
+      "lifts": "1a20c1db8a917881c273fef933a089369619665303f45a5af071f37a9116b09c",
+      "maps": "2becbbbfd4d859ea1d5c80a524eebcd2dc555960eca0430bce68fbbb40b9decf",
+      "name": "Woodleigh",
+      "other": "6e2c4b04403568c16dc44e6dbdf8151c55bf688ab7956b5c6226124128082207"
+    },
+    "notice:LTA": {
+      "count": 729,
+      "index": "d74ab02876e5b4e25e1373d6492030a6c3e71c32baacf5efe6859fa7810e0955",
+      "recent": [
+        "12cdf1500e0bc1c490e94c3c2641499e5bcc1696124a1caa5e59bef8b3bf0339",
+        "15aadc84aabbf72a80706c8232b8c2ca52e7f87d6f55a8473917e05352c008d6",
+        "180268620a567c7e3d620716117326caab887aa94df6561871feb88eadc3ded8",
+        "20bee5543ddb10bdcced25512385254acae7be7568f3481e0f296739a274d72b",
+        "22f20066ebd9388208eff9fee53fc7ee50cb283ed62472d25b02320e9e1b6553",
+        "29bbfc0ace7445846da38bf96139cfd9da252421a40eaa136b0e29cd941e00d5",
+        "2d023c35fb95086fb7065380bcce6ee803003b25632e60a15dcc5863a704e624",
+        "2ea4db942b48b087ad384b3944365eb3b530706d968aa24ba94caed40437cbe1",
+        "34ead92e79b436900e5ac94335ff4d1fb8779e51a68fc1082d707fbab36da2a1",
+        "417b7093c3e20d7d73d2b01b8d603057e6c444b2e1f9421b538798e631e4e92a",
+        "433844d5c331f1608087a1bae5479cdb8a4e22d7ce87ba35c9fd9b32bbe303fc",
+        "441e225602f7600710c8dbc9dcc9c4cddd7d9b5921656ee64af4e35a87ff3a73",
+        "449106ce838127d006ab715d4676ce587c14a944e44203523aaddeef6743ff26",
+        "5e661d3f34e445131d2295c14bfed605705c0a661ca11843e666f52941a89c95",
+        "60de761e484ca198e1dcd5614558330aa39184fec1682c352d5eb24c2028b744",
+        "65e012c99f113f49ec257b79da14e28a38bc89d6144903bf6e20abab4aa3d1be",
+        "680c2bcd865870423b9b5ec39d38fe2bf7fd9c8b6617bb64f18814f5a1d6dfa7",
+        "691b9e7e407f4d2fde401505c76b94705bd1352f5b2129769ce33b03d486ccbe",
+        "81deba92ebd92b76a514d3955db63da404992839853e5faa841dad2d9ff356f3",
+        "8c1d053243518612a58d7d9a9ac9de95037f81817a1ff2002bbc8fb2c9c9dc47",
+        "8e738131ab4cf8fcd77f31a414d7f7bdc3db57fe18a9f40b2826443c2be01547",
+        "95d5664ea678cfeba7975a92653b468cc38c843063eb391ccbb87668c56b3c22",
+        "aeed72264fe0db30e337a0b74445ec035906a88205f607874db92f9aa3e80c2e",
+        "c7a955787e5be1675985f072bd8ae6cdf81a9bc303d5b0a3be0c85895e03d670",
+        "c88cb1de6f2719deafe70b4d627a46ff4fa1a49a8c498c15cf0249cfe96fb81c",
+        "e0da5d8f4b0c92db9dade0a8a85b9596b0765a05b710c584beb7df8fdf72f75c",
+        "e79543f2328d681f6fd18adb8394f4a07cd347fae013d022b252a8c1a5e823e6",
+        "e9c0a5e58fe26af722f01992b6e01812e78665e878964cea950405c34e4a01ca",
+        "ec5725b2e5c5ad00f78250539a8e4845a0db7bfa3a91457d591138a000a6d8ac",
+        "f5adb557d9b34416bcf59e7cce5b1addedc8df889a4ea5d246dbc32e92c539f5",
+        "f9095096e3d33acf3f2d0a597f6152046355fc13d9ad56aac1ef0b3f374e8074",
+        "faf3dd60a815e212adfb0109bd4e5ec1530e258b3d7bd9f036ada5962472b0bd"
+      ]
+    },
+    "notice:SBS": {
+      "count": 90,
+      "index": "7cfa77028a1939e68878caa9e76f9144cb56f9894924f428709bc67596c38869",
+      "recent": [
+        "052865c8db1a9dba873e9eb2ca463575bc2953a7bb4c5b97aaa24722b199e574",
+        "0e88fe9947b68a3818a4894803fac03a24dd0752f061488926cf7b9edf4818a3",
+        "1b43abef192591637768a20feaa19849b345cdb290d8465e25f1de217c2c2436",
+        "1f7e3c805fe1c461b8d70b7bdda654ddf9ecaed39f85cec2514a42db2ec3976b",
+        "2bd2fce1bc9cc1f186694981595e988ec17f0fbf0d1774f7fcb0cc9c01173360",
+        "2ef7696d31346d65351c087445fea5183ed5ba2d8c9f79ba128019571d0e6245",
+        "31d649b3778d30c44c2905645a69e355322c961cd942b61d4a83d432fbf26b29",
+        "388aef2b193410b1c0dd1a2e4ac358d5bf48f5f435481fe79e2c18f7fe711b3c",
+        "3ed70821f2e1af5489463198d76cd9145c40cde80a285b3d656e3292c06279eb",
+        "4820a7de5ec80a901400904bfa65337b23fe241f29d4d202e02306e100fe37d4",
+        "4c983bdb0a3d84b1cb01f7a6cfd4c1bfc39bdb8c8ddfd1e95f3565c2213bd3a3",
+        "4cc0715cbcda6fab159de549ead03e4eda5138f4ac2a98dcea21eeb37fd1d2f8",
+        "4f7f8739efdd01735081ecf3ca8bfd5bbc2197675f06eec67c0485958159360f",
+        "57e3b7797f1758202a58bd3b21ba28fb43d752834720b1d2a88b13770a38bd11",
+        "58ebcf5cf85dfdd2c028576aab2ede95732678edf48186daa159e5f8ae1a2311",
+        "6f2408a7f49cd9cbbba52ce453b14101b59c208ded8c46e33ced250b06c8b0d0",
+        "7976fd13900b47f10d8b62ad58037c265bf9061fce59a2f8c4ed195293aa9426",
+        "7fc95dc6fc007d4955d12f8dafd023507e5cc1cf0c0f6af89dd600b50c02fe6c",
+        "81bdeaa76d7d898294872e70bae0b878580b2a778bf02f0f3bf48d7b582e4c21",
+        "a2c18eeec8745c44ad34ce8b839c37645d7198649214bb00a93ca8c0003d3389",
+        "a8ebbaf5394e68472db46c20171f27340e1b3f36eccf315c4633de98bef0b700",
+        "b31d560433b2a3383002a4d47f299a1ef79ffa2fbdaa099195396e11db3307ea",
+        "b457484e33f890eb098ae62bc837297c983137e9920e7d693841c5df06423512",
+        "bf312104d490ba1eb717e6930d14a9673566446dd57a492194b873d0cc9e41bf",
+        "c2085fa6e261dc8db98e38eeb0b6c5eddb752daf821f7c2451a35daeac1c1be9",
+        "d0fa628aa8adeb18eea934c9cf70e27291aed58ae458a06d4afda9cf40d6d12a",
+        "e44821f17e1a11ff3bdddc2451d494b5451d2ee4fa583dd83cdb67fb8f348463",
+        "e68f07bf38e0d2b389637fd9e7f927ffbaf3bda638a17b60946ce586a627f69d",
+        "f577499c6bef3fe61b4e639cbecdeaaa492f60e630dc39e80b2625383f9d2b87",
+        "f5a10bc81bc3487fc68142e888577811e022902e57ba85a2a75cc981eaa6ec34",
+        "f5c1daada2485bf5b0683e4d640a7aa5042caa27bd8dc26681bbe04bd4c44cb0",
+        "f69cbeb3ecc8f3ae225d71f82e80c013702da1f707870cf34ebc699734f70579"
+      ]
+    },
+    "notice:SMRT": {
+      "count": 12,
+      "index": "04fb4f5e90467e33e476a455ce1898cd0e25a2906dd6ee4e771acdeb77e01748",
+      "recent": [
+        "01268388e8124143385fad72f52a760cf41b8e53e3873f0310b866ac7ab9bd97",
+        "30b93fc8d92bcaf24e832f70e8e3e68f727298697a4dcd3798befdeaf5f3ea73",
+        "36f1e830021b8b175eb0b8bc5ace47ab0a134c4834495c6286783321d405a24f",
+        "4e3cba2c317c8898b416e86bd593b7f9e709139ca3d80232cd1cdf32612a9fdf",
+        "95dbf21b52e3f4d1937d73347aca03c031b67d789d12576a2b0ae7c9741aae91",
+        "a56eeae21a216f77d7e6d7563e7246e4d0776556e20ac706a495089f11f7396f",
+        "b3b9d25e6cfcb9e50781f71e7d0f0d5fd2f7628a1b815fd1b0c29f0b22fb96dc",
+        "b7f6d2f280d5b37332d3e7eb76d8790ebb94a4ec45104b9827f8d6877bdd2950",
+        "c06b2c2b92be3c1c966cff48e627c1e48dd3617da4bc5e2127cc8dd07fce2a0c",
+        "e20a9e0ebbba7b3db718ee4f080576350428d3208dc8af40fa9bab93257d0ab3",
+        "e899438913d26e3583c56d5512f0de79705d561b9fd2e3fcd7a18c68e9633bab",
+        "f2aacc475e4e9827798cef40cfdc0951d3eccbd28f62d0fe0dda55af50e5c473"
+      ]
+    }
+  }
+}
