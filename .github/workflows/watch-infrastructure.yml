@@ -27,6 +27,7 @@ jobs:
     outputs:
       event: ${{ steps.watch.outputs.event }}
       stations: ${{ steps.watch.outputs.stations }}
+      failures: ${{ steps.watch.outputs.failures }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -45,13 +46,24 @@ jobs:
           trap 'rm -f "$result"' EXIT
           rc=0
           uv run --frozen python scripts/watch_rail.py scan --summary "$GITHUB_STEP_SUMMARY" > "$result" || rc=$?
+          # The rendered summary isn't available via gh run view --log. Keep
+          # diagnostics to structured source IDs, classes, status codes and keys.
+          if [[ -s "$result" ]]; then
+            jq -c '{status,stations_expected,signals_received,failed:[.failed[] | {source,error,http}],changed:(.changes|keys),affected}' "$result"
+          fi
           if [[ $rc != 0 ]]; then
+            failures=$(jq -er '.failed | length' "$result")
+            echo "failures=$failures" >> "$GITHUB_OUTPUT"
             event=$(jq -er '.event | select(test("^[0-9a-f]{64}$"))' "$result") || exit 1
             [[ $event =~ ^[0-9a-f]{64}$ ]] || exit 1
             echo "event=$event" >> "$GITHUB_OUTPUT"
             ids=$(jq -er '.affected | map(select(test("^[a-z0-9-]{1,70}$"))) | .[:25] | join(" ")' "$result")
             echo "stations=$ids" >> "$GITHUB_OUTPUT"
-            echo '::warning::Station infrastructure needs attention. See the job summary.'
+            if [[ $rc == 1 ]]; then
+              echo "::warning::Incomplete station coverage ($failures failed checks). Review failed sources as well as detected changes."
+            else
+              echo '::warning::Station infrastructure needs attention. See the job summary.'
+            fi
           fi
           exit "$rc"
 
@@ -70,6 +82,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           EVENT: ${{ needs.scan.outputs.event }}
+          FAILURES: ${{ needs.scan.outputs.failures }}
           STATIONS: ${{ needs.scan.outputs.stations }}
           OWNER: ${{ vars.RAIL_MAINTAINER || vars.DATASET_MAINTAINER || 'Oculis-Navigate/dataset-admins' }}
         shell: bash
@@ -82,8 +95,14 @@ jobs:
           marker="<!-- rail-watch:$EVENT -->"
           prefix=''
           if [[ "$OWNER" =~ ^(Oculis-Navigate/)?[A-Za-z0-9][A-Za-z0-9-]{0,99}$ ]]; then prefix="@$OWNER "; fi
+          coverage='Scan incomplete. Check the failed job before assuming coverage.'
+          if [[ $FAILURES == 0 && $EVENT != incomplete ]]; then
+            coverage='Source changes require review.'
+          elif [[ $FAILURES =~ ^[1-9][0-9]{0,3}$ ]]; then
+            coverage="Scan incomplete: $FAILURES failed checks. Review gaps as well as detected changes."
+          fi
           body="$marker
-          ${prefix}[Check all changes or the failure log]($link). Confirm effective dates and physical paths before retiming. See docs/infrastructure-watch.md."
+          ${prefix}$coverage [Check the run summary and source diagnostics]($link). Confirm effective dates and physical paths before retiming. [Review procedure](https://github.com/Oculis-Navigate/SG-Rail-Data/blob/main/docs/infrastructure-watch.md)."
           if [[ -n "$STATIONS" ]]; then
             read -ra stations <<< "$STATIONS"
             for sid in "${stations[@]}"; do
