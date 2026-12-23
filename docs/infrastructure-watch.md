@@ -1,0 +1,82 @@
+# Station changes and timing reviews
+
+**22 Dec 2026 local maintenance check.** Integrated the watch / timing review with upstream `c3bef82` without changing the opening policy. Config, audit (70 decisions / 354 records), watch inputs and all 244 tests passed. Initial integration failed because the routing-note fixture returned empty bytes for a baseline now read by the upstream opening check; isolated that unrelated check in the fixture, not the builder. Live `scan` on the 187-station local reference returned **review required** (55 signals, zero failed). SBS index added a Bus item about 30/51/655. [Orchard](https://sgwiki.miraheze.org/w/index.php?diff=42935&oldid=42689) and [Raffles Place](https://sgwiki.miraheze.org/w/index.php?diff=42922&oldid=42692) added map data. Compared the new `|exit=` map coordinates by exact MRT label against the stable `data-v2026.12.17.1` GeoJSON. Both cover 13/13 labels. Approximate discrepancies over 20 m: Orchard 4 (31.5 m), 8 (24.7), 1 (20.2); Raffles Place J (53.1), E (36.5), G (36.2), D (22.0). Check whether these are different street contacts, linked properties or mapping errors in a reviewed collection; page edits alone do not move entrances or change timing. No reference acknowledgement, sign-off or hosted activation. The current stable public release remains the 184-station inventory.
+
+A page edit is a lead. A different pin is not evidence that a passage moved. Do not change a walking time, mark an exit open or claim a step-free path from a monitor result.
+
+**23 Dec 2026 · stable inventory check.** Against the 184-station `c3bef82` baseline, the public scan received 55 signals with zero failed sources. Review Dhoby Ghaut, Orchard, Raffles Place and the SBS notice index. The separate 187-station preparation above does not change the release inputs in this branch. No review disposition or promotion implied.
+
+## Maintenance inbox integration
+
+After activation on `main`, the [Journey maintenance inbox](https://github.com/Oculis-Navigate/SG-Journey-Data/blob/main/MAINTENANCE.md) checks the scheduled scan and issue delivery. Rail keeps the primary issue. On a changed finding it mentions `RAIL_MAINTAINER` or `DATASET_MAINTAINER` (login or `Oculis-Navigate/team`, without `@`; default `Oculis-Navigate/dataset-admins`). Verify membership, notifications and Issues write permission. The issue links up to 25 reviewed station IDs to the [walking evidence index](https://github.com/Oculis-Navigate/SG-Journey-Data/blob/main/walking-evidence.md); see the scan summary for the full list. An absent section is a gap, not evidence that a path is safe. Unmapped notices still require triage. Names from the live web are not used as issue addresses or station IDs.
+
+Journey separately compares the verified stable releases after publication; it lists matching directional clips for changed approaches, and all station clips for a changed layout. This is a backstop, not a substitute for checking announced changes before they take effect. Neither workflow signs off, automatically re-times walks or publishes assets.
+
+## Daily checks
+
+`Watch station infrastructure` runs at 06:17 Singapore time on upstream `main`, on relevant pushes and by manual dispatch. It compares public signals only. The read-only scan does not use DataMall or save pages, images or run directories. A separate job with only Issues write access opens one review thread and comments when the outstanding result changes. It never closes the issue or approves anything. A failed job means **read the summary or log**. An unchanged outstanding finding stays red, without a new daily comment. A broken scan is not a clean result.
+
+| Signal | Checks | Limits |
+|---|---|---|
+| SgWiki | Every baseline station page ID, revision, title and redirect state in batches of 40 | Not new unregistered pages, every template edit or a real-world survey |
+| [SBS station directory](https://www.sbstransit.com.sg/Service/TrainInformation?Station=NEW&TrainLine=DTL) | Discover DTL and NEL inventories, select every station, compare exit and lift sections, other facilities and embedded map hashes | Not SMRT station plans, live lift availability or LRT directories. A new image encoding may also change a hash. |
+| [LTA](https://www.lta.gov.sg/content/ltagov/en/newsroom.html), [SMRT](https://www.smrt.com.sg/news-publications/newsroom/media-releases/), [SBS](https://www.sbstransit.com.sg/news) | All linked headline/URL pairs on the watched indexes, including non-rail news. Recent changed headlines in local JSON. | Not every notice archive, in-place article edit or unannounced work. A rolling index can lose old links. |
+| Age | Remind after 90 days from the baseline service date or public reference observation. Flag provisional layouts from their service date. | Not a live GTFS check. Never infer activation from the date alone. |
+
+**Enable once:** merge the workflow, scripts and monitoring reference together. Enable Actions and Issues, allow the notification job to write issues, verify CODEOWNERS and required CI on `main`. Dispatch on `main`, check the run summary and the bot thread, and subscribe a named maintainer to both. Verify failure notifications too. Have an independent calendar or uptime monitor check for a completed scan within 36 hours; a job cannot report its own missing schedule. GitHub can delay or disable schedules. If there is a gap or a runner is blocked, run locally and check notices covering the entire gap. Do not add a DataMall secret to Actions.
+
+```sh
+uv run --frozen python scripts/watch_rail.py validate   # offline inputs only
+uv run --frozen python scripts/watch_rail.py scan       # public, normally a few minutes
+```
+
+Exit 0 = no monitored difference; 2 = inspect findings; 1 = incomplete or invalid. The workflow also reports timeouts and setup failures. The GitHub summary links to affected pages. Untrusted headlines are not interpolated into Markdown or shell commands.
+
+## Resolve a finding
+
+1. Record the exact page/revision, signed exit or platform, notice date, effective window and evidence in the issue. Preserve disagreements and temporary diversions. A disappearing signal does not resolve an open finding. For operator notices that never reach SgWiki, open a named follow-up immediately; do not wait for a baseline diff.
+2. Check operator plans/notices and the actual walk. If construction is announced, set a reminder before the effective date and check again after opening. Verify closures, alternate directions, fare boundaries, hours, vertical links and accessibility separately.
+3. For a Rail change follow the [local collection and audit process](dataset-releases.md). Check the [latest authorized train ZIP](rail-network-fingerprint.md) locally on refresh, including before an opening. A physical mismatch needs review, not a bulk pin update. Record the base Git commit **before** replacing any baselines. Preserve original failed comparisons; fix or review their causes before using a complete pair. Do not edit finished runs.
+4. For an operator-only change, compare `scan --snapshot <new-temporary-path>` with `monitoring/public-signals.json`. A review exit 2 can still produce a candidate. Inspect every changed field; no snapshot on collection failure. Only after triage, propose the compact reference and links to every disposition in a normal reviewed PR. Never copy it blindly to clear a red check. This reference is change detection, not verified station data. It cannot acknowledge a wiki revision, reset the local collection reminder or bypass release approval.
+5. Re-scan. Close the thread only after all outstanding work is resolved or transferred to tracked follow-ups with owners and dates. If an unchanged alert remains, closing the issue will cause a new one next run.
+
+## Generate the timing worklist
+
+```sh
+# Compare an older reviewed commit with a complete retained run or the proposed working baselines.
+uv run --frozen python scripts/watch_rail.py impact --base <prior-commit> --run runs/<run-id>
+uv run --frozen python scripts/watch_rail.py impact --base <prior-commit>
+uv run --frozen python scripts/watch_rail.py guards --base <reviewed-commit>
+```
+
+`impact` returns review-only JSON, never a release. Exit 2 for routing work, changed service bindings, page revisions or an outstanding run review. Exit 1 for unusable stages. This supplements both normal change reports; it does not replace them. Comparing a commit to itself cannot detect an already merged change. For an existing candidate use its `candidate.json` base.
+
+- `@network`: reconcile the physical GTFS fingerprint separately, even when no station row explains it. Do not waive the network compatibility check.
+- Layout, station or platform-stop changes: compare `before` and `after`, recheck the directed stop pairs and **both ways** between affected exits and platforms, plus bus links. Include negative tests for removed, closed and infeasible links. These pairs include same-line reversals; they are test candidates, not inferred connections. Never infer a physical platform letter from a GTFS suffix.
+- Exit-only change: recheck just the listed approaches. Even a sub-metre move is visible. A new destination or map coordinate may require a different outdoor attachment, not a new platform walk.
+- `check_service_bindings`: verify stop, heading and line mapping and replay affected departures. A changed terminus alone does not invalidate measured walking time. Timetable trip IDs, landmark-only edits and evidence row positions do not trigger layout retiming.
+
+For releases after `2026.12.17.1`, `dataset.py prepare` adds `Routing ...` keys to the normal explanation form. `notes` and `verify` recompute them from the immutable base and candidate, including exact change hashes. Each needs a new applicable sign-off, a locator (`https://`, `audit/`, `reports/` or `changesets/`) and one prefix:
+
+- `Retest:` identify the old measurements to withhold, the affected directions and tracked Journey work.
+- `Verified:` explain why the evidence still applies and cite the check.
+- `Withdraw:` identify the obsolete path, removal and negative test.
+
+The script checks structure, not truth. These are dispositions of **Rail facts**, not permission to ship new Journey costs. Do not sign off on behalf of a reviewer. No published package or production schema is changed by this tool.
+
+## Calibrate in Journey, not Rail
+
+[Interchange seed review](interchange-seeds.md) checks the external historical survey against those Rail facts, withholds ambiguous directions and identifies new stop groups lacking measurements. It does not publish the survey or apply any fitted offset. On 23 December the exact 72-row export joined to the local 26 December baseline: 44 proposals, 28 withheld, Sungei Bedok DT37 ↔ TE31 unseeded in both directions. No reviewer approval implied.
+
+Store the exact Rail release, station ID, directed physical endpoints, layout guard and service binding guard alongside each measurement. For access use the scoped exit and its approach guard too. `guards` exports these identities; it does not install enforcement in another repository. Revalidate missing or changed guards. Separate a binding change from a changed path. A matching hash cannot overrule an operator closure or a newly reported detour.
+
+- Time alighting threshold → target platform separately from waiting, and signed exit threshold → platform separately from outdoor walking. Record actual door, direction, fare gates, escalator/lift route, crowding and effective layout. For videos record URL and timestamps, distinguish upload date from travel date, reject cuts and unclear endpoints. Seek repeated walks from independent sources.
+- Hold out an independent sample. Compare signed and absolute error by direction, first feasible train and newly too-early choices with the same boarding reserve. Test both directions, peak, last train, a slower walk and accessible variants separately. Replay full affected itineraries and nationwide controls. Do not shorten a transfer on a single fast clip or when earlier choices violate the reserve.
+
+## First local check · 22 December 2026 SGT
+
+Public reference: 35 DTL + 17 NEL pages (50 stations), three headline indexes. No raw footage or pages retained. These are initial fingerprints, not sign-offs. Against `a82bc71` the public scan flagged [Dhoby Ghaut](https://sgwiki.miraheze.org/index.php?oldid=42690&diff=42909), [Orchard](https://sgwiki.miraheze.org/index.php?oldid=42689&diff=42935) and [Raffles Place](https://sgwiki.miraheze.org/index.php?oldid=42692&diff=42922). The latter two still differed against the local opening candidate. Inspect new map markup and Orchard Exit 11 wording; do not assume construction.
+
+The retained `20261217T065127Z-dec-replay` compared cleanly to `a82bc71`. `20261218T075146Z-opening-approved` (service day 26 December, **not a release**) gave a network review, Bedok South, Sungei Bedok, Xilin and Dhoby Ghaut A–G (pins moved 7.77–55.58 m). All 184 shared layout guards stayed equal; 61 service bindings changed. Recheck actual platform assignments and new access paths at opening, especially the provisional Sungei Bedok interchange. No deployment, operator confirmation or transfer-time acceptance is implied.
+
+Local checks: 242 tests passed, config and audit validation passed, `actionlint` passed. Scans repeated against the opening working tree reproduced the initial operator/notice reference byte-for-byte; final scan returned 2 for Orchard and Raffles Place with no source failures. Tested issue create, deduplication and update with a simulated GitHub CLI; verify real runner access, schedule and notifications after merge.
