@@ -1,6 +1,7 @@
 import copy
 from datetime import date, timedelta
 import json
+import os
 from pathlib import Path
 import tempfile
 from types import SimpleNamespace
@@ -57,6 +58,20 @@ class PublicInputsTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 watch.news_index(html, 'SBS')
 
+    def test_operator_scope_never_requests_wiki_and_keeps_operator_failures(self):
+        calls = []
+
+        def get(url):
+            calls.append(url)
+            raise TimeoutError('operator unavailable')
+
+        result = watch.collect([STATION], get=get, pause=lambda _: None, include_wiki=False)
+        self.assertEqual(result['wiki'], [])
+        self.assertEqual(len(calls), len(watch.NEWS) + len(watch.LINES))
+        self.assertFalse(any(url.startswith(watch.WIKI) for url in calls))
+        self.assertEqual({row['source'] for row in result['failed']},
+                         {'notice:LTA', 'notice:SMRT', 'notice:SBS', 'DTL:NEW', 'NEL:CQY'})
+
     def test_failed_sources_do_not_hide_other_findings(self):
         def get(url):
             if url.startswith(watch.WIKI):
@@ -78,6 +93,38 @@ class ScanTests(unittest.TestCase):
     def compare(self):
         return watch.compare_scan(self.ref, self.stage, self.scan, self.day)
 
+    def test_actions_always_uses_operator_scope_and_reports_it(self):
+        for actions, flag, wiki in [('true', False, False), ('true', True, False),
+                                    ('false', True, False), ('false', False, True)]:
+            args = SimpleNamespace(command='scan', snapshot=None, operators_only=flag)
+            with (self.subTest(actions=actions, operators_only=flag),
+                  patch.dict(os.environ, GITHUB_ACTIONS=actions),
+                  patch.object(cli, 'baseline', return_value=[self.stage]), patch.object(cli, 'guards'),
+                  patch.object(watch, 'collect', return_value=self.scan) as collect):
+                code, result = cli.public(args, self.day)
+                collect.assert_called_once_with(self.stage['stations'], include_wiki=wiki)
+                self.assertEqual(code, 0)
+                self.assertEqual(result['scope'], 'full_local' if wiki else 'operators_only')
+                self.assertEqual(result['stations_expected'], 1 if wiki else 0)
+                with tempfile.TemporaryDirectory() as temp:
+                    dest = Path(temp, 'summary')
+                    cli.summary(result, dest)
+                    self.assertEqual('SgWiki is collected locally' in dest.read_text(), not wiki)
+
+    def test_operator_scan_still_flags_changes_and_does_not_write_snapshots(self):
+        args = SimpleNamespace(command='scan', snapshot=None, operators_only=True)
+        self.scan['signals']['DTL:TPE']['maps'] = 'b' * 64
+        with (patch.object(cli, 'baseline', return_value=[self.stage]), patch.object(cli, 'guards'),
+              patch.object(watch, 'collect', return_value=self.scan)):
+            code, result = cli.public(args, self.day)
+            self.assertEqual(code, 2)
+            self.assertEqual(result['changes']['DTL:TPE']['fields'], ['maps'])
+            self.scan['failed'].append({'source': 'notice:LTA', 'error': 'TimeoutError'})
+            self.assertEqual(cli.public(args, self.day)[0], 1)
+            args.snapshot = Path('unused')
+            with self.assertRaisesRegex(ValueError, 'full local scan'):
+                cli.public(args, self.day)
+
     def test_missing_station_not_a_removal_and_unavailable_source_not_clean(self):
         self.assertFalse(any(self.compare().values()))
         del self.scan['signals']['DTL:NEW']
@@ -85,9 +132,10 @@ class ScanTests(unittest.TestCase):
         self.scan['failed'].append({'source': 'DTL:NEW', 'error': 'TimeoutError'})
         self.assertFalse(self.compare()['changes'])
         self.assertTrue(self.compare()['failed'])
-        with tempfile.TemporaryDirectory() as temp, patch.object(watch, 'collect', return_value=self.scan):
+        with (tempfile.TemporaryDirectory() as temp, patch.dict(os.environ, GITHUB_ACTIONS='false'),
+              patch.object(watch, 'collect', return_value=self.scan)):
             target = Path(temp, 'snapshot')
-            args = SimpleNamespace(command='scan', snapshot=target)
+            args = SimpleNamespace(command='scan', snapshot=target, operators_only=False)
             with self.assertRaisesRegex(ValueError, 'partial snapshot'):
                 cli.public(args, self.day)
             self.assertFalse(target.exists())
@@ -122,7 +170,7 @@ class ScanTests(unittest.TestCase):
         self.assertTrue(result['changes']['notice:SBS']['new_headlines'])
         with tempfile.TemporaryDirectory() as temp:
             output = Path(temp, 'summary')
-            cli.summary(dict(result, observed='2026-01-01', status='review_required',
+            cli.summary(dict(result, observed='2026-01-01', status='review_required', scope='full_local',
                              stations_expected=1, signals_received=55), output)
             self.assertIn('notice:SBS', output.read_text())
             self.assertNotIn('@channel', output.read_text())

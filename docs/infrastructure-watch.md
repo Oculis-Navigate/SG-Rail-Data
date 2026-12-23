@@ -14,11 +14,12 @@ Journey separately compares the verified stable releases after publication; it l
 
 ## Daily checks
 
-`Watch station infrastructure` runs at 06:17 Singapore time on upstream `main`, on relevant pushes and by manual dispatch. It compares public signals only. The read-only scan does not use DataMall or save pages, images or run directories. A separate job with only Issues write access opens one review thread and comments when the outstanding result changes. It never closes the issue or approves anything. A failed job means **read the summary or log**. An unchanged outstanding finding stays red, without a new daily comment. A broken scan is not a clean result.
+**SgWiki stays local.** Hosted HTTP 403 is expected, not a source outage. GitHub Actions never requests SgWiki in this watch. For a revision check run the full `scan` locally. It compares page IDs, revisions, titles and redirects in batches of 40. It cannot discover every new page or change. For actual dataset updates, [collect and review locally](dataset-releases.md#local-review-including-the-first-release), prepare the normalized `changesets/<version>/sources/sgwiki` and `sgwiki-mapdata` snapshots with the existing dataset tools and submit the complete changeset by PR. CI verifies those inputs offline. Never commit a raw download or upload a local run directory. Replaying a snapshot is not monitoring live wiki edits.
+
+`Watch station infrastructure` runs at 06:17 Singapore time on upstream `main`, on relevant pushes and by manual dispatch. It checks the public operator signals and age reminders below. The read-only scan does not use DataMall or save pages, images or run directories. A separate job with only Issues write access opens one review thread and comments when the outstanding result changes. It never closes the issue or approves anything. A failed job means **read the summary or log**. An unchanged outstanding finding stays red, without a new daily comment. A broken scan is not a clean result.
 
 | Signal | Checks | Limits |
 |---|---|---|
-| SgWiki | Every baseline station page ID, revision, title and redirect state in batches of 40 | Not new unregistered pages, every template edit or a real-world survey |
 | [SBS station directory](https://www.sbstransit.com.sg/Service/TrainInformation?Station=NEW&TrainLine=DTL) | Discover DTL and NEL inventories, select every station, compare exit and lift sections, other facilities and embedded map hashes | Not SMRT station plans, live lift availability or LRT directories. A new image encoding may also change a hash. |
 | [LTA](https://www.lta.gov.sg/content/ltagov/en/newsroom.html), [SMRT](https://www.smrt.com.sg/news-publications/newsroom/media-releases/), [SBS](https://www.sbstransit.com.sg/news) | All linked headline/URL pairs on the watched indexes, including non-rail news. Recent changed headlines in local JSON. | Not every notice archive, in-place article edit or unannounced work. A rolling index can lose old links. |
 | Age | Remind after 90 days from the baseline service date or public reference observation. Flag provisional layouts from their service date. | Not a live GTFS check. Never infer activation from the date alone. |
@@ -27,10 +28,11 @@ Journey separately compares the verified stable releases after publication; it l
 
 ```sh
 uv run --frozen python scripts/watch_rail.py validate   # offline inputs only
-uv run --frozen python scripts/watch_rail.py scan       # public, normally a few minutes
+uv run --frozen python scripts/watch_rail.py scan --operators-only  # same scope as Actions
+uv run --frozen python scripts/watch_rail.py scan       # local: includes SgWiki revisions
 ```
 
-Exit 0 = no monitored difference; 2 = inspect findings; 1 = incomplete or invalid. The workflow also reports timeouts and setup failures. The GitHub summary links to affected pages. For a remote check, `gh run view RUN_ID --log | grep '"stations_expected"'` shows the coverage counts, failed source IDs, error types and HTTP status (if any), changed keys and station IDs. An incomplete scan can still find a real change. Check every missing source separately; do not accept a partial snapshot. Untrusted headlines are not interpolated into Markdown or shell commands.
+`scope=operators_only` means zero SgWiki page requests, not zero wiki changes. `scope=full_local` includes the station revision check; only this mode can prepare a candidate monitoring reference. Exit 0 = no monitored difference within scope; 2 = inspect findings; 1 = incomplete or invalid. The workflow also reports timeouts and setup failures. The GitHub summary links to affected pages. For a remote check, `gh run view RUN_ID --log | grep '"stations_expected"'` shows the coverage counts, failed source IDs, error types and HTTP status (if any), changed keys and station IDs. An incomplete scan can still find a real change. Check every missing source separately; do not accept a partial snapshot. Untrusted headlines are not interpolated into Markdown or shell commands.
 
 ## Resolve a finding
 

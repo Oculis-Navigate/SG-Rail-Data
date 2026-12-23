@@ -37,7 +37,7 @@ jobs:
           enable-cache: false
           version: latest-known
       - run: uv python install 3.12 && uv sync --frozen
-      - name: Compare public station and operator signals (no credentials)
+      - name: Compare operator station pages and public notices (SgWiki is local only)
         id: watch
         shell: bash
         run: |
@@ -45,11 +45,12 @@ jobs:
           result=$(mktemp "$RUNNER_TEMP/rail-watch.XXXXXXXX")
           trap 'rm -f "$result"' EXIT
           rc=0
-          uv run --frozen python scripts/watch_rail.py scan --summary "$GITHUB_STEP_SUMMARY" > "$result" || rc=$?
+          uv run --frozen python scripts/watch_rail.py scan --operators-only --summary "$GITHUB_STEP_SUMMARY" > "$result" || rc=$?
           # The rendered summary isn't available via gh run view --log. Keep
           # diagnostics to structured source IDs, classes, status codes and keys.
           if [[ -s "$result" ]]; then
-            jq -c '{status,stations_expected,signals_received,failed:[.failed[] | {source,error,http}],changed:(.changes|keys),affected}' "$result"
+            jq -c '{status,scope,stations_expected,signals_received,failed:[.failed[] | {source,error,http}],changed:(.changes|keys),affected}' "$result"
+            jq -e '.scope == "operators_only" and .stations_expected == 0 and .wiki == []' "$result" >/dev/null
           fi
           if [[ $rc != 0 ]]; then
             failures=$(jq -er '.failed | length' "$result")
@@ -90,7 +91,7 @@ jobs:
           set -euo pipefail
           [[ $EVENT =~ ^[0-9a-f]{64}$ ]] || EVENT=incomplete
           api="repos/$GITHUB_REPOSITORY/issues"
-          title='Station infrastructure: source or calibration review required'
+          title='Rail operator checks: station maps, notices or maintenance due'
           link="$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"
           marker="<!-- rail-watch:$EVENT -->"
           prefix=''
@@ -102,7 +103,7 @@ jobs:
             coverage="Scan incomplete: $FAILURES failed checks. Review gaps as well as detected changes."
           fi
           body="$marker
-          ${prefix}$coverage [Check the run summary and source diagnostics]($link). Confirm effective dates and physical paths before retiming. [Review procedure](https://github.com/Oculis-Navigate/SG-Rail-Data/blob/main/docs/infrastructure-watch.md)."
+          ${prefix}$coverage [Check the operator scan and source diagnostics]($link). SgWiki is outside this scan. Confirm effective dates and physical paths before retiming. [Review procedure](https://github.com/Oculis-Navigate/SG-Rail-Data/blob/main/docs/infrastructure-watch.md)."
           if [[ -n "$STATIONS" ]]; then
             read -ra stations <<< "$STATIONS"
             for sid in "${stations[@]}"; do
