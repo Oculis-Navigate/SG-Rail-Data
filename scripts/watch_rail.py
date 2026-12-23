@@ -56,7 +56,10 @@ def public(args, today):
     watch.require(include_wiki or not args.snapshot, 'reference updates require a full local scan')
     scan = watch.collect(stage['stations'], include_wiki=include_wiki)
     result = watch.compare_scan(reference, stage, scan, today)
-    code = 1 if result['failed'] else 2 if any(result.values()) else 0
+    # The opening inbox tracks its own lifecycle. A known future service day
+    # is not a new generic operator delta every day through cutover.
+    openings = result.pop('openings')
+    code = 1 if result['failed'] else 2 if any(result.values()) or openings else 0
     if args.snapshot:
         watch.require(not result['failed'], 'not saving a partial snapshot')
         candidate = {'schema_version': 1, 'observed': today.isoformat(), 'signals': scan['signals']}
@@ -67,7 +70,8 @@ def public(args, today):
     return code, {'status': ('no_delta', 'incomplete', 'review_required')[code],
                   'observed': today.isoformat(), 'scope': 'full_local' if include_wiki else 'operators_only',
                   'stations_expected': len(stage['stations']) if include_wiki else 0,
-                  'signals_received': len(scan['signals']), 'event': watch.digest(result), **result}
+                  'signals_received': len(scan['signals']), 'event': watch.digest(result), **result,
+                  'openings': openings}
 
 
 def affected_stations(result):
@@ -104,6 +108,9 @@ def summary(result, path):
             url = f'{watch.SBS}?Station={code}&TrainLine={line}'
         lines.append(f"- [{key}]({url}): {', '.join(item['fields'])}")
     lines.extend(f'- Due: `{task}`' for task in result['due'])
+    for item in result['openings']:
+        lines.append(f"- [{item['source']}]({watch.NEWS[item['source']][0]}): possible passenger opening "
+                     f"**{item['day']} SGT**. Full local collection and pre-opening recheck required.")
     for sid in result.get('affected', []):
         lines.append(f'- [{sid}: check indexed walks](https://github.com/Oculis-Navigate/SG-Journey-Data/blob/main/walking-evidence.md#{sid}) if the path changed. An unlisted station needs new evidence.')
     lines.append('Review leads only. See docs/infrastructure-watch.md. No automatic timing or data change.')
