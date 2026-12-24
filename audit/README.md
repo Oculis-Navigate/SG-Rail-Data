@@ -12,11 +12,19 @@ The initial 25 decision groups cover 354 configured intervention records: 20
 Stage 1 rules and 334 coordinate entries (28 reviewed pins, 266 trusted OneMap
 points, 38 accepted LTA/OSM points and two agent-selected OneMap conflict
 points). D-026 clarifies the Dhoby Ghaut interpretation without adding an
-intervention record. Of 63 decisions, 45 are currently approved, five are retired and 13 are replaced.
+intervention record. Of 71 decisions, 47 are currently approved, five are retired and 19 are replaced.
 
 ## Current sign-off status
 
-[17 December](signoffs/2026-12-17.md) · [Review and remaining passenger checks](../reports/2026-12-17-december-review.md): the [owner’s batch instruction](evidence/2026-12-17-authorization.json) covers the selected coordinates, 19 track revisions, comparison baselines and the physical asset for the 15 December inventory. D-056, D-061 and D-062 are the current comparison baselines. Only D-063 authorizes packaging the generated physical track file. No preview, deployment or unresolved passenger guidance change is authorized by these decisions.
+[24 December · partial map authorization](evidence/2026-12-24-map-authorization.json) · [S-130](signoffs/2026-12-24.md) replaces D-063 with D-071. Preserve the 283 D-062 ways; omit both eastern extensions. This is not authorization to claim complete coverage, first trains or deployment.
+
+[18 December · opening approval](evidence/2026-12-18-opening-authorization.json) · [sign-offs](signoffs/2026-12-18.md) · [original comparisons](evidence/2026-12-18-opening-comparison.json). D-068 carries forward D-065 with 64 provisional platform headings. D-069 and D-070 replace D-056 and D-061 as the Stage 1 and Stage 2 comparison baselines for 26 December. The [replay](../reports/2026-12-26-opening.md) matched all 187 stations and 625 exits. These decisions do not cover geometry, first-train times or publication.
+
+[18 December · opening layouts](evidence/2026-12-18-provisional-layouts.json): D-067 covers provisional levels and timetable-based directions for three stations only. Recheck the eight stop IDs, floors and directions when new sources arrive. No operational track, baseline or publication approval.
+
+[18 December](signoffs/2026-12-18.md) · [Dhoby Ghaut A–G](evidence/2026-12-18-dhoby-all.json): the owner extended the [F/G selection](evidence/2026-12-18-dhoby-fg.json) to all seven SgWiki positions. D-065 renews the unchanged interpretation at revision 42909. D-066 removes the seven competing OneMap fallbacks. G remains provisional. No new sign text, lift claim, comparison baseline or release approval.
+
+[17 December](signoffs/2026-12-17.md) · [Review and remaining passenger checks](../reports/2026-12-17-december-review.md): the [owner’s batch instruction](evidence/2026-12-17-authorization.json) covers the selected coordinates, 19 track revisions, comparison baselines and the physical asset for the 15 December inventory. D-056 and D-061 were the December comparison baselines before the opening review. D-062 remains the geometry comparison baseline. D-063 authorizes only the 15 December inventory and cannot be reused for 26 December. No preview, deployment or unresolved passenger guidance change is authorized by these decisions.
 
 ## Earlier approvals
 
@@ -88,15 +96,23 @@ baseline. That approval does not authorize a Stage 3 production release.
 | D-037 | S-056 | Ang Mo Kio: retain Exit D closure and accept L2 NSL platform group C/D at revision 41909 | 1 revised rule | Direct human sign-off |
 | D-053 | S-092 → S-095 | December Stage 1 rules, carried forward unchanged in D-055 | 378 landmark reviews, 1 lift review, 9 rule updates | Replaced |
 | D-054 | S-093 → S-097 | [15 December Stage 1 baseline](evidence/2026-12-15-stage1-authorization.json), before Bugis D/G correction | 184 stations, 614 exits | Replaced |
-| D-055 | S-095 | Keep D-053 and restore November Bugis D (Tan Quee Lan Street) and G (Guoco Midtown II) at revision 42728 | 2 destination rules | Direct human sign-off |
-| D-056 | S-097 | D-054 with only the two Bugis destination changes and updated rule digest | 2 exits | Direct human sign-off |
+| D-055 | S-095 → S-118 | Keep D-053 and restore November Bugis D (Tan Quee Lan Street) and G (Guoco Midtown II) at revision 42728 | 2 destination rules | Replaced by D-065 |
+| D-056 | S-097 → S-126 | D-054 with only the two Bugis destination changes and updated rule digest | 2 exits | Replaced by D-069 |
 | D-057 | S-099 / S-100 → S-104 | [Keep November Bugis D/G positions](evidence/2026-12-16-bugis-d-g.json) | 2 overrides | Replaced by D-059 |
 | D-058 | S-102 | [Select December Outram Park MRT:2](evidence/2026-12-16-outram-park-2.json), SgWiki 42658 feature 12, over the November OneMap position. No baseline promotion | 1 exit | Direct human sign-off |
 | D-059 | S-104 / S-105 | Carry forward D-057, add Bugis E/F and Kent Ridge D overrides, renew guards including Kent Ridge E | 3 new overrides, 11 guards | Direct human sign-off |
-| D-060 | S-108 | [Trusted OneMap and supplemental inputs](evidence/2026-12-17-stage2-selection.json); retire competing records | 79 guards, 41 retirements | Direct human sign-off |
-| D-061 | S-110 | December Stage 2 comparison including Outram Park 2 | 614 exits, 41 moves | Direct human sign-off |
+| D-060 | S-108 → S-120 | [Trusted OneMap and supplemental inputs](evidence/2026-12-17-stage2-selection.json); retire competing records | 79 guards, 41 retirements | Replaced by D-066 |
+| D-061 | S-110 → S-128 | December Stage 2 comparison including Outram Park 2 | 614 exits, 41 moves | Replaced by D-070 |
 | D-062 | S-112 | [December comparison only](evidence/2026-12-17-stage3-geometry.json) | 19 changed, 264 unchanged ways | Direct human sign-off |
-| D-063 | S-114 | [Physical-track asset](evidence/2026-12-17-stage3-release.json) for the 15 December inventory | 283 ways | Direct human sign-off |
+| D-063 | S-114 → S-130 | [Physical-track asset](evidence/2026-12-17-stage3-release.json) for the 15 December inventory | 283 ways | Replaced by D-071 |
+| D-064 | S-116 | Dhoby Ghaut MRT:F and provisional MRT:G, SgWiki 42909 features 19 and 20; no baseline promotion | 2 positions | Direct human sign-off |
+| D-065 | S-118 → S-124 | Continue D-055 with the unchanged Dhoby Ghaut exit interpretation at revision 42909 | 1 revised guard | Replaced by D-068 |
+| D-066 | S-120 | Use Dhoby Ghaut MRT:A–G features 14–20. Retain the other OneMap inputs and all supplemental inputs | 7 fallback retirements | Direct human sign-off |
+| D-067 | S-122 | Provisional layouts for Bedok South, Sungei Bedok and Xilin, including GTFS assignments, not sign transcriptions | 3 stations, 8 platforms | Direct human sign-off |
+| D-068 | S-124 | Retain D-065 and add [62 timetable directions and two check-display notices](evidence/2026-12-18-heading-proposal.json) | 64 provisional headings | Direct human sign-off |
+| D-069 | S-126 | Opening Stage 1 comparison, including three additions and the D-068 headings | 187 stations, 454 platforms | Direct human sign-off |
+| D-070 | S-128 | Opening Stage 2 comparison, including the 11 new exits and seven Dhoby Ghaut moves | 625 resolved exits | Direct human sign-off |
+| D-071 | S-130 | 26 December inventory with [limited physical coverage](../reports/2026-12-24-partial-track-evidence.md) | 283 unchanged ways | Direct human sign-off |
 
 ## Evidence and limitations
 

@@ -13,6 +13,14 @@ Same Python module in SG-Journey-Data; native Oculis has an equivalent Swift imp
 3. Membership records unique `(stop_id, route_short_name, route_type)` from a call's actual trip/route; no route or trip IDs in record. Distinguish CG/EW and raw line names; no fuzzy alias. Route order, timestamps and calendars intentionally omitted. Duplicate trip/stop calls of the same membership have no effect on physical hash.
 4. Encode a row as ASCII `S` (stop) or `M` (membership) plus one decimal UTF-8 byte count, colon, and raw UTF-8 bytes for every field, then LF. Sort complete encoded stop records by byte order, separately sort membership records. Hash bytes `rail-network-v1\n` + sorted stops + sorted memberships with SHA-256. Value `rail-network-v1:<hex>`.
 
+## 24 December 2026 · exact opening label correction
+
+Keep both raw `rail-network-v1` hashes. The 18 December review ZIP `4597ddbe23e7c661df533f5c2c8974dc9c06ede1da0b1c1f9e07225c97bfdef0` uses both `TE` and `TEL`, topology `a68af7b2f488390d14b303f913c1a542975aab0ed5082a711106a8e923e6bddd`. The LTA train schedule retrieved through the public broker on 24 December, ZIP `372c0a1350de8ba38b5b4a0116dd6600fe3b761d5b4407551777f2b1aecc71c6`, uses `TE`, topology `86c6657248a829765aebadb9957e899b470a805b769a3a912ce23c603e79ebd2`.
+
+All 1,233 `stops.txt` rows matched by ID and every field. Join all calls to trips and routes. Replacing only the 58 `TEL` memberships with `TE` in the older set of 496 produces exactly the current 442 tuples; 54 already also have TE membership. All 6,014 calls at the eight extension platforms match by trip, stop, arrival and departure. The six extension service calendars still start on 26 December. The additional EW8_A → EW7_B adjacency belongs only to `SERVICE_WD_EWL_XMAS_EVE`. Do not infer identical timetables, a changed physical map, or first passenger trains from this comparison.
+
+`binding_for_reference` accepts the one-way triple of reviewed ZIP, reviewed network and corrected network only. The raw network algorithm, actual timetable digest, validity window, operating checks and station decisions remain separate. The checker reports both identities; Journey and Oculis use the reviewed identity for their join. No general `TE`/`TEL` rewrite or approval of an unrelated inventory.
+
 ## Review workflow
 
 To check the current feed without collecting and re-reviewing SG-Rail-Data:

@@ -94,16 +94,19 @@ def _concourse_candidates(
 
 
 def normalize_layout(
-    layout: object, *, station: str, codes: list[str]
+    layout: object, *, station: str, codes: list[str], exit_only: bool = False
 ) -> dict[str, object]:
     """Validate one parsed layout and derive levels, platforms and review coverage."""
 
+    if exit_only and layout is None:
+        # Preserve no_platform_records and no_concourse_record as review findings.
+        layout = {"floors": [], "supplementary_tables": [], "reviews": []}
     root = require_fields(
         layout,
         {"floors", "supplementary_tables", "reviews"},
         f"{station}.layout",
     )
-    if type(root["floors"]) is not list or not root["floors"]:
+    if type(root["floors"]) is not list or (not root["floors"] and not exit_only):
         fail(f"{station}.layout.floors", "expected nonempty array")
     if type(root["reviews"]) is not list:
         fail(f"{station}.layout.reviews", "expected array")

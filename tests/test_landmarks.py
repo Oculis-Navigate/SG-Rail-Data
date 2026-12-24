@@ -188,6 +188,12 @@ class ReviewTests(unittest.TestCase):
             decision['targets'].append({'path': config_path, 'pointer': '/destination_reviews',
                                         'after': deepcopy(config['destination_reviews'])})
             check_exit_review_approvals(status)
+            config['platform_heading_reviews'] = {'rows': {'DT35_B': 'provisional'}}
+            with self.assertRaisesRegex(ValueError, 'platform_heading_reviews'):
+                check_exit_review_approvals(status)
+            decision['targets'].append({'path': config_path, 'pointer': '/platform_heading_reviews',
+                                        'after': deepcopy(config['platform_heading_reviews'])})
+            check_exit_review_approvals(status)
             config['lift_access_reviews']['one'] = 'changed'
             with self.assertRaisesRegex(ValueError, 'lift_access_reviews'):
                 check_exit_review_approvals(status)

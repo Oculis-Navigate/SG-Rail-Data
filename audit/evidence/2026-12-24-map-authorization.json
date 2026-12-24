@@ -1,0 +1,11 @@
+{
+  "decision_date": "2026-12-24",
+  "context": "The owner was asked whether to approve D-071 on the basis of the existing 283 verified physical track ways for the 26 December station inventory, excluding both extensions. The requested next steps were dataset preparation and Journey qualification without waiting for OSM.",
+  "authorization": "approve. handle everything for me and make sure that all three repos are now up to date",
+  "scope": "D-071 replaces D-063 for the exact proposed inventory and partial track asset. No construction ways, assertion of full coverage, automatic tracking on unmapped rides, unreviewed source substitutions, first-train confirmation or early publication. PR and release gates still apply.",
+  "draft_path": "reports/2026-12-24-D-071.draft.json",
+  "draft_sha256": "16f74126608f61d5962e27328a104fd9ead5404431931ba586a836fab900354f",
+  "service_date": "2026-12-26",
+  "inventory_sha256": "66a759b99c0d853e11ca097dbe43588d57efad022d8e9c36f665d42a70506e1d",
+  "asset_sha256": "78bbf47bbb0537fb19175cb1f467b6adf726c63e86bb2018b609206b21049510"
+}

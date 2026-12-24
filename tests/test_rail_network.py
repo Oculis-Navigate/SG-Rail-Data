@@ -15,6 +15,17 @@ def fixture():
 
 
 class RailNetworkTests(unittest.TestCase):
+    def test_opening_te_spelling_is_an_exact_one_way_binding(self):
+        from sg_rail_station_data.rail_network import binding_for_reference as bind
+        archive = '4597ddbe23e7c661df533f5c2c8974dc9c06ede1da0b1c1f9e07225c97bfdef0'
+        expected = 'rail-network-v1:a68af7b2f488390d14b303f913c1a542975aab0ed5082a711106a8e923e6bddd'
+        current = 'rail-network-v1:86c6657248a829765aebadb9957e899b470a805b769a3a912ce23c603e79ebd2'
+        other = 'rail-network-v1:' + 'b' * 64
+        self.assertEqual(bind(archive, expected, current), expected)
+        for a, b, c in [('a' * 64, expected, current), (archive, other, current),
+                        (archive, expected, other), (archive, current, expected)]:
+            self.assertEqual(bind(a, b, c), c)
+
     def test_shared_golden_and_timetable_only_update(self):
         stops, routes, trips, calls = fixture()
         expected = 'rail-network-v1:5597a8a3a6fc0bd2e7166b33a650526db9853b8ea3e51d15fac466f675c76695'

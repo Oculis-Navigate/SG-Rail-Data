@@ -1,0 +1,3824 @@
+[
+  {
+    "stage": "stage1",
+    "finding": {
+      "reason": "stage_failed",
+      "type": "ContractError",
+      "message_sha256": "7e74f4d3d8dd2360be9d5cf819ffef80f24f61b0a9624d63bb503ad644b8baf6"
+    },
+    "run_ids": [
+      "20261218T060621Z-tel5-dtl3e",
+      "20261218T061210Z-opening-exits"
+    ]
+  },
+  {
+    "stage": "stage1",
+    "finding": {
+      "reason": "stage_failed",
+      "type": "PipelineValidationError",
+      "message_sha256": "fc954fc020f1c88cf6de502f089a51d81fb7db3fbd24771bb6b325ab839b00dd"
+    },
+    "run_ids": [
+      "20261218T065524Z-dhoby-guard-trial",
+      "20261218T071030Z-dhoby-all",
+      "20261218T072058Z-layout-trial",
+      "20261218T072355Z-opening-layouts",
+      "20261218T074239Z-heading-proposal"
+    ]
+  },
+  {
+    "stage": "stage1",
+    "finding": {
+      "reason": "station_added",
+      "severity": "ERROR",
+      "station_id": "bedok-south"
+    },
+    "run_ids": [
+      "20261218T065524Z-dhoby-guard-trial",
+      "20261218T071030Z-dhoby-all",
+      "20261218T072058Z-layout-trial",
+      "20261218T072355Z-opening-layouts",
+      "20261218T074239Z-heading-proposal"
+    ]
+  },
+  {
+    "stage": "stage1",
+    "finding": {
+      "reason": "station_added",
+      "severity": "ERROR",
+      "station_id": "sungei-bedok"
+    },
+    "run_ids": [
+      "20261218T065524Z-dhoby-guard-trial",
+      "20261218T071030Z-dhoby-all",
+      "20261218T072058Z-layout-trial",
+      "20261218T072355Z-opening-layouts",
+      "20261218T074239Z-heading-proposal"
+    ]
+  },
+  {
+    "stage": "stage1",
+    "finding": {
+      "reason": "station_added",
+      "severity": "ERROR",
+      "station_id": "xilin"
+    },
+    "run_ids": [
+      "20261218T065524Z-dhoby-guard-trial",
+      "20261218T071030Z-dhoby-all",
+      "20261218T072058Z-layout-trial",
+      "20261218T072355Z-opening-layouts",
+      "20261218T074239Z-heading-proposal"
+    ]
+  },
+  {
+    "stage": "stage1",
+    "finding": {
+      "fields": [
+        "gtfs_matches"
+      ],
+      "reason": "station_semantics_changed",
+      "severity": "WARNING",
+      "station_id": "admiralty"
+    },
+    "run_ids": [
+      "20261218T065524Z-dhoby-guard-trial",
+      "20261218T071030Z-dhoby-all",
+      "20261218T072058Z-layout-trial",
+      "20261218T072355Z-opening-layouts",
+      "20261218T074239Z-heading-proposal"
+    ]
+  },
+  {
+    "stage": "stage1",
+    "finding": {
+      "fields": [
+        "gtfs_matches"
+      ],
+      "reason": "station_semantics_changed",
+      "severity": "WARNING",
+      "station_id": "aljunied"
+    },
+    "run_ids": [
+      "20261218T065524Z-dhoby-guard-trial",
+      "20261218T071030Z-dhoby-all",
+      "20261218T072058Z-layout-trial",
+      "20261218T072355Z-opening-layouts",
+      "20261218T074239Z-heading-proposal"
+    ]
+  },
+  {
+    "stage": "stage1",
+    "finding": {
+      "fields": [
+        "gtfs_matches"
+      ],
+      "reason": "station_semantics_changed",
+      "severity": "WARNING",
+      "station_id": "ang-mo-kio"
+    },
+    "run_ids": [
+      "20261218T065524Z-dhoby-guard-trial",
+      "20261218T071030Z-dhoby-all",
+      "20261218T072058Z-layout-trial",
+      "20261218T072355Z-opening-layouts",
+      "20261218T074239Z-heading-proposal"
+    ]
+  },
+  {
+    "stage": "stage1",
+    "finding": {
+      "fields": [
+        "gtfs_matches"
+      ],
+      "reason": "station_semantics_changed",
+      "severity": "WARNING",
+      "station_id": "bartley"
+    },
+    "run_ids": [
+      "20261218T065524Z-dhoby-guard-trial",
+      "20261218T071030Z-dhoby-all",
+      "20261218T072058Z-layout-trial",
+      "20261218T072355Z-opening-layouts",
+      "20261218T074239Z-heading-proposal"
+    ]
+  },
+  {
+    "stage": "stage1",
+    "finding": {
+      "fields": [
+        "gtfs_matches"
+      ],
+      "reason": "station_semantics_changed",
+      "severity": "WARNING",
+      "station_id": "bayfront"
+    },
+    "run_ids": [
+      "20261218T065524Z-dhoby-guard-trial",
+      "20261218T071030Z-dhoby-all",
+      "20261218T072058Z-layout-trial",
+      "20261218T072355Z-opening-layouts"
+    ]
+  },
+  {
+    "stage": "stage1",
+    "finding": {
+      "fields": [
+        "gtfs_matches"
+      ],
+      "reason": "station_semantics_changed",
+      "severity": "WARNING",
+      "station_id": "bayshore"
+    },
+    "run_ids": [
+      "20261218T065524Z-dhoby-guard-trial",
+      "20261218T071030Z-dhoby-all",
+      "20261218T072058Z-layout-trial",
+      "20261218T072355Z-opening-layouts"
+    ]
+  },
+  {
+    "stage": "stage1",
+    "finding": {
+      "fields": [
+        "gtfs_matches"
+      ],
+      "reason": "station_semantics_changed",
+      "severity": "WARNING",
+      "station_id": "beauty-world"
+    },
+    "run_ids": [
+      "20261218T065524Z-dhoby-guard-trial",
+      "20261218T071030Z-dhoby-all",
+      "20261218T072058Z-layout-trial",
+      "20261218T072355Z-opening-layouts"
+    ]
+  },
+  {
+    "stage": "stage1",
+    "finding": {
+      "fields": [
+        "gtfs_matches"
+      ],
+      "reason": "station_semantics_changed",
+      "severity": "WARNING",
+      "station_id": "bedok"
+    },
+    "run_ids": [
+      "20261218T065524Z-dhoby-guard-trial",
+      "20261218T071030Z-dhoby-all",
+      "20261218T072058Z-layout-trial",
+      "20261218T072355Z-opening-layouts",
+      "20261218T074239Z-heading-proposal"
+    ]
+  },
+  {
+    "stage": "stage1",
+    "finding": {
+      "fields": [
+        "gtfs_matches"
+      ],
+      "reason": "station_semantics_changed",
+      "severity": "WARNING",
+      "station_id": "bedok-north"
+    },
+    "run_ids": [
+      "20261218T065524Z-dhoby-guard-trial",
+      "20261218T071030Z-dhoby-all",
+      "20261218T072058Z-layout-trial",
+      "20261218T072355Z-opening-layouts"
+    ]
+  },
+  {
+    "stage": "stage1",
+    "finding": {
+      "fields": [
+        "gtfs_matches"
+      ],
+      "reason": "station_semantics_changed",
+      "severity": "WARNING",
+      "station_id": "bedok-reservoir"
+    },
+    "run_ids": [
+      "20261218T065524Z-dhoby-guard-trial",
+      "20261218T071030Z-dhoby-all",
+      "20261218T072058Z-layout-trial",
+      "20261218T072355Z-opening-layouts"
+    ]
+  },
+  {
+    "stage": "stage1",
+    "finding": {
+      "fields": [
+        "gtfs_matches"
+      ],
+      "reason": "station_semantics_changed",
+      "severity": "WARNING",
+      "station_id": "bencoolen"
+    },
+    "run_ids": [
+      "20261218T065524Z-dhoby-guard-trial",
+      "20261218T071030Z-dhoby-all",
+      "20261218T072058Z-layout-trial",
+      "20261218T072355Z-opening-layouts"
+    ]
+  },
+  {
+    "stage": "stage1",
+    "finding": {
+      "fields": [
+        "gtfs_matches"
+      ],
+      "reason": "station_semantics_changed",
+      "severity": "WARNING",
+      "station_id": "bendemeer"
+    },
+    "run_ids": [
+      "20261218T065524Z-dhoby-guard-trial",
+      "20261218T071030Z-dhoby-all",
+      "20261218T072058Z-layout-trial",
+      "20261218T072355Z-opening-layouts"
+    ]
+  },
+  {
+    "stage": "stage1",
+    "finding": {
+      "fields": [
+        "gtfs_matches"
+      ],
+      "reason": "station_semantics_changed",
+      "severity": "WARNING",
+      "station_id": "bishan"
+    },
+    "run_ids": [
+      "20261218T065524Z-dhoby-guard-trial",
+      "20261218T071030Z-dhoby-all",
+      "20261218T072058Z-layout-trial",
+      "20261218T072355Z-opening-layouts",
+      "20261218T074239Z-heading-proposal"
+    ]
+  },
+  {
+    "stage": "stage1",
+    "finding": {
+      "fields": [
+        "gtfs_matches"
+      ],
+      "reason": "station_semantics_changed",
+      "severity": "WARNING",
+      "station_id": "boon-lay"
+    },
+    "run_ids": [
+      "20261218T065524Z-dhoby-guard-trial",
+      "20261218T071030Z-dhoby-all",
+      "20261218T072058Z-layout-trial",
+      "20261218T072355Z-opening-layouts",
+      "20261218T074239Z-heading-proposal"
+    ]
+  },
+  {
+    "stage": "stage1",
+    "finding": {
+      "fields": [
+        "gtfs_matches"
+      ],
+      "reason": "station_semantics_changed",
+      "severity": "WARNING",
+      "station_id": "botanic-gardens"
+    },
+    "run_ids": [
+      "20261218T065524Z-dhoby-guard-trial",
+      "20261218T071030Z-dhoby-all",
+      "20261218T072058Z-layout-trial",
+      "20261218T072355Z-opening-layouts"
+    ]
+  },
+  {
+    "stage": "stage1",
+    "finding": {
+      "fields": [
+        "gtfs_matches"
+      ],
+      "reason": "station_semantics_changed",
+      "severity": "WARNING",
+      "station_id": "braddell"
+    },
+    "run_ids": [
+      "20261218T065524Z-dhoby-guard-trial",
+      "20261218T071030Z-dhoby-all",
+      "20261218T072058Z-layout-trial",
+      "20261218T072355Z-opening-layouts",
+      "20261218T074239Z-heading-proposal"
+    ]
+  },
+  {
+    "stage": "stage1",
+    "finding": {
+      "fields": [
+        "gtfs_matches"
+      ],
+      "reason": "station_semantics_changed",
+      "severity": "WARNING",
+      "station_id": "bras-basah"
+    },
+    "run_ids": [
+      "20261218T065524Z-dhoby-guard-trial",
+      "20261218T071030Z-dhoby-all",
+      "20261218T072058Z-layout-trial",
+      "20261218T072355Z-opening-layouts",
+      "20261218T074239Z-heading-proposal"
+    ]
+  },
+  {
+    "stage": "stage1",
+    "finding": {
+      "fields": [
+        "gtfs_matches"
+      ],
+      "reason": "station_semantics_changed",
+      "severity": "WARNING",
+      "station_id": "bright-hill"
+    },
+    "run_ids": [
+      "20261218T065524Z-dhoby-guard-trial",
+      "20261218T071030Z-dhoby-all",
+      "20261218T072058Z-layout-trial",
+      "20261218T072355Z-opening-layouts"
+    ]
+  },
+  {
+    "stage": "stage1",
+    "finding": {
+      "fields": [
+        "gtfs_matches"
+      ],
+      "reason": "station_semantics_changed",
+      "severity": "WARNING",
+      "station_id": "bugis"
+    },
+    "run_ids": [
+      "20261218T065524Z-dhoby-guard-trial",
+      "20261218T071030Z-dhoby-all",
+      "20261218T072058Z-layout-trial",
+      "20261218T072355Z-opening-layouts"
+    ]
+  },
+  {
+    "stage": "stage1",
+    "finding": {
+      "fields": [
+        "gtfs_matches"
+      ],
+      "reason": "station_semantics_changed",
+      "severity": "WARNING",
+      "station_id": "bukit-batok"
+    },
+    "run_ids": [
+      "20261218T065524Z-dhoby-guard-trial",
+      "20261218T071030Z-dhoby-all",
+      "20261218T072058Z-layout-trial",
+      "20261218T072355Z-opening-layouts",
+      "20261218T074239Z-heading-proposal"
+    ]
+  },
+  {
+    "stage": "stage1",
+    "finding": {
+      "fields": [
+        "gtfs_matches"
+      ],
+      "reason": "station_semantics_changed",
+      "severity": "WARNING",
+      "station_id": "bukit-gombak"
+    },
+    "run_ids": [
+      "20261218T065524Z-dhoby-guard-trial",
+      "20261218T071030Z-dhoby-all",
+      "20261218T072058Z-layout-trial",
+      "20261218T072355Z-opening-layouts",
+      "20261218T074239Z-heading-proposal"
+    ]
+  },
+  {
+    "stage": "stage1",
+    "finding": {
+      "fields": [
+        "gtfs_matches"
+      ],
+      "reason": "station_semantics_changed",
+      "severity": "WARNING",
+      "station_id": "bukit-panjang"
+    },
+    "run_ids": [
+      "20261218T065524Z-dhoby-guard-trial",
+      "20261218T071030Z-dhoby-all",
+      "20261218T072058Z-layout-trial",
+      "20261218T072355Z-opening-layouts"
+    ]
+  },
+  {
+    "stage": "stage1",
+    "finding": {
+      "fields": [
+        "gtfs_matches"
+      ],
+      "reason": "station_semantics_changed",
+      "severity": "WARNING",
+      "station_id": "buona-vista"
+    },
+    "run_ids": [
+      "20261218T065524Z-dhoby-guard-trial",
+      "20261218T071030Z-dhoby-all",
+      "20261218T072058Z-layout-trial",
+      "20261218T072355Z-opening-layouts",
+      "20261218T074239Z-heading-proposal"
+    ]
+  },
+  {
+    "stage": "stage1",
+    "finding": {
+      "fields": [
+        "gtfs_matches"
+      ],
+      "reason": "station_semantics_changed",
+      "severity": "WARNING",
+      "station_id": "caldecott"
+    },
+    "run_ids": [
+      "20261218T065524Z-dhoby-guard-trial",
+      "20261218T071030Z-dhoby-all",
+      "20261218T072058Z-layout-trial",
+      "20261218T072355Z-opening-layouts"
+    ]
+  },
+  {
+    "stage": "stage1",
+    "finding": {
+      "fields": [
+        "gtfs_matches"
+      ],
+      "reason": "station_semantics_changed",
+      "severity": "WARNING",
+      "station_id": "canberra"
+    },
+    "run_ids": [
+      "20261218T065524Z-dhoby-guard-trial",
+      "20261218T071030Z-dhoby-all",
+      "20261218T072058Z-layout-trial",
+      "20261218T072355Z-opening-layouts",
+      "20261218T074239Z-heading-proposal"
+    ]
+  },
+  {
+    "stage": "stage1",
+    "finding": {
+      "fields": [
+        "gtfs_matches"
+      ],
+      "reason": "station_semantics_changed",
+      "severity": "WARNING",
+      "station_id": "cantonment"
+    },
+    "run_ids": [
+      "20261218T065524Z-dhoby-guard-trial",
+      "20261218T071030Z-dhoby-all",
+      "20261218T072058Z-layout-trial",
+      "20261218T072355Z-opening-layouts",
+      "20261218T074239Z-heading-proposal"
+    ]
+  },
+  {
+    "stage": "stage1",
+    "finding": {
+      "fields": [
+        "gtfs_matches"
+      ],
+      "reason": "station_semantics_changed",
+      "severity": "WARNING",
+      "station_id": "cashew"
+    },
+    "run_ids": [
+      "20261218T065524Z-dhoby-guard-trial",
+      "20261218T071030Z-dhoby-all",
+      "20261218T072058Z-layout-trial",
+      "20261218T072355Z-opening-layouts"
+    ]
+  },
+  {
+    "stage": "stage1",
+    "finding": {
+      "fields": [
+        "gtfs_matches"
+      ],
+      "reason": "station_semantics_changed",
+      "severity": "WARNING",
+      "station_id": "chinatown"
+    },
+    "run_ids": [
+      "20261218T065524Z-dhoby-guard-trial",
+      "20261218T071030Z-dhoby-all",
+      "20261218T072058Z-layout-trial",
+      "20261218T072355Z-opening-layouts"
+    ]
+  },
+  {
+    "stage": "stage1",
+    "finding": {
+      "fields": [
+        "gtfs_matches"
+      ],
+      "reason": "station_semantics_changed",
+      "severity": "WARNING",
+      "station_id": "chinese-garden"
+    },
+    "run_ids": [
+      "20261218T065524Z-dhoby-guard-trial",
+      "20261218T071030Z-dhoby-all",
+      "20261218T072058Z-layout-trial",
+      "20261218T072355Z-opening-layouts",
+      "20261218T074239Z-heading-proposal"
+    ]
+  },
+  {
+    "stage": "stage1",
+    "finding": {
+      "fields": [
+        "gtfs_matches"
+      ],
+      "reason": "station_semantics_changed",
+      "severity": "WARNING",
+      "station_id": "choa-chu-kang"
+    },
+    "run_ids": [
+      "20261218T065524Z-dhoby-guard-trial",
+      "20261218T071030Z-dhoby-all",
+      "20261218T072058Z-layout-trial",
+      "20261218T072355Z-opening-layouts",
+      "20261218T074239Z-heading-proposal"
+    ]
+  },
+  {
+    "stage": "stage1",
+    "finding": {
+      "fields": [
+        "gtfs_matches"
+      ],
+      "reason": "station_semantics_changed",
+      "severity": "WARNING",
+      "station_id": "city-hall"
+    },
+    "run_ids": [
+      "20261218T065524Z-dhoby-guard-trial",
+      "20261218T071030Z-dhoby-all",
+      "20261218T072058Z-layout-trial",
+      "20261218T072355Z-opening-layouts",
+      "20261218T074239Z-heading-proposal"
+    ]
+  },
+  {
+    "stage": "stage1",
+    "finding": {
+      "fields": [
+        "gtfs_matches"
+      ],
+      "reason": "station_semantics_changed",
+      "severity": "WARNING",
+      "station_id": "clementi"
+    },
+    "run_ids": [
+      "20261218T065524Z-dhoby-guard-trial",
+      "20261218T071030Z-dhoby-all",
+      "20261218T072058Z-layout-trial",
+      "20261218T072355Z-opening-layouts",
+      "20261218T074239Z-heading-proposal"
+    ]
+  },
+  {
+    "stage": "stage1",
+    "finding": {
+      "fields": [
+        "gtfs_matches"
+      ],
+      "reason": "station_semantics_changed",
+      "severity": "WARNING",
+      "station_id": "commonwealth"
+    },
+    "run_ids": [
+      "20261218T065524Z-dhoby-guard-trial",
+      "20261218T071030Z-dhoby-all",
+      "20261218T072058Z-layout-trial",
+      "20261218T072355Z-opening-layouts",
+      "20261218T074239Z-heading-proposal"
+    ]
+  },
+  {
+    "stage": "stage1",
+    "finding": {
+      "fields": [
+        "gtfs_matches"
+      ],
+      "reason": "station_semantics_changed",
+      "severity": "WARNING",
+      "station_id": "dakota"
+    },
+    "run_ids": [
+      "20261218T065524Z-dhoby-guard-trial",
+      "20261218T071030Z-dhoby-all",
+      "20261218T072058Z-layout-trial",
+      "20261218T072355Z-opening-layouts",
+      "20261218T074239Z-heading-proposal"
+    ]
+  },
+  {
+    "stage": "stage1",
+    "finding": {
+      "from": 42690,
+      "reason": "sgwiki_revision_changed",
+      "severity": "WARNING",
+      "station_id": "dhoby-ghaut",
+      "to": 42909
+    },
+    "run_ids": [
+      "20261218T065524Z-dhoby-guard-trial",
+      "20261218T071030Z-dhoby-all",
+      "20261218T072058Z-layout-trial",
+      "20261218T072355Z-opening-layouts",
+      "20261218T074239Z-heading-proposal"
+    ]
+  },
+  {
+    "stage": "stage1",
+    "finding": {
+      "fields": [
+        "gtfs_matches"
+      ],
+      "reason": "station_semantics_changed",
+      "severity": "WARNING",
+      "station_id": "dhoby-ghaut"
+    },
+    "run_ids": [
+      "20261218T065524Z-dhoby-guard-trial",
+      "20261218T071030Z-dhoby-all",
+      "20261218T072058Z-layout-trial",
+      "20261218T072355Z-opening-layouts",
+      "20261218T074239Z-heading-proposal"
+    ]
+  },
+  {
+    "stage": "stage1",
+    "finding": {
+      "fields": [
+        "gtfs_matches"
+      ],
+      "reason": "station_semantics_changed",
+      "severity": "WARNING",
+      "station_id": "dover"
+    },
+    "run_ids": [
+      "20261218T065524Z-dhoby-guard-trial",
+      "20261218T071030Z-dhoby-all",
+      "20261218T072058Z-layout-trial",
+      "20261218T072355Z-opening-layouts",
+      "20261218T074239Z-heading-proposal"
+    ]
+  },
+  {
+    "stage": "stage1",
+    "finding": {
+      "fields": [
+        "gtfs_matches"
+      ],
+      "reason": "station_semantics_changed",
+      "severity": "WARNING",
+      "station_id": "downtown"
+    },
+    "run_ids": [
+      "20261218T065524Z-dhoby-guard-trial",
+      "20261218T071030Z-dhoby-all",
+      "20261218T072058Z-layout-trial",
+      "20261218T072355Z-opening-layouts"
+    ]
+  },
+  {
+    "stage": "stage1",
+    "finding": {
+      "fields": [
+        "gtfs_matches"
+      ],
+      "reason": "station_semantics_changed",
+      "severity": "WARNING",
+      "station_id": "esplanade"
+    },
+    "run_ids": [
+      "20261218T065524Z-dhoby-guard-trial",
+      "20261218T071030Z-dhoby-all",
+      "20261218T072058Z-layout-trial",
+      "20261218T072355Z-opening-layouts",
+      "20261218T074239Z-heading-proposal"
+    ]
+  },
+  {
+    "stage": "stage1",
+    "finding": {
+      "fields": [
+        "gtfs_matches"
+      ],
+      "reason": "station_semantics_changed",
+      "severity": "WARNING",
+      "station_id": "eunos"
+    },
+    "run_ids": [
+      "20261218T065524Z-dhoby-guard-trial",
+      "20261218T071030Z-dhoby-all",
+      "20261218T072058Z-layout-trial",
+      "20261218T072355Z-opening-layouts",
+      "20261218T074239Z-heading-proposal"
+    ]
+  },
+  {
+    "stage": "stage1",
+    "finding": {
+      "fields": [
+        "gtfs_matches"
+      ],
+      "reason": "station_semantics_changed",
+      "severity": "WARNING",
+      "station_id": "expo"
+    },
+    "run_ids": [
+      "20261218T065524Z-dhoby-guard-trial",
+      "20261218T071030Z-dhoby-all",
+      "20261218T072058Z-layout-trial",
+      "20261218T072355Z-opening-layouts"
+    ]
+  },
+  {
+    "stage": "stage1",
+    "finding": {
+      "fields": [
+        "gtfs_matches"
+      ],
+      "reason": "station_semantics_changed",
+      "severity": "WARNING",
+      "station_id": "farrer-road"
+    },
+    "run_ids": [
+      "20261218T065524Z-dhoby-guard-trial",
+      "20261218T071030Z-dhoby-all",
+      "20261218T072058Z-layout-trial",
+      "20261218T072355Z-opening-layouts",
+      "20261218T074239Z-heading-proposal"
+    ]
+  },
+  {
+    "stage": "stage1",
+    "finding": {
+      "fields": [
+        "gtfs_matches"
+      ],
+      "reason": "station_semantics_changed",
+      "severity": "WARNING",
+      "station_id": "fort-canning"
+    },
+    "run_ids": [
+      "20261218T065524Z-dhoby-guard-trial",
+      "20261218T071030Z-dhoby-all",
+      "20261218T072058Z-layout-trial",
+      "20261218T072355Z-opening-layouts"
+    ]
+  },
+  {
+    "stage": "stage1",
+    "finding": {
+      "fields": [
+        "gtfs_matches"
+      ],
+      "reason": "station_semantics_changed",
+      "severity": "WARNING",
+      "station_id": "gardens-by-the-bay"
+    },
+    "run_ids": [
+      "20261218T065524Z-dhoby-guard-trial",
+      "20261218T071030Z-dhoby-all",
+      "20261218T072058Z-layout-trial",
+      "20261218T072355Z-opening-layouts"
+    ]
+  },
+  {
+    "stage": "stage1",
+    "finding": {
+      "fields": [
+        "gtfs_matches"
+      ],
+      "reason": "station_semantics_changed",
+      "severity": "WARNING",
+      "station_id": "geylang-bahru"
+    },
+    "run_ids": [
+      "20261218T065524Z-dhoby-guard-trial",
+      "20261218T071030Z-dhoby-all",
+      "20261218T072058Z-layout-trial",
+      "20261218T072355Z-opening-layouts"
+    ]
+  },
+  {
+    "stage": "stage1",
+    "finding": {
+      "fields": [
+        "gtfs_matches"
+      ],
+      "reason": "station_semantics_changed",
+      "severity": "WARNING",
+      "station_id": "great-world"
+    },
+    "run_ids": [
+      "20261218T065524Z-dhoby-guard-trial",
+      "20261218T071030Z-dhoby-all",
+      "20261218T072058Z-layout-trial",
+      "20261218T072355Z-opening-layouts"
+    ]
+  },
+  {
+    "stage": "stage1",
+    "finding": {
+      "fields": [
+        "gtfs_matches"
+      ],
+      "reason": "station_semantics_changed",
+      "severity": "WARNING",
+      "station_id": "gul-circle"
+    },
+    "run_ids": [
+      "20261218T065524Z-dhoby-guard-trial",
+      "20261218T071030Z-dhoby-all",
+      "20261218T072058Z-layout-trial",
+      "20261218T072355Z-opening-layouts",
+      "20261218T074239Z-heading-proposal"
+    ]
+  },
+  {
+    "stage": "stage1",
+    "finding": {
+      "fields": [
+        "gtfs_matches"
+      ],
+      "reason": "station_semantics_changed",
+      "severity": "WARNING",
+      "station_id": "harbourfront"
+    },
+    "run_ids": [
+      "20261218T065524Z-dhoby-guard-trial",
+      "20261218T071030Z-dhoby-all",
+      "20261218T072058Z-layout-trial",
+      "20261218T072355Z-opening-layouts",
+      "20261218T074239Z-heading-proposal"
+    ]
+  },
+  {
+    "stage": "stage1",
+    "finding": {
+      "fields": [
+        "gtfs_matches"
+      ],
+      "reason": "station_semantics_changed",
+      "severity": "WARNING",
+      "station_id": "havelock"
+    },
+    "run_ids": [
+      "20261218T065524Z-dhoby-guard-trial",
+      "20261218T071030Z-dhoby-all",
+      "20261218T072058Z-layout-trial",
+      "20261218T072355Z-opening-layouts"
+    ]
+  },
+  {
+    "stage": "stage1",
+    "finding": {
+      "fields": [
+        "gtfs_matches"
+      ],
+      "reason": "station_semantics_changed",
+      "severity": "WARNING",
+      "station_id": "haw-par-villa"
+    },
+    "run_ids": [
+      "20261218T065524Z-dhoby-guard-trial",
+      "20261218T071030Z-dhoby-all",
+      "20261218T072058Z-layout-trial",
+      "20261218T072355Z-opening-layouts",
+      "20261218T074239Z-heading-proposal"
+    ]
+  },
+  {
+    "stage": "stage1",
+    "finding": {
+      "fields": [
+        "gtfs_matches"
+      ],
+      "reason": "station_semantics_changed",
+      "severity": "WARNING",
+      "station_id": "hillview"
+    },
+    "run_ids": [
+      "20261218T065524Z-dhoby-guard-trial",
+      "20261218T071030Z-dhoby-all",
+      "20261218T072058Z-layout-trial",
+      "20261218T072355Z-opening-layouts"
+    ]
+  },
+  {
+    "stage": "stage1",
+    "finding": {
+      "fields": [
+        "gtfs_matches"
+      ],
+      "reason": "station_semantics_changed",
+      "severity": "WARNING",
+      "station_id": "holland-village"
+    },
+    "run_ids": [
+      "20261218T065524Z-dhoby-guard-trial",
+      "20261218T071030Z-dhoby-all",
+      "20261218T072058Z-layout-trial",
+      "20261218T072355Z-opening-layouts",
+      "20261218T074239Z-heading-proposal"
+    ]
+  },
+  {
+    "stage": "stage1",
+    "finding": {
+      "fields": [
+        "gtfs_matches"
+      ],
+      "reason": "station_semantics_changed",
+      "severity": "WARNING",
+      "station_id": "hume"
+    },
+    "run_ids": [
+      "20261218T065524Z-dhoby-guard-trial",
+      "20261218T071030Z-dhoby-all",
+      "20261218T072058Z-layout-trial",
+      "20261218T072355Z-opening-layouts"
+    ]
+  },
+  {
+    "stage": "stage1",
+    "finding": {
+      "fields": [
+        "gtfs_matches"
+      ],
+      "reason": "station_semantics_changed",
+      "severity": "WARNING",
+      "station_id": "jalan-besar"
+    },
+    "run_ids": [
+      "20261218T065524Z-dhoby-guard-trial",
+      "20261218T071030Z-dhoby-all",
+      "20261218T072058Z-layout-trial",
+      "20261218T072355Z-opening-layouts"
+    ]
+  },
+  {
+    "stage": "stage1",
+    "finding": {
+      "fields": [
+        "gtfs_matches"
+      ],
+      "reason": "station_semantics_changed",
+      "severity": "WARNING",
+      "station_id": "joo-koon"
+    },
+    "run_ids": [
+      "20261218T065524Z-dhoby-guard-trial",
+      "20261218T071030Z-dhoby-all",
+      "20261218T072058Z-layout-trial",
+      "20261218T072355Z-opening-layouts",
+      "20261218T074239Z-heading-proposal"
+    ]
+  },
+  {
+    "stage": "stage1",
+    "finding": {
+      "fields": [
+        "gtfs_matches"
+      ],
+      "reason": "station_semantics_changed",
+      "severity": "WARNING",
+      "station_id": "jurong-east"
+    },
+    "run_ids": [
+      "20261218T065524Z-dhoby-guard-trial",
+      "20261218T071030Z-dhoby-all",
+      "20261218T072058Z-layout-trial",
+      "20261218T072355Z-opening-layouts",
+      "20261218T074239Z-heading-proposal"
+    ]
+  },
+  {
+    "stage": "stage1",
+    "finding": {
+      "fields": [
+        "gtfs_matches"
+      ],
+      "reason": "station_semantics_changed",
+      "severity": "WARNING",
+      "station_id": "kaki-bukit"
+    },
+    "run_ids": [
+      "20261218T065524Z-dhoby-guard-trial",
+      "20261218T071030Z-dhoby-all",
+      "20261218T072058Z-layout-trial",
+      "20261218T072355Z-opening-layouts"
+    ]
+  },
+  {
+    "stage": "stage1",
+    "finding": {
+      "fields": [
+        "gtfs_matches"
+      ],
+      "reason": "station_semantics_changed",
+      "severity": "WARNING",
+      "station_id": "kallang"
+    },
+    "run_ids": [
+      "20261218T065524Z-dhoby-guard-trial",
+      "20261218T071030Z-dhoby-all",
+      "20261218T072058Z-layout-trial",
+      "20261218T072355Z-opening-layouts",
+      "20261218T074239Z-heading-proposal"
+    ]
+  },
+  {
+    "stage": "stage1",
+    "finding": {
+      "fields": [
+        "gtfs_matches"
+      ],
+      "reason": "station_semantics_changed",
+      "severity": "WARNING",
+      "station_id": "katong-park"
+    },
+    "run_ids": [
+      "20261218T065524Z-dhoby-guard-trial",
+      "20261218T071030Z-dhoby-all",
+      "20261218T072058Z-layout-trial",
+      "20261218T072355Z-opening-layouts"
+    ]
+  },
+  {
+    "stage": "stage1",
+    "finding": {
+      "fields": [
+        "gtfs_matches"
+      ],
+      "reason": "station_semantics_changed",
+      "severity": "WARNING",
+      "station_id": "kembangan"
+    },
+    "run_ids": [
+      "20261218T065524Z-dhoby-guard-trial",
+      "20261218T071030Z-dhoby-all",
+      "20261218T072058Z-layout-trial",
+      "20261218T072355Z-opening-layouts",
+      "20261218T074239Z-heading-proposal"
+    ]
+  },
+  {
+    "stage": "stage1",
+    "finding": {
+      "fields": [
+        "gtfs_matches"
+      ],
+      "reason": "station_semantics_changed",
+      "severity": "WARNING",
+      "station_id": "kent-ridge"
+    },
+    "run_ids": [
+      "20261218T065524Z-dhoby-guard-trial",
+      "20261218T071030Z-dhoby-all",
+      "20261218T072058Z-layout-trial",
+      "20261218T072355Z-opening-layouts",
+      "20261218T074239Z-heading-proposal"
+    ]
+  },
+  {
+    "stage": "stage1",
+    "finding": {
+      "fields": [
+        "gtfs_matches"
+      ],
+      "reason": "station_semantics_changed",
+      "severity": "WARNING",
+      "station_id": "keppel"
+    },
+    "run_ids": [
+      "20261218T065524Z-dhoby-guard-trial",
+      "20261218T071030Z-dhoby-all",
+      "20261218T072058Z-layout-trial",
+      "20261218T072355Z-opening-layouts",
+      "20261218T074239Z-heading-proposal"
+    ]
+  },
+  {
+    "stage": "stage1",
+    "finding": {
+      "fields": [
+        "gtfs_matches"
+      ],
+      "reason": "station_semantics_changed",
+      "severity": "WARNING",
+      "station_id": "khatib"
+    },
+    "run_ids": [
+      "20261218T065524Z-dhoby-guard-trial",
+      "20261218T071030Z-dhoby-all",
+      "20261218T072058Z-layout-trial",
+      "20261218T072355Z-opening-layouts",
+      "20261218T074239Z-heading-proposal"
+    ]
+  },
+  {
+    "stage": "stage1",
+    "finding": {
+      "fields": [
+        "gtfs_matches"
+      ],
+      "reason": "station_semantics_changed",
+      "severity": "WARNING",
+      "station_id": "king-albert-park"
+    },
+    "run_ids": [
+      "20261218T065524Z-dhoby-guard-trial",
+      "20261218T071030Z-dhoby-all",
+      "20261218T072058Z-layout-trial",
+      "20261218T072355Z-opening-layouts"
+    ]
+  },
+  {
+    "stage": "stage1",
+    "finding": {
+      "fields": [
+        "gtfs_matches"
+      ],
+      "reason": "station_semantics_changed",
+      "severity": "WARNING",
+      "station_id": "kranji"
+    },
+    "run_ids": [
+      "20261218T065524Z-dhoby-guard-trial",
+      "20261218T071030Z-dhoby-all",
+      "20261218T072058Z-layout-trial",
+      "20261218T072355Z-opening-layouts",
+      "20261218T074239Z-heading-proposal"
+    ]
+  },
+  {
+    "stage": "stage1",
+    "finding": {
+      "fields": [
+        "gtfs_matches"
+      ],
+      "reason": "station_semantics_changed",
+      "severity": "WARNING",
+      "station_id": "labrador-park"
+    },
+    "run_ids": [
+      "20261218T065524Z-dhoby-guard-trial",
+      "20261218T071030Z-dhoby-all",
+      "20261218T072058Z-layout-trial",
+      "20261218T072355Z-opening-layouts",
+      "20261218T074239Z-heading-proposal"
+    ]
+  },
+  {
+    "stage": "stage1",
+    "finding": {
+      "fields": [
+        "gtfs_matches"
+      ],
+      "reason": "station_semantics_changed",
+      "severity": "WARNING",
+      "station_id": "lakeside"
+    },
+    "run_ids": [
+      "20261218T065524Z-dhoby-guard-trial",
+      "20261218T071030Z-dhoby-all",
+      "20261218T072058Z-layout-trial",
+      "20261218T072355Z-opening-layouts",
+      "20261218T074239Z-heading-proposal"
+    ]
+  },
+  {
+    "stage": "stage1",
+    "finding": {
+      "fields": [
+        "gtfs_matches"
+      ],
+      "reason": "station_semantics_changed",
+      "severity": "WARNING",
+      "station_id": "lavender"
+    },
+    "run_ids": [
+      "20261218T065524Z-dhoby-guard-trial",
+      "20261218T071030Z-dhoby-all",
+      "20261218T072058Z-layout-trial",
+      "20261218T072355Z-opening-layouts",
+      "20261218T074239Z-heading-proposal"
+    ]
+  },
+  {
+    "stage": "stage1",
+    "finding": {
+      "fields": [
+        "gtfs_matches"
+      ],
+      "reason": "station_semantics_changed",
+      "severity": "WARNING",
+      "station_id": "lentor"
+    },
+    "run_ids": [
+      "20261218T065524Z-dhoby-guard-trial",
+      "20261218T071030Z-dhoby-all",
+      "20261218T072058Z-layout-trial",
+      "20261218T072355Z-opening-layouts"
+    ]
+  },
+  {
+    "stage": "stage1",
+    "finding": {
+      "fields": [
+        "gtfs_matches"
+      ],
+      "reason": "station_semantics_changed",
+      "severity": "WARNING",
+      "station_id": "little-india"
+    },
+    "run_ids": [
+      "20261218T065524Z-dhoby-guard-trial",
+      "20261218T071030Z-dhoby-all",
+      "20261218T072058Z-layout-trial",
+      "20261218T072355Z-opening-layouts"
+    ]
+  },
+  {
+    "stage": "stage1",
+    "finding": {
+      "fields": [
+        "gtfs_matches"
+      ],
+      "reason": "station_semantics_changed",
+      "severity": "WARNING",
+      "station_id": "lorong-chuan"
+    },
+    "run_ids": [
+      "20261218T065524Z-dhoby-guard-trial",
+      "20261218T071030Z-dhoby-all",
+      "20261218T072058Z-layout-trial",
+      "20261218T072355Z-opening-layouts",
+      "20261218T074239Z-heading-proposal"
+    ]
+  },
+  {
+    "stage": "stage1",
+    "finding": {
+      "fields": [
+        "gtfs_matches"
+      ],
+      "reason": "station_semantics_changed",
+      "severity": "WARNING",
+      "station_id": "macpherson"
+    },
+    "run_ids": [
+      "20261218T065524Z-dhoby-guard-trial",
+      "20261218T071030Z-dhoby-all",
+      "20261218T072058Z-layout-trial",
+      "20261218T072355Z-opening-layouts"
+    ]
+  },
+  {
+    "stage": "stage1",
+    "finding": {
+      "fields": [
+        "gtfs_matches"
+      ],
+      "reason": "station_semantics_changed",
+      "severity": "WARNING",
+      "station_id": "marina-bay"
+    },
+    "run_ids": [
+      "20261218T065524Z-dhoby-guard-trial",
+      "20261218T071030Z-dhoby-all",
+      "20261218T072058Z-layout-trial",
+      "20261218T072355Z-opening-layouts"
+    ]
+  },
+  {
+    "stage": "stage1",
+    "finding": {
+      "fields": [
+        "gtfs_matches"
+      ],
+      "reason": "station_semantics_changed",
+      "severity": "WARNING",
+      "station_id": "marina-south-pier"
+    },
+    "run_ids": [
+      "20261218T065524Z-dhoby-guard-trial",
+      "20261218T071030Z-dhoby-all",
+      "20261218T072058Z-layout-trial",
+      "20261218T072355Z-opening-layouts",
+      "20261218T074239Z-heading-proposal"
+    ]
+  },
+  {
+    "stage": "stage1",
+    "finding": {
+      "fields": [
+        "gtfs_matches"
+      ],
+      "reason": "station_semantics_changed",
+      "severity": "WARNING",
+      "station_id": "marine-parade"
+    },
+    "run_ids": [
+      "20261218T065524Z-dhoby-guard-trial",
+      "20261218T071030Z-dhoby-all",
+      "20261218T072058Z-layout-trial",
+      "20261218T072355Z-opening-layouts"
+    ]
+  },
+  {
+    "stage": "stage1",
+    "finding": {
+      "fields": [
+        "gtfs_matches"
+      ],
+      "reason": "station_semantics_changed",
+      "severity": "WARNING",
+      "station_id": "marine-terrace"
+    },
+    "run_ids": [
+      "20261218T065524Z-dhoby-guard-trial",
+      "20261218T071030Z-dhoby-all",
+      "20261218T072058Z-layout-trial",
+      "20261218T072355Z-opening-layouts"
+    ]
+  },
+  {
+    "stage": "stage1",
+    "finding": {
+      "fields": [
+        "gtfs_matches"
+      ],
+      "reason": "station_semantics_changed",
+      "severity": "WARNING",
+      "station_id": "marsiling"
+    },
+    "run_ids": [
+      "20261218T065524Z-dhoby-guard-trial",
+      "20261218T071030Z-dhoby-all",
+      "20261218T072058Z-layout-trial",
+      "20261218T072355Z-opening-layouts",
+      "20261218T074239Z-heading-proposal"
+    ]
+  },
+  {
+    "stage": "stage1",
+    "finding": {
+      "fields": [
+        "gtfs_matches"
+      ],
+      "reason": "station_semantics_changed",
+      "severity": "WARNING",
+      "station_id": "marymount"
+    },
+    "run_ids": [
+      "20261218T065524Z-dhoby-guard-trial",
+      "20261218T071030Z-dhoby-all",
+      "20261218T072058Z-layout-trial",
+      "20261218T072355Z-opening-layouts",
+      "20261218T074239Z-heading-proposal"
+    ]
+  },
+  {
+    "stage": "stage1",
+    "finding": {
+      "fields": [
+        "gtfs_matches"
+      ],
+      "reason": "station_semantics_changed",
+      "severity": "WARNING",
+      "station_id": "mattar"
+    },
+    "run_ids": [
+      "20261218T065524Z-dhoby-guard-trial",
+      "20261218T071030Z-dhoby-all",
+      "20261218T072058Z-layout-trial",
+      "20261218T072355Z-opening-layouts"
+    ]
+  },
+  {
+    "stage": "stage1",
+    "finding": {
+      "fields": [
+        "gtfs_matches"
+      ],
+      "reason": "station_semantics_changed",
+      "severity": "WARNING",
+      "station_id": "maxwell"
+    },
+    "run_ids": [
+      "20261218T065524Z-dhoby-guard-trial",
+      "20261218T071030Z-dhoby-all",
+      "20261218T072058Z-layout-trial",
+      "20261218T072355Z-opening-layouts"
+    ]
+  },
+  {
+    "stage": "stage1",
+    "finding": {
+      "fields": [
+        "gtfs_matches"
+      ],
+      "reason": "station_semantics_changed",
+      "severity": "WARNING",
+      "station_id": "mayflower"
+    },
+    "run_ids": [
+      "20261218T065524Z-dhoby-guard-trial",
+      "20261218T071030Z-dhoby-all",
+      "20261218T072058Z-layout-trial",
+      "20261218T072355Z-opening-layouts"
+    ]
+  },
+  {
+    "stage": "stage1",
+    "finding": {
+      "fields": [
+        "gtfs_matches"
+      ],
+      "reason": "station_semantics_changed",
+      "severity": "WARNING",
+      "station_id": "mountbatten"
+    },
+    "run_ids": [
+      "20261218T065524Z-dhoby-guard-trial",
+      "20261218T071030Z-dhoby-all",
+      "20261218T072058Z-layout-trial",
+      "20261218T072355Z-opening-layouts",
+      "20261218T074239Z-heading-proposal"
+    ]
+  },
+  {
+    "stage": "stage1",
+    "finding": {
+      "fields": [
+        "gtfs_matches"
+      ],
+      "reason": "station_semantics_changed",
+      "severity": "WARNING",
+      "station_id": "napier"
+    },
+    "run_ids": [
+      "20261218T065524Z-dhoby-guard-trial",
+      "20261218T071030Z-dhoby-all",
+      "20261218T072058Z-layout-trial",
+      "20261218T072355Z-opening-layouts"
+    ]
+  },
+  {
+    "stage": "stage1",
+    "finding": {
+      "fields": [
+        "gtfs_matches"
+      ],
+      "reason": "station_semantics_changed",
+      "severity": "WARNING",
+      "station_id": "newton"
+    },
+    "run_ids": [
+      "20261218T065524Z-dhoby-guard-trial",
+      "20261218T071030Z-dhoby-all",
+      "20261218T072058Z-layout-trial",
+      "20261218T072355Z-opening-layouts"
+    ]
+  },
+  {
+    "stage": "stage1",
+    "finding": {
+      "fields": [
+        "gtfs_matches"
+      ],
+      "reason": "station_semantics_changed",
+      "severity": "WARNING",
+      "station_id": "nicoll-highway"
+    },
+    "run_ids": [
+      "20261218T065524Z-dhoby-guard-trial",
+      "20261218T071030Z-dhoby-all",
+      "20261218T072058Z-layout-trial",
+      "20261218T072355Z-opening-layouts",
+      "20261218T074239Z-heading-proposal"
+    ]
+  },
+  {
+    "stage": "stage1",
+    "finding": {
+      "fields": [
+        "gtfs_matches"
+      ],
+      "reason": "station_semantics_changed",
+      "severity": "WARNING",
+      "station_id": "novena"
+    },
+    "run_ids": [
+      "20261218T065524Z-dhoby-guard-trial",
+      "20261218T071030Z-dhoby-all",
+      "20261218T072058Z-layout-trial",
+      "20261218T072355Z-opening-layouts",
+      "20261218T074239Z-heading-proposal"
+    ]
+  },
+  {
+    "stage": "stage1",
+    "finding": {
+      "fields": [
+        "gtfs_matches"
+      ],
+      "reason": "station_semantics_changed",
+      "severity": "WARNING",
+      "station_id": "one-north"
+    },
+    "run_ids": [
+      "20261218T065524Z-dhoby-guard-trial",
+      "20261218T071030Z-dhoby-all",
+      "20261218T072058Z-layout-trial",
+      "20261218T072355Z-opening-layouts",
+      "20261218T074239Z-heading-proposal"
+    ]
+  },
+  {
+    "stage": "stage1",
+    "finding": {
+      "fields": [
+        "gtfs_matches"
+      ],
+      "reason": "station_semantics_changed",
+      "severity": "WARNING",
+      "station_id": "orchard"
+    },
+    "run_ids": [
+      "20261218T065524Z-dhoby-guard-trial",
+      "20261218T071030Z-dhoby-all",
+      "20261218T072058Z-layout-trial",
+      "20261218T072355Z-opening-layouts"
+    ]
+  },
+  {
+    "stage": "stage1",
+    "finding": {
+      "fields": [
+        "gtfs_matches"
+      ],
+      "reason": "station_semantics_changed",
+      "severity": "WARNING",
+      "station_id": "orchard-boulevard"
+    },
+    "run_ids": [
+      "20261218T065524Z-dhoby-guard-trial",
+      "20261218T071030Z-dhoby-all",
+      "20261218T072058Z-layout-trial",
+      "20261218T072355Z-opening-layouts"
+    ]
+  },
+  {
+    "stage": "stage1",
+    "finding": {
+      "fields": [
+        "gtfs_matches"
+      ],
+      "reason": "station_semantics_changed",
+      "severity": "WARNING",
+      "station_id": "outram-park"
+    },
+    "run_ids": [
+      "20261218T065524Z-dhoby-guard-trial",
+      "20261218T071030Z-dhoby-all",
+      "20261218T072058Z-layout-trial",
+      "20261218T072355Z-opening-layouts"
+    ]
+  },
+  {
+    "stage": "stage1",
+    "finding": {
+      "fields": [
+        "gtfs_matches"
+      ],
+      "reason": "station_semantics_changed",
+      "severity": "WARNING",
+      "station_id": "pasir-panjang"
+    },
+    "run_ids": [
+      "20261218T065524Z-dhoby-guard-trial",
+      "20261218T071030Z-dhoby-all",
+      "20261218T072058Z-layout-trial",
+      "20261218T072355Z-opening-layouts",
+      "20261218T074239Z-heading-proposal"
+    ]
+  },
+  {
+    "stage": "stage1",
+    "finding": {
+      "fields": [
+        "gtfs_matches"
+      ],
+      "reason": "station_semantics_changed",
+      "severity": "WARNING",
+      "station_id": "paya-lebar"
+    },
+    "run_ids": [
+      "20261218T065524Z-dhoby-guard-trial",
+      "20261218T071030Z-dhoby-all",
+      "20261218T072058Z-layout-trial",
+      "20261218T072355Z-opening-layouts",
+      "20261218T074239Z-heading-proposal"
+    ]
+  },
+  {
+    "stage": "stage1",
+    "finding": {
+      "fields": [
+        "gtfs_matches"
+      ],
+      "reason": "station_semantics_changed",
+      "severity": "WARNING",
+      "station_id": "pioneer"
+    },
+    "run_ids": [
+      "20261218T065524Z-dhoby-guard-trial",
+      "20261218T071030Z-dhoby-all",
+      "20261218T072058Z-layout-trial",
+      "20261218T072355Z-opening-layouts",
+      "20261218T074239Z-heading-proposal"
+    ]
+  },
+  {
+    "stage": "stage1",
+    "finding": {
+      "fields": [
+        "gtfs_matches"
+      ],
+      "reason": "station_semantics_changed",
+      "severity": "WARNING",
+      "station_id": "prince-edward-road"
+    },
+    "run_ids": [
+      "20261218T065524Z-dhoby-guard-trial",
+      "20261218T071030Z-dhoby-all",
+      "20261218T072058Z-layout-trial",
+      "20261218T072355Z-opening-layouts",
+      "20261218T074239Z-heading-proposal"
+    ]
+  },
+  {
+    "stage": "stage1",
+    "finding": {
+      "fields": [
+        "gtfs_matches"
+      ],
+      "reason": "station_semantics_changed",
+      "severity": "WARNING",
+      "station_id": "promenade"
+    },
+    "run_ids": [
+      "20261218T065524Z-dhoby-guard-trial",
+      "20261218T071030Z-dhoby-all",
+      "20261218T072058Z-layout-trial",
+      "20261218T072355Z-opening-layouts"
+    ]
+  },
+  {
+    "stage": "stage1",
+    "finding": {
+      "fields": [
+        "gtfs_matches"
+      ],
+      "reason": "station_semantics_changed",
+      "severity": "WARNING",
+      "station_id": "queenstown"
+    },
+    "run_ids": [
+      "20261218T065524Z-dhoby-guard-trial",
+      "20261218T071030Z-dhoby-all",
+      "20261218T072058Z-layout-trial",
+      "20261218T072355Z-opening-layouts",
+      "20261218T074239Z-heading-proposal"
+    ]
+  },
+  {
+    "stage": "stage1",
+    "finding": {
+      "fields": [
+        "gtfs_matches"
+      ],
+      "reason": "station_semantics_changed",
+      "severity": "WARNING",
+      "station_id": "raffles-place"
+    },
+    "run_ids": [
+      "20261218T065524Z-dhoby-guard-trial",
+      "20261218T071030Z-dhoby-all",
+      "20261218T072058Z-layout-trial",
+      "20261218T072355Z-opening-layouts",
+      "20261218T074239Z-heading-proposal"
+    ]
+  },
+  {
+    "stage": "stage1",
+    "finding": {
+      "fields": [
+        "gtfs_matches"
+      ],
+      "reason": "station_semantics_changed",
+      "severity": "WARNING",
+      "station_id": "redhill"
+    },
+    "run_ids": [
+      "20261218T065524Z-dhoby-guard-trial",
+      "20261218T071030Z-dhoby-all",
+      "20261218T072058Z-layout-trial",
+      "20261218T072355Z-opening-layouts",
+      "20261218T074239Z-heading-proposal"
+    ]
+  },
+  {
+    "stage": "stage1",
+    "finding": {
+      "fields": [
+        "gtfs_matches"
+      ],
+      "reason": "station_semantics_changed",
+      "severity": "WARNING",
+      "station_id": "rochor"
+    },
+    "run_ids": [
+      "20261218T065524Z-dhoby-guard-trial",
+      "20261218T071030Z-dhoby-all",
+      "20261218T072058Z-layout-trial",
+      "20261218T072355Z-opening-layouts"
+    ]
+  },
+  {
+    "stage": "stage1",
+    "finding": {
+      "fields": [
+        "gtfs_matches"
+      ],
+      "reason": "station_semantics_changed",
+      "severity": "WARNING",
+      "station_id": "sembawang"
+    },
+    "run_ids": [
+      "20261218T065524Z-dhoby-guard-trial",
+      "20261218T071030Z-dhoby-all",
+      "20261218T072058Z-layout-trial",
+      "20261218T072355Z-opening-layouts",
+      "20261218T074239Z-heading-proposal"
+    ]
+  },
+  {
+    "stage": "stage1",
+    "finding": {
+      "fields": [
+        "gtfs_matches"
+      ],
+      "reason": "station_semantics_changed",
+      "severity": "WARNING",
+      "station_id": "serangoon"
+    },
+    "run_ids": [
+      "20261218T065524Z-dhoby-guard-trial",
+      "20261218T071030Z-dhoby-all",
+      "20261218T072058Z-layout-trial",
+      "20261218T072355Z-opening-layouts",
+      "20261218T074239Z-heading-proposal"
+    ]
+  },
+  {
+    "stage": "stage1",
+    "finding": {
+      "fields": [
+        "gtfs_matches"
+      ],
+      "reason": "station_semantics_changed",
+      "severity": "WARNING",
+      "station_id": "shenton-way"
+    },
+    "run_ids": [
+      "20261218T065524Z-dhoby-guard-trial",
+      "20261218T071030Z-dhoby-all",
+      "20261218T072058Z-layout-trial",
+      "20261218T072355Z-opening-layouts"
+    ]
+  },
+  {
+    "stage": "stage1",
+    "finding": {
+      "fields": [
+        "gtfs_matches"
+      ],
+      "reason": "station_semantics_changed",
+      "severity": "WARNING",
+      "station_id": "siglap"
+    },
+    "run_ids": [
+      "20261218T065524Z-dhoby-guard-trial",
+      "20261218T071030Z-dhoby-all",
+      "20261218T072058Z-layout-trial",
+      "20261218T072355Z-opening-layouts"
+    ]
+  },
+  {
+    "stage": "stage1",
+    "finding": {
+      "fields": [
+        "gtfs_matches"
+      ],
+      "reason": "station_semantics_changed",
+      "severity": "WARNING",
+      "station_id": "sixth-avenue"
+    },
+    "run_ids": [
+      "20261218T065524Z-dhoby-guard-trial",
+      "20261218T071030Z-dhoby-all",
+      "20261218T072058Z-layout-trial",
+      "20261218T072355Z-opening-layouts"
+    ]
+  },
+  {
+    "stage": "stage1",
+    "finding": {
+      "fields": [
+        "gtfs_matches"
+      ],
+      "reason": "station_semantics_changed",
+      "severity": "WARNING",
+      "station_id": "somerset"
+    },
+    "run_ids": [
+      "20261218T065524Z-dhoby-guard-trial",
+      "20261218T071030Z-dhoby-all",
+      "20261218T072058Z-layout-trial",
+      "20261218T072355Z-opening-layouts",
+      "20261218T074239Z-heading-proposal"
+    ]
+  },
+  {
+    "stage": "stage1",
+    "finding": {
+      "fields": [
+        "gtfs_matches"
+      ],
+      "reason": "station_semantics_changed",
+      "severity": "WARNING",
+      "station_id": "springleaf"
+    },
+    "run_ids": [
+      "20261218T065524Z-dhoby-guard-trial",
+      "20261218T071030Z-dhoby-all",
+      "20261218T072058Z-layout-trial",
+      "20261218T072355Z-opening-layouts"
+    ]
+  },
+  {
+    "stage": "stage1",
+    "finding": {
+      "fields": [
+        "gtfs_matches"
+      ],
+      "reason": "station_semantics_changed",
+      "severity": "WARNING",
+      "station_id": "stadium"
+    },
+    "run_ids": [
+      "20261218T065524Z-dhoby-guard-trial",
+      "20261218T071030Z-dhoby-all",
+      "20261218T072058Z-layout-trial",
+      "20261218T072355Z-opening-layouts",
+      "20261218T074239Z-heading-proposal"
+    ]
+  },
+  {
+    "stage": "stage1",
+    "finding": {
+      "fields": [
+        "gtfs_matches"
+      ],
+      "reason": "station_semantics_changed",
+      "severity": "WARNING",
+      "station_id": "stevens"
+    },
+    "run_ids": [
+      "20261218T065524Z-dhoby-guard-trial",
+      "20261218T071030Z-dhoby-all",
+      "20261218T072058Z-layout-trial",
+      "20261218T072355Z-opening-layouts"
+    ]
+  },
+  {
+    "stage": "stage1",
+    "finding": {
+      "fields": [
+        "gtfs_matches"
+      ],
+      "reason": "station_semantics_changed",
+      "severity": "WARNING",
+      "station_id": "tai-seng"
+    },
+    "run_ids": [
+      "20261218T065524Z-dhoby-guard-trial",
+      "20261218T071030Z-dhoby-all",
+      "20261218T072058Z-layout-trial",
+      "20261218T072355Z-opening-layouts",
+      "20261218T074239Z-heading-proposal"
+    ]
+  },
+  {
+    "stage": "stage1",
+    "finding": {
+      "fields": [
+        "gtfs_matches"
+      ],
+      "reason": "station_semantics_changed",
+      "severity": "WARNING",
+      "station_id": "tampines"
+    },
+    "run_ids": [
+      "20261218T065524Z-dhoby-guard-trial",
+      "20261218T071030Z-dhoby-all",
+      "20261218T072058Z-layout-trial",
+      "20261218T072355Z-opening-layouts"
+    ]
+  },
+  {
+    "stage": "stage1",
+    "finding": {
+      "fields": [
+        "gtfs_matches"
+      ],
+      "reason": "station_semantics_changed",
+      "severity": "WARNING",
+      "station_id": "tampines-east"
+    },
+    "run_ids": [
+      "20261218T065524Z-dhoby-guard-trial",
+      "20261218T071030Z-dhoby-all",
+      "20261218T072058Z-layout-trial",
+      "20261218T072355Z-opening-layouts"
+    ]
+  },
+  {
+    "stage": "stage1",
+    "finding": {
+      "fields": [
+        "gtfs_matches"
+      ],
+      "reason": "station_semantics_changed",
+      "severity": "WARNING",
+      "station_id": "tampines-west"
+    },
+    "run_ids": [
+      "20261218T065524Z-dhoby-guard-trial",
+      "20261218T071030Z-dhoby-all",
+      "20261218T072058Z-layout-trial",
+      "20261218T072355Z-opening-layouts"
+    ]
+  },
+  {
+    "stage": "stage1",
+    "finding": {
+      "fields": [
+        "gtfs_matches"
+      ],
+      "reason": "station_semantics_changed",
+      "severity": "WARNING",
+      "station_id": "tan-kah-kee"
+    },
+    "run_ids": [
+      "20261218T065524Z-dhoby-guard-trial",
+      "20261218T071030Z-dhoby-all",
+      "20261218T072058Z-layout-trial",
+      "20261218T072355Z-opening-layouts"
+    ]
+  },
+  {
+    "stage": "stage1",
+    "finding": {
+      "fields": [
+        "gtfs_matches"
+      ],
+      "reason": "station_semantics_changed",
+      "severity": "WARNING",
+      "station_id": "tanah-merah"
+    },
+    "run_ids": [
+      "20261218T065524Z-dhoby-guard-trial",
+      "20261218T071030Z-dhoby-all",
+      "20261218T072058Z-layout-trial",
+      "20261218T072355Z-opening-layouts",
+      "20261218T074239Z-heading-proposal"
+    ]
+  },
+  {
+    "stage": "stage1",
+    "finding": {
+      "fields": [
+        "gtfs_matches"
+      ],
+      "reason": "station_semantics_changed",
+      "severity": "WARNING",
+      "station_id": "tanjong-katong"
+    },
+    "run_ids": [
+      "20261218T065524Z-dhoby-guard-trial",
+      "20261218T071030Z-dhoby-all",
+      "20261218T072058Z-layout-trial",
+      "20261218T072355Z-opening-layouts"
+    ]
+  },
+  {
+    "stage": "stage1",
+    "finding": {
+      "fields": [
+        "gtfs_matches"
+      ],
+      "reason": "station_semantics_changed",
+      "severity": "WARNING",
+      "station_id": "tanjong-pagar"
+    },
+    "run_ids": [
+      "20261218T065524Z-dhoby-guard-trial",
+      "20261218T071030Z-dhoby-all",
+      "20261218T072058Z-layout-trial",
+      "20261218T072355Z-opening-layouts",
+      "20261218T074239Z-heading-proposal"
+    ]
+  },
+  {
+    "stage": "stage1",
+    "finding": {
+      "fields": [
+        "gtfs_matches"
+      ],
+      "reason": "station_semantics_changed",
+      "severity": "WARNING",
+      "station_id": "tanjong-rhu"
+    },
+    "run_ids": [
+      "20261218T065524Z-dhoby-guard-trial",
+      "20261218T071030Z-dhoby-all",
+      "20261218T072058Z-layout-trial",
+      "20261218T072355Z-opening-layouts"
+    ]
+  },
+  {
+    "stage": "stage1",
+    "finding": {
+      "fields": [
+        "gtfs_matches"
+      ],
+      "reason": "station_semantics_changed",
+      "severity": "WARNING",
+      "station_id": "telok-ayer"
+    },
+    "run_ids": [
+      "20261218T065524Z-dhoby-guard-trial",
+      "20261218T071030Z-dhoby-all",
+      "20261218T072058Z-layout-trial",
+      "20261218T072355Z-opening-layouts"
+    ]
+  },
+  {
+    "stage": "stage1",
+    "finding": {
+      "fields": [
+        "gtfs_matches"
+      ],
+      "reason": "station_semantics_changed",
+      "severity": "WARNING",
+      "station_id": "telok-blangah"
+    },
+    "run_ids": [
+      "20261218T065524Z-dhoby-guard-trial",
+      "20261218T071030Z-dhoby-all",
+      "20261218T072058Z-layout-trial",
+      "20261218T072355Z-opening-layouts",
+      "20261218T074239Z-heading-proposal"
+    ]
+  },
+  {
+    "stage": "stage1",
+    "finding": {
+      "fields": [
+        "gtfs_matches"
+      ],
+      "reason": "station_semantics_changed",
+      "severity": "WARNING",
+      "station_id": "tiong-bahru"
+    },
+    "run_ids": [
+      "20261218T065524Z-dhoby-guard-trial",
+      "20261218T071030Z-dhoby-all",
+      "20261218T072058Z-layout-trial",
+      "20261218T072355Z-opening-layouts",
+      "20261218T074239Z-heading-proposal"
+    ]
+  },
+  {
+    "stage": "stage1",
+    "finding": {
+      "fields": [
+        "gtfs_matches"
+      ],
+      "reason": "station_semantics_changed",
+      "severity": "WARNING",
+      "station_id": "toa-payoh"
+    },
+    "run_ids": [
+      "20261218T065524Z-dhoby-guard-trial",
+      "20261218T071030Z-dhoby-all",
+      "20261218T072058Z-layout-trial",
+      "20261218T072355Z-opening-layouts",
+      "20261218T074239Z-heading-proposal"
+    ]
+  },
+  {
+    "stage": "stage1",
+    "finding": {
+      "fields": [
+        "gtfs_matches"
+      ],
+      "reason": "station_semantics_changed",
+      "severity": "WARNING",
+      "station_id": "tuas-crescent"
+    },
+    "run_ids": [
+      "20261218T065524Z-dhoby-guard-trial",
+      "20261218T071030Z-dhoby-all",
+      "20261218T072058Z-layout-trial",
+      "20261218T072355Z-opening-layouts",
+      "20261218T074239Z-heading-proposal"
+    ]
+  },
+  {
+    "stage": "stage1",
+    "finding": {
+      "fields": [
+        "gtfs_matches"
+      ],
+      "reason": "station_semantics_changed",
+      "severity": "WARNING",
+      "station_id": "tuas-link"
+    },
+    "run_ids": [
+      "20261218T065524Z-dhoby-guard-trial",
+      "20261218T071030Z-dhoby-all",
+      "20261218T072058Z-layout-trial",
+      "20261218T072355Z-opening-layouts",
+      "20261218T074239Z-heading-proposal"
+    ]
+  },
+  {
+    "stage": "stage1",
+    "finding": {
+      "fields": [
+        "gtfs_matches"
+      ],
+      "reason": "station_semantics_changed",
+      "severity": "WARNING",
+      "station_id": "tuas-west-road"
+    },
+    "run_ids": [
+      "20261218T065524Z-dhoby-guard-trial",
+      "20261218T071030Z-dhoby-all",
+      "20261218T072058Z-layout-trial",
+      "20261218T072355Z-opening-layouts",
+      "20261218T074239Z-heading-proposal"
+    ]
+  },
+  {
+    "stage": "stage1",
+    "finding": {
+      "fields": [
+        "gtfs_matches"
+      ],
+      "reason": "station_semantics_changed",
+      "severity": "WARNING",
+      "station_id": "ubi"
+    },
+    "run_ids": [
+      "20261218T065524Z-dhoby-guard-trial",
+      "20261218T071030Z-dhoby-all",
+      "20261218T072058Z-layout-trial",
+      "20261218T072355Z-opening-layouts"
+    ]
+  },
+  {
+    "stage": "stage1",
+    "finding": {
+      "fields": [
+        "gtfs_matches"
+      ],
+      "reason": "station_semantics_changed",
+      "severity": "WARNING",
+      "station_id": "upper-changi"
+    },
+    "run_ids": [
+      "20261218T065524Z-dhoby-guard-trial",
+      "20261218T071030Z-dhoby-all",
+      "20261218T072058Z-layout-trial",
+      "20261218T072355Z-opening-layouts"
+    ]
+  },
+  {
+    "stage": "stage1",
+    "finding": {
+      "fields": [
+        "gtfs_matches"
+      ],
+      "reason": "station_semantics_changed",
+      "severity": "WARNING",
+      "station_id": "upper-thomson"
+    },
+    "run_ids": [
+      "20261218T065524Z-dhoby-guard-trial",
+      "20261218T071030Z-dhoby-all",
+      "20261218T072058Z-layout-trial",
+      "20261218T072355Z-opening-layouts"
+    ]
+  },
+  {
+    "stage": "stage1",
+    "finding": {
+      "fields": [
+        "gtfs_matches"
+      ],
+      "reason": "station_semantics_changed",
+      "severity": "WARNING",
+      "station_id": "woodlands"
+    },
+    "run_ids": [
+      "20261218T065524Z-dhoby-guard-trial",
+      "20261218T071030Z-dhoby-all",
+      "20261218T072058Z-layout-trial",
+      "20261218T072355Z-opening-layouts"
+    ]
+  },
+  {
+    "stage": "stage1",
+    "finding": {
+      "fields": [
+        "gtfs_matches"
+      ],
+      "reason": "station_semantics_changed",
+      "severity": "WARNING",
+      "station_id": "woodlands-north"
+    },
+    "run_ids": [
+      "20261218T065524Z-dhoby-guard-trial",
+      "20261218T071030Z-dhoby-all",
+      "20261218T072058Z-layout-trial",
+      "20261218T072355Z-opening-layouts"
+    ]
+  },
+  {
+    "stage": "stage1",
+    "finding": {
+      "fields": [
+        "gtfs_matches"
+      ],
+      "reason": "station_semantics_changed",
+      "severity": "WARNING",
+      "station_id": "woodlands-south"
+    },
+    "run_ids": [
+      "20261218T065524Z-dhoby-guard-trial",
+      "20261218T071030Z-dhoby-all",
+      "20261218T072058Z-layout-trial",
+      "20261218T072355Z-opening-layouts"
+    ]
+  },
+  {
+    "stage": "stage1",
+    "finding": {
+      "fields": [
+        "gtfs_matches"
+      ],
+      "reason": "station_semantics_changed",
+      "severity": "WARNING",
+      "station_id": "yew-tee"
+    },
+    "run_ids": [
+      "20261218T065524Z-dhoby-guard-trial",
+      "20261218T071030Z-dhoby-all",
+      "20261218T072058Z-layout-trial",
+      "20261218T072355Z-opening-layouts",
+      "20261218T074239Z-heading-proposal"
+    ]
+  },
+  {
+    "stage": "stage1",
+    "finding": {
+      "fields": [
+        "gtfs_matches"
+      ],
+      "reason": "station_semantics_changed",
+      "severity": "WARNING",
+      "station_id": "yio-chu-kang"
+    },
+    "run_ids": [
+      "20261218T065524Z-dhoby-guard-trial",
+      "20261218T071030Z-dhoby-all",
+      "20261218T072058Z-layout-trial",
+      "20261218T072355Z-opening-layouts",
+      "20261218T074239Z-heading-proposal"
+    ]
+  },
+  {
+    "stage": "stage1",
+    "finding": {
+      "fields": [
+        "gtfs_matches"
+      ],
+      "reason": "station_semantics_changed",
+      "severity": "WARNING",
+      "station_id": "yishun"
+    },
+    "run_ids": [
+      "20261218T065524Z-dhoby-guard-trial",
+      "20261218T071030Z-dhoby-all",
+      "20261218T072058Z-layout-trial",
+      "20261218T072355Z-opening-layouts",
+      "20261218T074239Z-heading-proposal"
+    ]
+  },
+  {
+    "stage": "stage1",
+    "reason": "operator_addition_requires_review",
+    "finding": {
+      "station_id": "bedok-south",
+      "station_name": "Bedok South"
+    },
+    "run_ids": [
+      "20261218T065524Z-dhoby-guard-trial",
+      "20261218T071030Z-dhoby-all"
+    ]
+  },
+  {
+    "stage": "stage1",
+    "reason": "operator_addition_requires_review",
+    "finding": {
+      "station_id": "sungei-bedok",
+      "station_name": "Sungei Bedok"
+    },
+    "run_ids": [
+      "20261218T065524Z-dhoby-guard-trial",
+      "20261218T071030Z-dhoby-all"
+    ]
+  },
+  {
+    "stage": "stage1",
+    "reason": "operator_addition_requires_review",
+    "finding": {
+      "station_id": "xilin",
+      "station_name": "Xilin"
+    },
+    "run_ids": [
+      "20261218T065524Z-dhoby-guard-trial",
+      "20261218T071030Z-dhoby-all"
+    ]
+  },
+  {
+    "stage": "stage1",
+    "reason": "no_platform_records",
+    "finding": {
+      "station_id": "bedok-south",
+      "station_name": "Bedok South"
+    },
+    "run_ids": [
+      "20261218T065524Z-dhoby-guard-trial",
+      "20261218T071030Z-dhoby-all"
+    ]
+  },
+  {
+    "stage": "stage1",
+    "reason": "no_platform_records",
+    "finding": {
+      "station_id": "sungei-bedok",
+      "station_name": "Sungei Bedok"
+    },
+    "run_ids": [
+      "20261218T065524Z-dhoby-guard-trial",
+      "20261218T071030Z-dhoby-all"
+    ]
+  },
+  {
+    "stage": "stage1",
+    "reason": "no_platform_records",
+    "finding": {
+      "station_id": "xilin",
+      "station_name": "Xilin"
+    },
+    "run_ids": [
+      "20261218T065524Z-dhoby-guard-trial",
+      "20261218T071030Z-dhoby-all"
+    ]
+  },
+  {
+    "stage": "stage1",
+    "reason": "no_concourse_record",
+    "finding": {
+      "station_id": "bedok-south",
+      "station_name": "Bedok South"
+    },
+    "run_ids": [
+      "20261218T065524Z-dhoby-guard-trial",
+      "20261218T071030Z-dhoby-all"
+    ]
+  },
+  {
+    "stage": "stage1",
+    "reason": "no_concourse_record",
+    "finding": {
+      "station_id": "sungei-bedok",
+      "station_name": "Sungei Bedok"
+    },
+    "run_ids": [
+      "20261218T065524Z-dhoby-guard-trial",
+      "20261218T071030Z-dhoby-all"
+    ]
+  },
+  {
+    "stage": "stage1",
+    "reason": "no_concourse_record",
+    "finding": {
+      "station_id": "xilin",
+      "station_name": "Xilin"
+    },
+    "run_ids": [
+      "20261218T065524Z-dhoby-guard-trial",
+      "20261218T071030Z-dhoby-all"
+    ]
+  },
+  {
+    "stage": "stage1",
+    "finding": {
+      "fields": [
+        "gtfs_matches",
+        "platforms"
+      ],
+      "reason": "station_semantics_changed",
+      "severity": "WARNING",
+      "station_id": "bayfront"
+    },
+    "run_ids": [
+      "20261218T074239Z-heading-proposal"
+    ]
+  },
+  {
+    "stage": "stage1",
+    "finding": {
+      "fields": [
+        "gtfs_matches",
+        "platforms"
+      ],
+      "reason": "station_semantics_changed",
+      "severity": "WARNING",
+      "station_id": "bayshore"
+    },
+    "run_ids": [
+      "20261218T074239Z-heading-proposal"
+    ]
+  },
+  {
+    "stage": "stage1",
+    "finding": {
+      "fields": [
+        "gtfs_matches",
+        "platforms"
+      ],
+      "reason": "station_semantics_changed",
+      "severity": "WARNING",
+      "station_id": "beauty-world"
+    },
+    "run_ids": [
+      "20261218T074239Z-heading-proposal"
+    ]
+  },
+  {
+    "stage": "stage1",
+    "finding": {
+      "fields": [
+        "gtfs_matches",
+        "platforms"
+      ],
+      "reason": "station_semantics_changed",
+      "severity": "WARNING",
+      "station_id": "bedok-north"
+    },
+    "run_ids": [
+      "20261218T074239Z-heading-proposal"
+    ]
+  },
+  {
+    "stage": "stage1",
+    "finding": {
+      "fields": [
+        "gtfs_matches",
+        "platforms"
+      ],
+      "reason": "station_semantics_changed",
+      "severity": "WARNING",
+      "station_id": "bedok-reservoir"
+    },
+    "run_ids": [
+      "20261218T074239Z-heading-proposal"
+    ]
+  },
+  {
+    "stage": "stage1",
+    "finding": {
+      "fields": [
+        "gtfs_matches",
+        "platforms"
+      ],
+      "reason": "station_semantics_changed",
+      "severity": "WARNING",
+      "station_id": "bencoolen"
+    },
+    "run_ids": [
+      "20261218T074239Z-heading-proposal"
+    ]
+  },
+  {
+    "stage": "stage1",
+    "finding": {
+      "fields": [
+        "gtfs_matches",
+        "platforms"
+      ],
+      "reason": "station_semantics_changed",
+      "severity": "WARNING",
+      "station_id": "bendemeer"
+    },
+    "run_ids": [
+      "20261218T074239Z-heading-proposal"
+    ]
+  },
+  {
+    "stage": "stage1",
+    "finding": {
+      "fields": [
+        "gtfs_matches",
+        "platforms"
+      ],
+      "reason": "station_semantics_changed",
+      "severity": "WARNING",
+      "station_id": "botanic-gardens"
+    },
+    "run_ids": [
+      "20261218T074239Z-heading-proposal"
+    ]
+  },
+  {
+    "stage": "stage1",
+    "finding": {
+      "fields": [
+        "gtfs_matches",
+        "platforms"
+      ],
+      "reason": "station_semantics_changed",
+      "severity": "WARNING",
+      "station_id": "bright-hill"
+    },
+    "run_ids": [
+      "20261218T074239Z-heading-proposal"
+    ]
+  },
+  {
+    "stage": "stage1",
+    "finding": {
+      "fields": [
+        "gtfs_matches",
+        "platforms"
+      ],
+      "reason": "station_semantics_changed",
+      "severity": "WARNING",
+      "station_id": "bugis"
+    },
+    "run_ids": [
+      "20261218T074239Z-heading-proposal"
+    ]
+  },
+  {
+    "stage": "stage1",
+    "finding": {
+      "fields": [
+        "gtfs_matches",
+        "platforms"
+      ],
+      "reason": "station_semantics_changed",
+      "severity": "WARNING",
+      "station_id": "bukit-panjang"
+    },
+    "run_ids": [
+      "20261218T074239Z-heading-proposal"
+    ]
+  },
+  {
+    "stage": "stage1",
+    "finding": {
+      "fields": [
+        "gtfs_matches",
+        "platforms"
+      ],
+      "reason": "station_semantics_changed",
+      "severity": "WARNING",
+      "station_id": "caldecott"
+    },
+    "run_ids": [
+      "20261218T074239Z-heading-proposal"
+    ]
+  },
+  {
+    "stage": "stage1",
+    "finding": {
+      "fields": [
+        "gtfs_matches",
+        "platforms"
+      ],
+      "reason": "station_semantics_changed",
+      "severity": "WARNING",
+      "station_id": "cashew"
+    },
+    "run_ids": [
+      "20261218T074239Z-heading-proposal"
+    ]
+  },
+  {
+    "stage": "stage1",
+    "finding": {
+      "fields": [
+        "gtfs_matches",
+        "platforms"
+      ],
+      "reason": "station_semantics_changed",
+      "severity": "WARNING",
+      "station_id": "chinatown"
+    },
+    "run_ids": [
+      "20261218T074239Z-heading-proposal"
+    ]
+  },
+  {
+    "stage": "stage1",
+    "finding": {
+      "fields": [
+        "gtfs_matches",
+        "platforms"
+      ],
+      "reason": "station_semantics_changed",
+      "severity": "WARNING",
+      "station_id": "downtown"
+    },
+    "run_ids": [
+      "20261218T074239Z-heading-proposal"
+    ]
+  },
+  {
+    "stage": "stage1",
+    "finding": {
+      "fields": [
+        "gtfs_matches",
+        "platforms"
+      ],
+      "reason": "station_semantics_changed",
+      "severity": "WARNING",
+      "station_id": "expo"
+    },
+    "run_ids": [
+      "20261218T074239Z-heading-proposal"
+    ]
+  },
+  {
+    "stage": "stage1",
+    "finding": {
+      "fields": [
+        "gtfs_matches",
+        "platforms"
+      ],
+      "reason": "station_semantics_changed",
+      "severity": "WARNING",
+      "station_id": "fort-canning"
+    },
+    "run_ids": [
+      "20261218T074239Z-heading-proposal"
+    ]
+  },
+  {
+    "stage": "stage1",
+    "finding": {
+      "fields": [
+        "gtfs_matches",
+        "platforms"
+      ],
+      "reason": "station_semantics_changed",
+      "severity": "WARNING",
+      "station_id": "gardens-by-the-bay"
+    },
+    "run_ids": [
+      "20261218T074239Z-heading-proposal"
+    ]
+  },
+  {
+    "stage": "stage1",
+    "finding": {
+      "fields": [
+        "gtfs_matches",
+        "platforms"
+      ],
+      "reason": "station_semantics_changed",
+      "severity": "WARNING",
+      "station_id": "geylang-bahru"
+    },
+    "run_ids": [
+      "20261218T074239Z-heading-proposal"
+    ]
+  },
+  {
+    "stage": "stage1",
+    "finding": {
+      "fields": [
+        "gtfs_matches",
+        "platforms"
+      ],
+      "reason": "station_semantics_changed",
+      "severity": "WARNING",
+      "station_id": "great-world"
+    },
+    "run_ids": [
+      "20261218T074239Z-heading-proposal"
+    ]
+  },
+  {
+    "stage": "stage1",
+    "finding": {
+      "fields": [
+        "gtfs_matches",
+        "platforms"
+      ],
+      "reason": "station_semantics_changed",
+      "severity": "WARNING",
+      "station_id": "havelock"
+    },
+    "run_ids": [
+      "20261218T074239Z-heading-proposal"
+    ]
+  },
+  {
+    "stage": "stage1",
+    "finding": {
+      "fields": [
+        "gtfs_matches",
+        "platforms"
+      ],
+      "reason": "station_semantics_changed",
+      "severity": "WARNING",
+      "station_id": "hillview"
+    },
+    "run_ids": [
+      "20261218T074239Z-heading-proposal"
+    ]
+  },
+  {
+    "stage": "stage1",
+    "finding": {
+      "fields": [
+        "gtfs_matches",
+        "platforms"
+      ],
+      "reason": "station_semantics_changed",
+      "severity": "WARNING",
+      "station_id": "hume"
+    },
+    "run_ids": [
+      "20261218T074239Z-heading-proposal"
+    ]
+  },
+  {
+    "stage": "stage1",
+    "finding": {
+      "fields": [
+        "gtfs_matches",
+        "platforms"
+      ],
+      "reason": "station_semantics_changed",
+      "severity": "WARNING",
+      "station_id": "jalan-besar"
+    },
+    "run_ids": [
+      "20261218T074239Z-heading-proposal"
+    ]
+  },
+  {
+    "stage": "stage1",
+    "finding": {
+      "fields": [
+        "gtfs_matches",
+        "platforms"
+      ],
+      "reason": "station_semantics_changed",
+      "severity": "WARNING",
+      "station_id": "kaki-bukit"
+    },
+    "run_ids": [
+      "20261218T074239Z-heading-proposal"
+    ]
+  },
+  {
+    "stage": "stage1",
+    "finding": {
+      "fields": [
+        "gtfs_matches",
+        "platforms"
+      ],
+      "reason": "station_semantics_changed",
+      "severity": "WARNING",
+      "station_id": "katong-park"
+    },
+    "run_ids": [
+      "20261218T074239Z-heading-proposal"
+    ]
+  },
+  {
+    "stage": "stage1",
+    "finding": {
+      "fields": [
+        "gtfs_matches",
+        "platforms"
+      ],
+      "reason": "station_semantics_changed",
+      "severity": "WARNING",
+      "station_id": "king-albert-park"
+    },
+    "run_ids": [
+      "20261218T074239Z-heading-proposal"
+    ]
+  },
+  {
+    "stage": "stage1",
+    "finding": {
+      "fields": [
+        "gtfs_matches",
+        "platforms"
+      ],
+      "reason": "station_semantics_changed",
+      "severity": "WARNING",
+      "station_id": "lentor"
+    },
+    "run_ids": [
+      "20261218T074239Z-heading-proposal"
+    ]
+  },
+  {
+    "stage": "stage1",
+    "finding": {
+      "fields": [
+        "gtfs_matches",
+        "platforms"
+      ],
+      "reason": "station_semantics_changed",
+      "severity": "WARNING",
+      "station_id": "little-india"
+    },
+    "run_ids": [
+      "20261218T074239Z-heading-proposal"
+    ]
+  },
+  {
+    "stage": "stage1",
+    "finding": {
+      "fields": [
+        "gtfs_matches",
+        "platforms"
+      ],
+      "reason": "station_semantics_changed",
+      "severity": "WARNING",
+      "station_id": "macpherson"
+    },
+    "run_ids": [
+      "20261218T074239Z-heading-proposal"
+    ]
+  },
+  {
+    "stage": "stage1",
+    "finding": {
+      "fields": [
+        "gtfs_matches",
+        "platforms"
+      ],
+      "reason": "station_semantics_changed",
+      "severity": "WARNING",
+      "station_id": "marina-bay"
+    },
+    "run_ids": [
+      "20261218T074239Z-heading-proposal"
+    ]
+  },
+  {
+    "stage": "stage1",
+    "finding": {
+      "fields": [
+        "gtfs_matches",
+        "platforms"
+      ],
+      "reason": "station_semantics_changed",
+      "severity": "WARNING",
+      "station_id": "marine-parade"
+    },
+    "run_ids": [
+      "20261218T074239Z-heading-proposal"
+    ]
+  },
+  {
+    "stage": "stage1",
+    "finding": {
+      "fields": [
+        "gtfs_matches",
+        "platforms"
+      ],
+      "reason": "station_semantics_changed",
+      "severity": "WARNING",
+      "station_id": "marine-terrace"
+    },
+    "run_ids": [
+      "20261218T074239Z-heading-proposal"
+    ]
+  },
+  {
+    "stage": "stage1",
+    "finding": {
+      "fields": [
+        "gtfs_matches",
+        "platforms"
+      ],
+      "reason": "station_semantics_changed",
+      "severity": "WARNING",
+      "station_id": "mattar"
+    },
+    "run_ids": [
+      "20261218T074239Z-heading-proposal"
+    ]
+  },
+  {
+    "stage": "stage1",
+    "finding": {
+      "fields": [
+        "gtfs_matches",
+        "platforms"
+      ],
+      "reason": "station_semantics_changed",
+      "severity": "WARNING",
+      "station_id": "maxwell"
+    },
+    "run_ids": [
+      "20261218T074239Z-heading-proposal"
+    ]
+  },
+  {
+    "stage": "stage1",
+    "finding": {
+      "fields": [
+        "gtfs_matches",
+        "platforms"
+      ],
+      "reason": "station_semantics_changed",
+      "severity": "WARNING",
+      "station_id": "mayflower"
+    },
+    "run_ids": [
+      "20261218T074239Z-heading-proposal"
+    ]
+  },
+  {
+    "stage": "stage1",
+    "finding": {
+      "fields": [
+        "gtfs_matches",
+        "platforms"
+      ],
+      "reason": "station_semantics_changed",
+      "severity": "WARNING",
+      "station_id": "napier"
+    },
+    "run_ids": [
+      "20261218T074239Z-heading-proposal"
+    ]
+  },
+  {
+    "stage": "stage1",
+    "finding": {
+      "fields": [
+        "gtfs_matches",
+        "platforms"
+      ],
+      "reason": "station_semantics_changed",
+      "severity": "WARNING",
+      "station_id": "newton"
+    },
+    "run_ids": [
+      "20261218T074239Z-heading-proposal"
+    ]
+  },
+  {
+    "stage": "stage1",
+    "finding": {
+      "fields": [
+        "gtfs_matches",
+        "platforms"
+      ],
+      "reason": "station_semantics_changed",
+      "severity": "WARNING",
+      "station_id": "orchard"
+    },
+    "run_ids": [
+      "20261218T074239Z-heading-proposal"
+    ]
+  },
+  {
+    "stage": "stage1",
+    "finding": {
+      "fields": [
+        "gtfs_matches",
+        "platforms"
+      ],
+      "reason": "station_semantics_changed",
+      "severity": "WARNING",
+      "station_id": "orchard-boulevard"
+    },
+    "run_ids": [
+      "20261218T074239Z-heading-proposal"
+    ]
+  },
+  {
+    "stage": "stage1",
+    "finding": {
+      "fields": [
+        "gtfs_matches",
+        "platforms"
+      ],
+      "reason": "station_semantics_changed",
+      "severity": "WARNING",
+      "station_id": "outram-park"
+    },
+    "run_ids": [
+      "20261218T074239Z-heading-proposal"
+    ]
+  },
+  {
+    "stage": "stage1",
+    "finding": {
+      "fields": [
+        "gtfs_matches",
+        "platforms"
+      ],
+      "reason": "station_semantics_changed",
+      "severity": "WARNING",
+      "station_id": "promenade"
+    },
+    "run_ids": [
+      "20261218T074239Z-heading-proposal"
+    ]
+  },
+  {
+    "stage": "stage1",
+    "finding": {
+      "fields": [
+        "gtfs_matches",
+        "platforms"
+      ],
+      "reason": "station_semantics_changed",
+      "severity": "WARNING",
+      "station_id": "rochor"
+    },
+    "run_ids": [
+      "20261218T074239Z-heading-proposal"
+    ]
+  },
+  {
+    "stage": "stage1",
+    "finding": {
+      "fields": [
+        "gtfs_matches",
+        "platforms"
+      ],
+      "reason": "station_semantics_changed",
+      "severity": "WARNING",
+      "station_id": "shenton-way"
+    },
+    "run_ids": [
+      "20261218T074239Z-heading-proposal"
+    ]
+  },
+  {
+    "stage": "stage1",
+    "finding": {
+      "fields": [
+        "gtfs_matches",
+        "platforms"
+      ],
+      "reason": "station_semantics_changed",
+      "severity": "WARNING",
+      "station_id": "siglap"
+    },
+    "run_ids": [
+      "20261218T074239Z-heading-proposal"
+    ]
+  },
+  {
+    "stage": "stage1",
+    "finding": {
+      "fields": [
+        "gtfs_matches",
+        "platforms"
+      ],
+      "reason": "station_semantics_changed",
+      "severity": "WARNING",
+      "station_id": "sixth-avenue"
+    },
+    "run_ids": [
+      "20261218T074239Z-heading-proposal"
+    ]
+  },
+  {
+    "stage": "stage1",
+    "finding": {
+      "fields": [
+        "gtfs_matches",
+        "platforms"
+      ],
+      "reason": "station_semantics_changed",
+      "severity": "WARNING",
+      "station_id": "springleaf"
+    },
+    "run_ids": [
+      "20261218T074239Z-heading-proposal"
+    ]
+  },
+  {
+    "stage": "stage1",
+    "finding": {
+      "fields": [
+        "gtfs_matches",
+        "platforms"
+      ],
+      "reason": "station_semantics_changed",
+      "severity": "WARNING",
+      "station_id": "stevens"
+    },
+    "run_ids": [
+      "20261218T074239Z-heading-proposal"
+    ]
+  },
+  {
+    "stage": "stage1",
+    "finding": {
+      "fields": [
+        "gtfs_matches",
+        "platforms"
+      ],
+      "reason": "station_semantics_changed",
+      "severity": "WARNING",
+      "station_id": "tampines"
+    },
+    "run_ids": [
+      "20261218T074239Z-heading-proposal"
+    ]
+  },
+  {
+    "stage": "stage1",
+    "finding": {
+      "fields": [
+        "gtfs_matches",
+        "platforms"
+      ],
+      "reason": "station_semantics_changed",
+      "severity": "WARNING",
+      "station_id": "tampines-east"
+    },
+    "run_ids": [
+      "20261218T074239Z-heading-proposal"
+    ]
+  },
+  {
+    "stage": "stage1",
+    "finding": {
+      "fields": [
+        "gtfs_matches",
+        "platforms"
+      ],
+      "reason": "station_semantics_changed",
+      "severity": "WARNING",
+      "station_id": "tampines-west"
+    },
+    "run_ids": [
+      "20261218T074239Z-heading-proposal"
+    ]
+  },
+  {
+    "stage": "stage1",
+    "finding": {
+      "fields": [
+        "gtfs_matches",
+        "platforms"
+      ],
+      "reason": "station_semantics_changed",
+      "severity": "WARNING",
+      "station_id": "tan-kah-kee"
+    },
+    "run_ids": [
+      "20261218T074239Z-heading-proposal"
+    ]
+  },
+  {
+    "stage": "stage1",
+    "finding": {
+      "fields": [
+        "gtfs_matches",
+        "platforms"
+      ],
+      "reason": "station_semantics_changed",
+      "severity": "WARNING",
+      "station_id": "tanjong-katong"
+    },
+    "run_ids": [
+      "20261218T074239Z-heading-proposal"
+    ]
+  },
+  {
+    "stage": "stage1",
+    "finding": {
+      "fields": [
+        "gtfs_matches",
+        "platforms"
+      ],
+      "reason": "station_semantics_changed",
+      "severity": "WARNING",
+      "station_id": "tanjong-rhu"
+    },
+    "run_ids": [
+      "20261218T074239Z-heading-proposal"
+    ]
+  },
+  {
+    "stage": "stage1",
+    "finding": {
+      "fields": [
+        "gtfs_matches",
+        "platforms"
+      ],
+      "reason": "station_semantics_changed",
+      "severity": "WARNING",
+      "station_id": "telok-ayer"
+    },
+    "run_ids": [
+      "20261218T074239Z-heading-proposal"
+    ]
+  },
+  {
+    "stage": "stage1",
+    "finding": {
+      "fields": [
+        "gtfs_matches",
+        "platforms"
+      ],
+      "reason": "station_semantics_changed",
+      "severity": "WARNING",
+      "station_id": "ubi"
+    },
+    "run_ids": [
+      "20261218T074239Z-heading-proposal"
+    ]
+  },
+  {
+    "stage": "stage1",
+    "finding": {
+      "fields": [
+        "gtfs_matches",
+        "platforms"
+      ],
+      "reason": "station_semantics_changed",
+      "severity": "WARNING",
+      "station_id": "upper-changi"
+    },
+    "run_ids": [
+      "20261218T074239Z-heading-proposal"
+    ]
+  },
+  {
+    "stage": "stage1",
+    "finding": {
+      "fields": [
+        "gtfs_matches",
+        "platforms"
+      ],
+      "reason": "station_semantics_changed",
+      "severity": "WARNING",
+      "station_id": "upper-thomson"
+    },
+    "run_ids": [
+      "20261218T074239Z-heading-proposal"
+    ]
+  },
+  {
+    "stage": "stage1",
+    "finding": {
+      "fields": [
+        "gtfs_matches",
+        "platforms"
+      ],
+      "reason": "station_semantics_changed",
+      "severity": "WARNING",
+      "station_id": "woodlands"
+    },
+    "run_ids": [
+      "20261218T074239Z-heading-proposal"
+    ]
+  },
+  {
+    "stage": "stage1",
+    "finding": {
+      "fields": [
+        "gtfs_matches",
+        "platforms"
+      ],
+      "reason": "station_semantics_changed",
+      "severity": "WARNING",
+      "station_id": "woodlands-north"
+    },
+    "run_ids": [
+      "20261218T074239Z-heading-proposal"
+    ]
+  },
+  {
+    "stage": "stage1",
+    "finding": {
+      "fields": [
+        "gtfs_matches",
+        "platforms"
+      ],
+      "reason": "station_semantics_changed",
+      "severity": "WARNING",
+      "station_id": "woodlands-south"
+    },
+    "run_ids": [
+      "20261218T074239Z-heading-proposal"
+    ]
+  },
+  {
+    "stage": "stage2",
+    "finding": {
+      "reason": "stage_failed",
+      "type": "PipelineValidationError",
+      "message_sha256": "6d42a6f3e0843c8e45845e22641c095d5b9822bfd971951b8f3677a3ee030f20"
+    },
+    "run_ids": [
+      "20261218T074302Z-heading-stage2-trial"
+    ]
+  },
+  {
+    "stage": "stage2",
+    "finding": {
+      "exit_id": "MRT:1",
+      "reason": "exit_identity_added",
+      "severity": "ERROR",
+      "station_id": "bedok-south"
+    },
+    "run_ids": [
+      "20261218T074302Z-heading-stage2-trial"
+    ]
+  },
+  {
+    "stage": "stage2",
+    "finding": {
+      "exit_id": "MRT:2",
+      "reason": "exit_identity_added",
+      "severity": "ERROR",
+      "station_id": "bedok-south"
+    },
+    "run_ids": [
+      "20261218T074302Z-heading-stage2-trial"
+    ]
+  },
+  {
+    "stage": "stage2",
+    "finding": {
+      "exit_id": "MRT:3",
+      "reason": "exit_identity_added",
+      "severity": "ERROR",
+      "station_id": "bedok-south"
+    },
+    "run_ids": [
+      "20261218T074302Z-heading-stage2-trial"
+    ]
+  },
+  {
+    "stage": "stage2",
+    "finding": {
+      "exit_id": "MRT:4",
+      "reason": "exit_identity_added",
+      "severity": "ERROR",
+      "station_id": "bedok-south"
+    },
+    "run_ids": [
+      "20261218T074302Z-heading-stage2-trial"
+    ]
+  },
+  {
+    "stage": "stage2",
+    "finding": {
+      "exit_id": "MRT:5",
+      "reason": "exit_identity_added",
+      "severity": "ERROR",
+      "station_id": "bedok-south"
+    },
+    "run_ids": [
+      "20261218T074302Z-heading-stage2-trial"
+    ]
+  },
+  {
+    "stage": "stage2",
+    "finding": {
+      "exit_id": "MRT:1",
+      "reason": "exit_identity_added",
+      "severity": "ERROR",
+      "station_id": "sungei-bedok"
+    },
+    "run_ids": [
+      "20261218T074302Z-heading-stage2-trial"
+    ]
+  },
+  {
+    "stage": "stage2",
+    "finding": {
+      "exit_id": "MRT:2",
+      "reason": "exit_identity_added",
+      "severity": "ERROR",
+      "station_id": "sungei-bedok"
+    },
+    "run_ids": [
+      "20261218T074302Z-heading-stage2-trial"
+    ]
+  },
+  {
+    "stage": "stage2",
+    "finding": {
+      "exit_id": "MRT:3",
+      "reason": "exit_identity_added",
+      "severity": "ERROR",
+      "station_id": "sungei-bedok"
+    },
+    "run_ids": [
+      "20261218T074302Z-heading-stage2-trial"
+    ]
+  },
+  {
+    "stage": "stage2",
+    "finding": {
+      "exit_id": "MRT:1",
+      "reason": "exit_identity_added",
+      "severity": "ERROR",
+      "station_id": "xilin"
+    },
+    "run_ids": [
+      "20261218T074302Z-heading-stage2-trial"
+    ]
+  },
+  {
+    "stage": "stage2",
+    "finding": {
+      "exit_id": "MRT:2",
+      "reason": "exit_identity_added",
+      "severity": "ERROR",
+      "station_id": "xilin"
+    },
+    "run_ids": [
+      "20261218T074302Z-heading-stage2-trial"
+    ]
+  },
+  {
+    "stage": "stage2",
+    "finding": {
+      "exit_id": "MRT:3",
+      "reason": "exit_identity_added",
+      "severity": "ERROR",
+      "station_id": "xilin"
+    },
+    "run_ids": [
+      "20261218T074302Z-heading-stage2-trial"
+    ]
+  },
+  {
+    "stage": "stage2",
+    "finding": {
+      "distance_metres": 32.52,
+      "exit_id": "MRT:B",
+      "from_coordinates": [
+        103.8452256250463,
+        1.299064430235275
+      ],
+      "reason": "coordinate_moved",
+      "review_threshold_metres": 25.0,
+      "severity": "WARNING",
+      "station_id": "dhoby-ghaut",
+      "to_coordinates": [
+        103.84548,
+        1.29892
+      ]
+    },
+    "run_ids": [
+      "20261218T074302Z-heading-stage2-trial"
+    ]
+  },
+  {
+    "stage": "stage2",
+    "finding": {
+      "distance_metres": 39.37,
+      "exit_id": "MRT:E",
+      "from_coordinates": [
+        103.8453722940039,
+        1.299748470750606
+      ],
+      "reason": "coordinate_moved",
+      "review_threshold_metres": 25.0,
+      "severity": "WARNING",
+      "station_id": "dhoby-ghaut",
+      "to_coordinates": [
+        103.84512,
+        1.2995
+      ]
+    },
+    "run_ids": [
+      "20261218T074302Z-heading-stage2-trial"
+    ]
+  },
+  {
+    "stage": "stage2",
+    "finding": {
+      "distance_metres": 45.064,
+      "exit_id": "MRT:F",
+      "from_coordinates": [
+        103.8458423177257,
+        1.299634891709077
+      ],
+      "reason": "coordinate_moved",
+      "review_threshold_metres": 25.0,
+      "severity": "WARNING",
+      "station_id": "dhoby-ghaut",
+      "to_coordinates": [
+        103.8456,
+        1.29931
+      ]
+    },
+    "run_ids": [
+      "20261218T074302Z-heading-stage2-trial"
+    ]
+  },
+  {
+    "stage": "stage2",
+    "finding": {
+      "distance_metres": 55.581,
+      "exit_id": "MRT:G",
+      "from_coordinates": [
+        103.845889867433,
+        1.299936384813703
+      ],
+      "reason": "coordinate_moved",
+      "review_threshold_metres": 25.0,
+      "severity": "WARNING",
+      "station_id": "dhoby-ghaut",
+      "to_coordinates": [
+        103.84571,
+        1.29947
+      ]
+    },
+    "run_ids": [
+      "20261218T074302Z-heading-stage2-trial"
+    ]
+  },
+  {
+    "stage": "stage2",
+    "finding": {
+      "current_revision_id": 42909,
+      "exit_id": "MRT:A",
+      "previous_revision_id": 42690,
+      "reason": "kartographer_source_page_revision_changed",
+      "severity": "WARNING",
+      "station_id": "dhoby-ghaut"
+    },
+    "run_ids": [
+      "20261218T074302Z-heading-stage2-trial"
+    ]
+  },
+  {
+    "stage": "stage2",
+    "finding": {
+      "current_revision_id": 42909,
+      "exit_id": "MRT:B",
+      "previous_revision_id": 42690,
+      "reason": "kartographer_source_page_revision_changed",
+      "severity": "WARNING",
+      "station_id": "dhoby-ghaut"
+    },
+    "run_ids": [
+      "20261218T074302Z-heading-stage2-trial"
+    ]
+  },
+  {
+    "stage": "stage2",
+    "finding": {
+      "current_revision_id": 42909,
+      "exit_id": "MRT:C",
+      "previous_revision_id": 42690,
+      "reason": "kartographer_source_page_revision_changed",
+      "severity": "WARNING",
+      "station_id": "dhoby-ghaut"
+    },
+    "run_ids": [
+      "20261218T074302Z-heading-stage2-trial"
+    ]
+  },
+  {
+    "stage": "stage2",
+    "finding": {
+      "current_revision_id": 42909,
+      "exit_id": "MRT:D",
+      "previous_revision_id": 42690,
+      "reason": "kartographer_source_page_revision_changed",
+      "severity": "WARNING",
+      "station_id": "dhoby-ghaut"
+    },
+    "run_ids": [
+      "20261218T074302Z-heading-stage2-trial"
+    ]
+  },
+  {
+    "stage": "stage2",
+    "finding": {
+      "current_revision_id": 42909,
+      "exit_id": "MRT:E",
+      "previous_revision_id": 42690,
+      "reason": "kartographer_source_page_revision_changed",
+      "severity": "WARNING",
+      "station_id": "dhoby-ghaut"
+    },
+    "run_ids": [
+      "20261218T074302Z-heading-stage2-trial"
+    ]
+  },
+  {
+    "stage": "stage2",
+    "finding": {
+      "current_revision_id": 42909,
+      "exit_id": "MRT:F",
+      "previous_revision_id": 42690,
+      "reason": "kartographer_source_page_revision_changed",
+      "severity": "WARNING",
+      "station_id": "dhoby-ghaut"
+    },
+    "run_ids": [
+      "20261218T074302Z-heading-stage2-trial"
+    ]
+  },
+  {
+    "stage": "stage2",
+    "finding": {
+      "current_revision_id": 42909,
+      "exit_id": "MRT:G",
+      "previous_revision_id": 42690,
+      "reason": "kartographer_source_page_revision_changed",
+      "severity": "WARNING",
+      "station_id": "dhoby-ghaut"
+    },
+    "run_ids": [
+      "20261218T074302Z-heading-stage2-trial"
+    ]
+  },
+  {
+    "stage": "stage2",
+    "finding": {
+      "distance_metres": 7.773,
+      "exit_id": "MRT:A",
+      "from_coordinates": [
+        103.8467792535331,
+        1.298452146580756
+      ],
+      "reason": "coordinate_moved",
+      "review_threshold_metres": 25.0,
+      "severity": "INFO",
+      "station_id": "dhoby-ghaut",
+      "to_coordinates": [
+        103.84674,
+        1.29851
+      ]
+    },
+    "run_ids": [
+      "20261218T074302Z-heading-stage2-trial"
+    ]
+  },
+  {
+    "stage": "stage2",
+    "finding": {
+      "distance_metres": 10.647,
+      "exit_id": "MRT:C",
+      "from_coordinates": [
+        103.8447478574997,
+        1.299649242449701
+      ],
+      "reason": "coordinate_moved",
+      "review_threshold_metres": 25.0,
+      "severity": "INFO",
+      "station_id": "dhoby-ghaut",
+      "to_coordinates": [
+        103.84483,
+        1.2996
+      ]
+    },
+    "run_ids": [
+      "20261218T074302Z-heading-stage2-trial"
+    ]
+  },
+  {
+    "stage": "stage2",
+    "finding": {
+      "distance_metres": 15.049,
+      "exit_id": "MRT:D",
+      "from_coordinates": [
+        103.8450301319431,
+        1.299930665759226
+      ],
+      "reason": "coordinate_moved",
+      "review_threshold_metres": 25.0,
+      "severity": "INFO",
+      "station_id": "dhoby-ghaut",
+      "to_coordinates": [
+        103.84507,
+        1.30006
+      ]
+    },
+    "run_ids": [
+      "20261218T074302Z-heading-stage2-trial"
+    ]
+  }
+]

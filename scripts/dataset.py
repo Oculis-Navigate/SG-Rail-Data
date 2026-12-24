@@ -65,10 +65,35 @@ def digest(path):
     return sha256(Path(path).read_bytes()).hexdigest()
 
 
+# One explicit, reviewable gap, not permission to silently carry a map
+# forward. The release still needs its own inventory, date and asset approval.
+EAST_MAP_GAP = {
+    "kind": "partial",
+    "source_service_date": "2026-12-15",
+    "omitted_station_ids": ["bedok-south", "sungei-bedok", "xilin"],
+    "unmapped_corridors_both_directions": {
+        "DTL": ["expo", "xilin", "sungei-bedok"],
+        "TEL": ["bayshore", "bedok-south", "sungei-bedok"],
+    },
+}
+EAST_MAP_NOTICE = ("Partial track map: no physical lines for Expo–Xilin–Sungei Bedok or "
+                   "Bayshore–Bedok South–Sungei Bedok in either direction.")
+
+
 def geometry_bytes(baseline, release):
     """Package physical ways, never a review UI, GTFS timetable or preview flags."""
     from sg_rail_station_data.network_geometry import validate_geometry_baseline
     validate_geometry_baseline(baseline)
+    source = baseline["metadata"]
+    partial = "coverage" in release
+    if partial:
+        require(release["coverage"] == EAST_MAP_GAP and source["decision_id"] == "D-062"
+                and source["service_date"] == EAST_MAP_GAP["source_service_date"]
+                and release["service_date"] == "2026-12-26" and release["decision_id"] != "D-063",
+                "Unexpected partial geometry scope or decision")
+    elif source["decision_id"] == "D-062":
+        require(release["service_date"] == source["service_date"],
+                "Do not relabel the December map as complete for a different service day")
     data = {"type": "FeatureCollection", "metadata": {
         "kind": "released_rail_track_geometry", "publication_allowed": True,
         "scope": "Physical track geometry only; not a directional service or routing dataset.",
@@ -78,6 +103,9 @@ def geometry_bytes(baseline, release):
         "license": "Open Database License 1.0, https://opendatacommons.org/licenses/odbl/1-0/",
         "baseline_sha256": release["baseline_sha256"],
     }, "features": baseline["features"]}
+    if partial:
+        data["metadata"]["coverage"] = release["coverage"]
+        data["metadata"]["scope"] += " " + EAST_MAP_NOTICE
     return (json.dumps(data, ensure_ascii=False, sort_keys=True, indent=2) + "\n").encode()
 
 
@@ -159,10 +187,10 @@ def changes(base):
 
 
 def check_exit_review_approvals(status):
-    """Each nonempty exit review batch needs an exact effective sign-off."""
+    """Each nonempty exit or platform review batch needs an exact effective sign-off."""
     path = "config/stage1-reviewed-decisions.json"
     config = load(path)
-    pending = {key for key in ("landmark_reviews", "lift_access_reviews", "destination_reviews")
+    pending = {key for key in ("landmark_reviews", "lift_access_reviews", "destination_reviews", "platform_heading_reviews")
                if config.get(key)}
     if not pending:
         return
@@ -444,6 +472,9 @@ def notes(root, m):
             f"{key}: cite the applicable new sign-off in the explanation",
         )
     evidence = prose(r["evidence"])
+    if "coverage" in load(GEOMETRY_RELEASE):
+        # A long changes.md is truncated to the summary on GitHub.
+        require(EAST_MAP_NOTICE in prose(r["summary"]), "Disclose the missing lines: " + EAST_MAP_NOTICE)
     decisions = []
     for event in events:
         if event["event_id"] not in signoffs:

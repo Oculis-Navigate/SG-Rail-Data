@@ -131,6 +131,7 @@ class RoutingTests(unittest.TestCase):
             ledger.write_text(json.dumps({'operation': 'approve', 'disposition': 'approved',
                                           'event_id': 'S-007', 'decision_id': 'D-007', 'note': 'fixture'}))
             (root/'findings.json').write_text('[]')
+            dataset.write(root/'fixture-map.json', {'decision_id': 'fixture'})
             m = {'version': '2027.01.01.1', 'base': 'test', 'service_date': '2027-01-01',
                  'run_id': 'fixture', 'previous': None, 'findings_sha256': dataset.digest(root/'findings.json')}
             key = 'Routing station (areas) fixture'
@@ -139,6 +140,7 @@ class RoutingTests(unittest.TestCase):
             # The review fixture has no station additions. Opening checks have
             # their own coverage; malformed baseline bytes must not satisfy a negative case.
             with (patch.object(dataset, 'LEDGER', str(ledger)), patch.object(dataset, 'git', return_value=b''),
+                  patch.object(dataset, 'GEOMETRY_RELEASE', str(root/'fixture-map.json')),
                   patch.object(dataset, 'check_opening', return_value=False),
                   patch.object(dataset, 'review_keys', return_value=[key])):
                 for text in ['', 'S-007', 'Retest: S-007', 'Retest: reports/ticket S-001']:

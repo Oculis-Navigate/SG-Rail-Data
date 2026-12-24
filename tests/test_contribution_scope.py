@@ -16,7 +16,10 @@ class ContributionScopeTests(unittest.TestCase):
             uv = root / 'uv'
             uv.write_text('#!/bin/sh\nexit 72\n')
             uv.chmod(0o755)
-            env = {**os.environ, 'PATH': str(root) + os.pathsep + os.environ['PATH']}
+            # A pre-push hook in a linked worktree exports an absolute GIT_DIR.
+            # Do not let the fixture write refs or commits into that repository.
+            env = {k: v for k, v in os.environ.items() if not k.startswith('GIT_')}
+            env['PATH'] = str(root) + os.pathsep + os.environ['PATH']
 
             def cmd(*args, stdin=None, check=True):
                 return subprocess.run(args, cwd=root, env=env, text=True, capture_output=True,

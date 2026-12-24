@@ -10,7 +10,7 @@ import hashlib
 import json
 from pathlib import Path
 
-from sg_rail_station_data.rail_network import LEGACY_BINDINGS, fingerprint_archive, fingerprint_valid
+from sg_rail_station_data.rail_network import LEGACY_BINDINGS, binding_for_reference, fingerprint_archive, fingerprint_valid
 
 
 def main():
@@ -30,10 +30,12 @@ def main():
     raw = args.candidate_zip.read_bytes()
     fingerprint = fingerprint_archive(raw)
     digest = hashlib.sha256(raw).hexdigest()
-    compatible = fingerprint == expected if expected else digest == exact
+    binding = binding_for_reference(exact, expected, fingerprint)
+    compatible = binding == expected if expected else digest == exact
     print(json.dumps({"compatible": compatible, "reviewed_archive_sha256": exact,
                       "candidate_archive_sha256": digest, "reviewed_network_fingerprint": expected,
-                      "candidate_network_fingerprint": fingerprint,
+                      "candidate_network_fingerprint": fingerprint, "reference_binding": binding,
+                      "te_label_correction": binding != fingerprint,
                       "action": "no station-data review for timetable-only update" if compatible else "review changed physical topology"}, indent=2))
     return 0 if compatible else 1
 

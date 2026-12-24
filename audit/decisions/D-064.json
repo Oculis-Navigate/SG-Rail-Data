@@ -1,0 +1,141 @@
+{
+  "change_type": "coordinate_update",
+  "evidence": [
+    {
+      "description": "Owner instruction, map features, conflicting LTA positions, walkthrough, OSM distances and isolated resolver findings",
+      "path": "audit/evidence/2026-12-18-dhoby-fg.json",
+      "sha256": "8d066cdf6a95c56ebad500263c2a5a7344369ed44873d804990209a005d14e5b"
+    }
+  ],
+  "id": "D-064",
+  "kind": "audit_decision",
+  "limitations": [
+    "Coordinate selection only. No decision on A–E, destination text, accessibility or guard renewals. No change to approved baselines or release authority."
+  ],
+  "reason": "Choose the two SgWiki markers over the prior OneMap points after review of the street-facing F and mall-facing G. G remains provisional. The footage does not establish exact coordinates.",
+  "schema_version": 2,
+  "source_revisions": [
+    "SgWiki Dhoby Ghaut page 119, 42690 → 42909, MRT:F feature 19 and MRT:G feature 20"
+  ],
+  "targets": [
+    {
+      "after": {
+        "coordinate_source": {
+          "kind": "sgwiki_kartographer",
+          "page_id": 119,
+          "revision_id": 42909,
+          "source_feature_index": 19,
+          "url": "https://sgwiki.miraheze.org/w/api.php?action=query&prop=mapdata&revids=42909&mpdgroups=_da951178478a15bcd3696a14ab55e376a7f8440f&mpdparser=legacy&format=json&formatversion=2"
+        },
+        "coordinate_status": "resolved",
+        "coordinates": [
+          103.8456,
+          1.29931
+        ],
+        "id": "MRT:F",
+        "label": "F",
+        "scopes": [
+          "MRT"
+        ]
+      },
+      "after_sha256": "090677d686a78b64a8a9050ec5942ca44c79a76436632582c9ff3e50996031ab",
+      "before": {
+        "coordinate_source": {
+          "building": "DHOBY GHAUT MRT STATION EXIT F",
+          "candidate_id": "MRT:5",
+          "candidate_scope": "MRT",
+          "imported_at": "2026-10-05T06:47:28.983887+00:00",
+          "kind": "trusted_onemap_baseline",
+          "legacy_candidate_bundle_sha256": "cccac719c2a641e15df739aa943c1d3260d00d6d48ee09d6ed487b17faf66c0d",
+          "legacy_stage2_sha256": "a0213cf2801cdcf6b3164cabe034956df025ef7fc1a423ea68101b56e1f64383",
+          "original_exit_id": "MRT:F",
+          "page_id": 119,
+          "query_scope": "MRT",
+          "response_files": [
+            {
+              "fetched_at": "2026-10-01T05:22:10.664144+00:00",
+              "file": "sources/dhoby-ghaut/onemap-mrt/page-1.json",
+              "sha256": "557d4923dc320308ed084f86605ccc2be976f49ae81755c91cfb675ce694262f"
+            }
+          ],
+          "revision_id": 42690,
+          "trust_class": "trusted_onemap_import"
+        },
+        "coordinate_status": "resolved",
+        "coordinates": [
+          103.8458423177257,
+          1.299634891709077
+        ],
+        "id": "MRT:F",
+        "label": "F",
+        "scopes": [
+          "MRT"
+        ]
+      },
+      "before_sha256": "65616734406363650e51e7109a9dfef2d3c6a4bb720a52b01442eeec74152b1f",
+      "identity": "dhoby-ghaut:MRT:F",
+      "path": "config/stage2-approved-baseline.json",
+      "pointer": "/stations/45/exits/5"
+    },
+    {
+      "after": {
+        "coordinate_source": {
+          "kind": "sgwiki_kartographer",
+          "page_id": 119,
+          "revision_id": 42909,
+          "source_feature_index": 20,
+          "url": "https://sgwiki.miraheze.org/w/api.php?action=query&prop=mapdata&revids=42909&mpdgroups=_da951178478a15bcd3696a14ab55e376a7f8440f&mpdparser=legacy&format=json&formatversion=2"
+        },
+        "coordinate_status": "resolved",
+        "coordinates": [
+          103.84571,
+          1.29947
+        ],
+        "id": "MRT:G",
+        "label": "G",
+        "scopes": [
+          "MRT"
+        ]
+      },
+      "after_sha256": "81a7757773aaa3c360459c1aee627ec8f51af570d97c757d0c52f9282cbc7214",
+      "before": {
+        "coordinate_source": {
+          "building": "DHOBY GHAUT MRT STATION EXIT G",
+          "candidate_id": "MRT:6",
+          "candidate_scope": "MRT",
+          "imported_at": "2026-10-05T06:47:28.983887+00:00",
+          "kind": "trusted_onemap_baseline",
+          "legacy_candidate_bundle_sha256": "cccac719c2a641e15df739aa943c1d3260d00d6d48ee09d6ed487b17faf66c0d",
+          "legacy_stage2_sha256": "a0213cf2801cdcf6b3164cabe034956df025ef7fc1a423ea68101b56e1f64383",
+          "original_exit_id": "MRT:G",
+          "page_id": 119,
+          "query_scope": "MRT",
+          "response_files": [
+            {
+              "fetched_at": "2026-10-01T05:22:10.664144+00:00",
+              "file": "sources/dhoby-ghaut/onemap-mrt/page-1.json",
+              "sha256": "557d4923dc320308ed084f86605ccc2be976f49ae81755c91cfb675ce694262f"
+            }
+          ],
+          "revision_id": 42690,
+          "trust_class": "trusted_onemap_import"
+        },
+        "coordinate_status": "resolved",
+        "coordinates": [
+          103.845889867433,
+          1.299936384813703
+        ],
+        "id": "MRT:G",
+        "label": "G",
+        "scopes": [
+          "MRT"
+        ]
+      },
+      "before_sha256": "1bfdb5bffd2f4b8cd0a60a2101646cba5ae4dfc5373d39ef36126ef2169a6d71",
+      "identity": "dhoby-ghaut:MRT:G",
+      "path": "config/stage2-approved-baseline.json",
+      "pointer": "/stations/45/exits/6"
+    }
+  ],
+  "title": "Select SgWiki positions for Dhoby Ghaut MRT:F and MRT:G"
+}

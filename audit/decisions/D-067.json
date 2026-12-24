@@ -1,0 +1,523 @@
+{
+  "change_type": "provisional_catalog_layout",
+  "evidence": [
+    {
+      "description": "Owner instruction, original findings, floor evidence, conflicting diagrams, timetable calls and comparison results",
+      "path": "audit/evidence/2026-12-18-provisional-layouts.json",
+      "sha256": "1b326a3fee687604d1170ed2dc90bab481a398858e9e24f8c61606db7cde82a7"
+    }
+  ],
+  "id": "D-067",
+  "kind": "audit_decision",
+  "limitations": [
+    "No confirmation of physical signs, accessibility, operating hours or paid transfer paths. No approval of baseline, construction tracks, release or deployment."
+  ],
+  "reason": "Use the three reviewed floor estimates and LTA timetable assignments pending better evidence. Keep the estimates visible, preserve the missing wiki layouts and do not treat arrivals as proof of boarding restrictions.",
+  "schema_version": 2,
+  "source_revisions": [
+    "SgWiki Bedok South 40679, Sungei Bedok 40680 and Xilin 40681 (identity only).",
+    "LTA Train Schedule collected 18 December 2026; 26 December service template. Guide and construction blog versions in the evidence."
+  ],
+  "targets": [
+    {
+      "after": {
+        "catalog_status": "provisional_opening",
+        "codes": [
+          "TE30"
+        ],
+        "effective_from": "2026-12-26",
+        "name": "Bedok South",
+        "opening_exits": {
+          "exits": [
+            {
+              "coordinates": [
+                103.94996609370985,
+                1.3179778069511978
+              ],
+              "crc": "2C397C88081BB5AF",
+              "gtfs_id": "TE30_E1",
+              "index": 573,
+              "label": "1",
+              "location": "Upper East Coast Road",
+              "object_id": 28344
+            },
+            {
+              "coordinates": [
+                103.95007281187715,
+                1.3153922965183704
+              ],
+              "crc": "76C03F233BAC6BAA",
+              "gtfs_id": "TE30_E2",
+              "index": 574,
+              "label": "2",
+              "location": "Bayshore Drive",
+              "object_id": 28345
+            },
+            {
+              "coordinates": [
+                103.9487189875054,
+                1.3149028047566889
+              ],
+              "crc": "1AB4E6375240616C",
+              "gtfs_id": "TE30_E3",
+              "index": 575,
+              "label": "3",
+              "location": "Bayshore Drive",
+              "object_id": 28346
+            },
+            {
+              "coordinates": [
+                103.94800309755725,
+                1.3170432586592955
+              ],
+              "crc": "58536ED6B3DB2665",
+              "gtfs_id": "TE30_E4",
+              "index": 576,
+              "label": "4",
+              "location": "Upper East Coast Road",
+              "object_id": 28347
+            },
+            {
+              "coordinates": [
+                103.94765513291686,
+                1.317465266737584
+              ],
+              "crc": "6003EC704DAF8918",
+              "gtfs_id": "TE30_E5",
+              "index": 577,
+              "label": "5",
+              "location": "Upper East Coast Road / Bedok South Rd",
+              "object_id": 28348
+            }
+          ],
+          "guide_sha256": "ea2dc1ccd4055763f77e1230f2892464abc2834d0f7b0475806df5b48bad63b3",
+          "guide_url": "https://landtransportguru.net/bedok-south-station/",
+          "lta_station": "TE30",
+          "page_id": 389,
+          "rendered_sha256": "fde3e6597f9e1e525cb01e414f1da64b8ec080fb0ba3a6a44cf40ff8479eefd3",
+          "revision_id": 40679
+        },
+        "provisional_layout": [
+          {
+            "area": "Street Level (provisional)",
+            "level": "L1"
+          },
+          {
+            "area": "Concourse (provisional)",
+            "level": "B1"
+          },
+          {
+            "area": "TEL platforms (provisional)",
+            "level": "B2",
+            "platforms": [
+              {
+                "heading": "Provisional: Towards Sungei Bedok",
+                "label": "A",
+                "stop_id": "TE30_A"
+              },
+              {
+                "heading": "Provisional: Towards Woodlands North via Bayshore",
+                "label": "B",
+                "stop_id": "TE30_B"
+              }
+            ]
+          }
+        ],
+        "sgwiki_title": "Bedok South station"
+      },
+      "after_sha256": "4793a7e4c5461b7935cdef9bd7bfad0b5dfce420996d05efdcbf901e7f8a08c2",
+      "before": {
+        "catalog_status": "operator_addition_requires_review",
+        "codes": [
+          "TE30"
+        ],
+        "effective_from": "2026-12-26",
+        "name": "Bedok South",
+        "opening_exits": {
+          "exits": [
+            {
+              "coordinates": [
+                103.94996609370985,
+                1.3179778069511978
+              ],
+              "crc": "2C397C88081BB5AF",
+              "gtfs_id": "TE30_E1",
+              "index": 573,
+              "label": "1",
+              "location": "Upper East Coast Road",
+              "object_id": 28344
+            },
+            {
+              "coordinates": [
+                103.95007281187715,
+                1.3153922965183704
+              ],
+              "crc": "76C03F233BAC6BAA",
+              "gtfs_id": "TE30_E2",
+              "index": 574,
+              "label": "2",
+              "location": "Bayshore Drive",
+              "object_id": 28345
+            },
+            {
+              "coordinates": [
+                103.9487189875054,
+                1.3149028047566889
+              ],
+              "crc": "1AB4E6375240616C",
+              "gtfs_id": "TE30_E3",
+              "index": 575,
+              "label": "3",
+              "location": "Bayshore Drive",
+              "object_id": 28346
+            },
+            {
+              "coordinates": [
+                103.94800309755725,
+                1.3170432586592955
+              ],
+              "crc": "58536ED6B3DB2665",
+              "gtfs_id": "TE30_E4",
+              "index": 576,
+              "label": "4",
+              "location": "Upper East Coast Road",
+              "object_id": 28347
+            },
+            {
+              "coordinates": [
+                103.94765513291686,
+                1.317465266737584
+              ],
+              "crc": "6003EC704DAF8918",
+              "gtfs_id": "TE30_E5",
+              "index": 577,
+              "label": "5",
+              "location": "Upper East Coast Road / Bedok South Rd",
+              "object_id": 28348
+            }
+          ],
+          "guide_sha256": "ea2dc1ccd4055763f77e1230f2892464abc2834d0f7b0475806df5b48bad63b3",
+          "guide_url": "https://landtransportguru.net/bedok-south-station/",
+          "lta_station": "TE30",
+          "page_id": 389,
+          "rendered_sha256": "fde3e6597f9e1e525cb01e414f1da64b8ec080fb0ba3a6a44cf40ff8479eefd3",
+          "revision_id": 40679
+        },
+        "sgwiki_title": "Bedok South station"
+      },
+      "before_sha256": "c90eef5fd73281fe9c7f7011941dc1b64139c6fd9a2d07d2e3d813edcd9545a2",
+      "identity": "bedok-south",
+      "path": "config/stations.json",
+      "pointer": "/stations/12"
+    },
+    {
+      "after": {
+        "catalog_status": "provisional_opening",
+        "codes": [
+          "DT37",
+          "TE31"
+        ],
+        "effective_from": "2026-12-26",
+        "name": "Sungei Bedok",
+        "opening_exits": {
+          "exits": [
+            {
+              "coordinates": [
+                103.9556913231492,
+                1.319603817746391
+              ],
+              "crc": "100D28A3BF87843C",
+              "gtfs_id": "DT37_E1",
+              "index": 580,
+              "label": "1",
+              "location": "Bedok Camp",
+              "object_id": 28351
+            },
+            {
+              "coordinates": [
+                103.9554612495995,
+                1.320067645045257
+              ],
+              "crc": "1DC5A707CDD7B1F0",
+              "gtfs_id": "DT37_E2",
+              "index": 579,
+              "label": "2",
+              "location": "Bedok Food Centre",
+              "object_id": 28350
+            },
+            {
+              "coordinates": [
+                103.95810733693345,
+                1.3209739155904159
+              ],
+              "crc": "BDD6DAE474F28B74",
+              "gtfs_id": "DT37_E3",
+              "index": 578,
+              "label": "3",
+              "location": "Laguna Golf Green",
+              "object_id": 28349
+            }
+          ],
+          "guide_sha256": "b70b8a3c4d9465966b2f8e384f66d5a0b15ae0acc7d28ef168b367a48643284e",
+          "guide_url": "https://landtransportguru.net/sungei-bedok-station/",
+          "lta_station": "DT37 / TE31",
+          "page_id": 324,
+          "rendered_sha256": "a893a2bd52807a2786dd404918cee4e013431ad456934b5a123f58098d11fac4",
+          "revision_id": 40680
+        },
+        "provisional_layout": [
+          {
+            "area": "Street Level (provisional)",
+            "level": "L1"
+          },
+          {
+            "area": "Concourse (provisional)",
+            "level": "B1"
+          },
+          {
+            "area": "TEL platforms (provisional)",
+            "level": "B2",
+            "platforms": [
+              {
+                "heading": "Provisional: Arrivals in the timetable. Check displays for boarding.",
+                "label": "C",
+                "stop_id": "TE31_A"
+              },
+              {
+                "heading": "Provisional: Towards Woodlands North via Bedok South",
+                "label": "D",
+                "stop_id": "TE31_B"
+              }
+            ]
+          },
+          {
+            "area": "DTL platforms (provisional)",
+            "level": "B3",
+            "platforms": [
+              {
+                "heading": "Provisional: Towards Bukit Panjang via Xilin",
+                "label": "A",
+                "stop_id": "DT37_A"
+              },
+              {
+                "heading": "Provisional: Arrivals in the timetable. Check displays for boarding.",
+                "label": "B",
+                "stop_id": "DT37_B"
+              }
+            ]
+          }
+        ],
+        "sgwiki_title": "Sungei Bedok station"
+      },
+      "after_sha256": "97ff042bd8411c56d283e30845da961507076a3637f4ccfe2a60f665531fc336",
+      "before": {
+        "catalog_status": "operator_addition_requires_review",
+        "codes": [
+          "DT37",
+          "TE31"
+        ],
+        "effective_from": "2026-12-26",
+        "name": "Sungei Bedok",
+        "opening_exits": {
+          "exits": [
+            {
+              "coordinates": [
+                103.9556913231492,
+                1.319603817746391
+              ],
+              "crc": "100D28A3BF87843C",
+              "gtfs_id": "DT37_E1",
+              "index": 580,
+              "label": "1",
+              "location": "Bedok Camp",
+              "object_id": 28351
+            },
+            {
+              "coordinates": [
+                103.9554612495995,
+                1.320067645045257
+              ],
+              "crc": "1DC5A707CDD7B1F0",
+              "gtfs_id": "DT37_E2",
+              "index": 579,
+              "label": "2",
+              "location": "Bedok Food Centre",
+              "object_id": 28350
+            },
+            {
+              "coordinates": [
+                103.95810733693345,
+                1.3209739155904159
+              ],
+              "crc": "BDD6DAE474F28B74",
+              "gtfs_id": "DT37_E3",
+              "index": 578,
+              "label": "3",
+              "location": "Laguna Golf Green",
+              "object_id": 28349
+            }
+          ],
+          "guide_sha256": "b70b8a3c4d9465966b2f8e384f66d5a0b15ae0acc7d28ef168b367a48643284e",
+          "guide_url": "https://landtransportguru.net/sungei-bedok-station/",
+          "lta_station": "DT37 / TE31",
+          "page_id": 324,
+          "rendered_sha256": "a893a2bd52807a2786dd404918cee4e013431ad456934b5a123f58098d11fac4",
+          "revision_id": 40680
+        },
+        "sgwiki_title": "Sungei Bedok station"
+      },
+      "before_sha256": "6adb2c84e6f3d8c2aa398fc078c1d1baf05749727a9575551320ad3d41d3a17c",
+      "identity": "sungei-bedok",
+      "path": "config/stations.json",
+      "pointer": "/stations/154"
+    },
+    {
+      "after": {
+        "catalog_status": "provisional_opening",
+        "codes": [
+          "DT36"
+        ],
+        "effective_from": "2026-12-26",
+        "name": "Xilin",
+        "opening_exits": {
+          "exits": [
+            {
+              "coordinates": [
+                103.96426728245802,
+                1.3288292687755707
+              ],
+              "crc": "14B6D095CEBE9B8A",
+              "gtfs_id": "DT36_E1",
+              "index": 581,
+              "label": "1",
+              "location": "Laguna Golf Green",
+              "object_id": 28352
+            },
+            {
+              "coordinates": [
+                103.96444031376713,
+                1.3293510729181879
+              ],
+              "crc": "1512D0E205861978",
+              "gtfs_id": "DT36_E2",
+              "index": 582,
+              "label": "2",
+              "location": "Changi South Avenue 3",
+              "object_id": 28353
+            },
+            {
+              "coordinates": [
+                103.96546233692385,
+                1.3287902999864534
+              ],
+              "crc": "802AFF2480AC58AC",
+              "gtfs_id": "DT36_E3",
+              "index": 583,
+              "label": "3",
+              "location": "Xilin Avenue",
+              "object_id": 28354
+            }
+          ],
+          "guide_sha256": "9f74bebaae184cbb8bcc1048e2201b93c7860aa94a8c85324abb15142fd2e1b9",
+          "guide_url": "https://landtransportguru.net/xilin-station/",
+          "lta_station": "DT36",
+          "page_id": 330,
+          "rendered_sha256": "a05fa2d8bd645e51480363a9ddb9744306161983dc6f0e3c947483fb1779c537",
+          "revision_id": 40681
+        },
+        "provisional_layout": [
+          {
+            "area": "Street Level (provisional)",
+            "level": "L1"
+          },
+          {
+            "area": "Underpass (provisional)",
+            "level": "B1"
+          },
+          {
+            "area": "Concourse (provisional)",
+            "level": "B2"
+          },
+          {
+            "area": "DTL platforms (provisional)",
+            "level": "B3",
+            "platforms": [
+              {
+                "heading": "Provisional: Towards Bukit Panjang via Expo",
+                "label": "A",
+                "stop_id": "DT36_A"
+              },
+              {
+                "heading": "Provisional: Towards Sungei Bedok",
+                "label": "B",
+                "stop_id": "DT36_B"
+              }
+            ]
+          }
+        ],
+        "sgwiki_title": "Xilin station"
+      },
+      "after_sha256": "811fe40d43a284e13782a27b5f7b823a4f61de5d22c2983205b7921e13b3bcfd",
+      "before": {
+        "catalog_status": "operator_addition_requires_review",
+        "codes": [
+          "DT36"
+        ],
+        "effective_from": "2026-12-26",
+        "name": "Xilin",
+        "opening_exits": {
+          "exits": [
+            {
+              "coordinates": [
+                103.96426728245802,
+                1.3288292687755707
+              ],
+              "crc": "14B6D095CEBE9B8A",
+              "gtfs_id": "DT36_E1",
+              "index": 581,
+              "label": "1",
+              "location": "Laguna Golf Green",
+              "object_id": 28352
+            },
+            {
+              "coordinates": [
+                103.96444031376713,
+                1.3293510729181879
+              ],
+              "crc": "1512D0E205861978",
+              "gtfs_id": "DT36_E2",
+              "index": 582,
+              "label": "2",
+              "location": "Changi South Avenue 3",
+              "object_id": 28353
+            },
+            {
+              "coordinates": [
+                103.96546233692385,
+                1.3287902999864534
+              ],
+              "crc": "802AFF2480AC58AC",
+              "gtfs_id": "DT36_E3",
+              "index": 583,
+              "label": "3",
+              "location": "Xilin Avenue",
+              "object_id": 28354
+            }
+          ],
+          "guide_sha256": "9f74bebaae184cbb8bcc1048e2201b93c7860aa94a8c85324abb15142fd2e1b9",
+          "guide_url": "https://landtransportguru.net/xilin-station/",
+          "lta_station": "DT36",
+          "page_id": 330,
+          "rendered_sha256": "a05fa2d8bd645e51480363a9ddb9744306161983dc6f0e3c947483fb1779c537",
+          "revision_id": 40681
+        },
+        "sgwiki_title": "Xilin station"
+      },
+      "before_sha256": "9efd4551093bb0563f069b120f45cc33cf1f7842cbac7b6998689b84809cf878",
+      "identity": "xilin",
+      "path": "config/stations.json",
+      "pointer": "/stations/183"
+    }
+  ],
+  "title": "Use provisional floor and platform records at Bedok South, Sungei Bedok and Xilin"
+}

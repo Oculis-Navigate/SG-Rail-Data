@@ -1,0 +1,359 @@
+{
+  "authorization": "the actual platform can be refined once we get the data. just ignore the marked as construction since they will probably update soon or after 26 dec right\n\nyep treat as provisional",
+  "basis": "L1 denotes street level. For each departure use the next station and principal destination; short workings exist. The template shows terminal calls but no departures at DT37_B and TE31_A. This does not establish an alighting-only rule. No sign transcription: source_row and display strings refer to the ordered local provisional_layout, not a wiki layout.",
+  "collection": "20261218T060621Z-tel5-dtl3e",
+  "context": "The preceding question asked whether to proceed with the proposed layouts and timetable-based platform directions for the three stations as provisional estimates.",
+  "decision_date": "2026-12-18",
+  "effective_from": "2026-12-26",
+  "files_sha256": {
+    "audit/evidence/2026-12-18-opening-exits.json": "762584c0739483e2af954f745821edc98f90231e989950dd1fef3fcdc9ec9aca",
+    "runs/20261218-dhoby-all/timing-draft.json": "c1929515e23201ec7d5ca828a43d9ad60c30b289a98ccfdfa69084602d28fa94",
+    "runs/20261218-provisional-layout/20261218T072058Z-layout-trial/coordinate-diagnostic.json": "8d3bbb150ce6b9b484f5cef07b9244bb471a07d83e8b35dff0e1accf81f51493",
+    "runs/20261218-provisional-layout/20261218T072058Z-layout-trial/schedule-check.json": "456fc2d9c684f92a2d80094e778c2b1959aa0c08d694b4fc92f480ae18593d27",
+    "runs/20261218T060621Z-tel5-dtl3e/sources/lta-gtfs/active-stations.json": "66a759b99c0d853e11ca097dbe43588d57efad022d8e9c36f665d42a70506e1d",
+    "runs/20261218T060621Z-tel5-dtl3e/sources/sgwiki/snapshot.json": "3652d0a47ca28b71aec4e1fcf0bd9b153fdf18c50c847b50a4c52a5221469e13",
+    "runs/20261218T071030Z-dhoby-all/stage1/changes.json": "6ce56d05fb32a1312a66ce5b6bc38b06699f32052738571936d6ec7433bf1928",
+    "runs/20261218T071030Z-dhoby-all/stage1/reviews.json": "ea86616ab590a77eb8de312d44f3e40d0d636a0d9c35921feedb2eebb83a4b03",
+    "runs/20261218T072058Z-layout-trial/stage1/changes.json": "6ce56d05fb32a1312a66ce5b6bc38b06699f32052738571936d6ec7433bf1928",
+    "runs/20261218T072058Z-layout-trial/stage1/reviews.json": "2e157f7a992ff5ec8e3c79c40db6bf28703e5a885b1fe559537ba9dfbaf599de",
+    "runs/20261218T072058Z-layout-trial/stage1/stations.json": "1070edc1bd5380430cc7f68be61010934e4c07c0e66a0d11a25bf9bb8d4791d3"
+  },
+  "gtfs": {
+    "locator": "stops.txt platform_code and parent_station; 2026-12-26 calendar.txt and calendar_dates.txt, trips.txt service_id, stop_times.txt by trip_id in stop_sequence order. Full raw template, not evidence of a passenger trip before noon.",
+    "network_fingerprint": "rail-network-v1:a68af7b2f488390d14b303f913c1a542975aab0ed5082a711106a8e923e6bddd",
+    "sha256": "4597ddbe23e7c661df533f5c2c8974dc9c06ede1da0b1c1f9e07225c97bfdef0",
+    "source": "LTA Train Schedule",
+    "url": "https://datamall2.mytransport.sg/ltaodataservice/GTFSScheduleTrain"
+  },
+  "original_findings": {
+    "count": 3,
+    "finding_count": 9,
+    "group_count": 3,
+    "groups": [
+      {
+        "detail_reason": "operator_addition_requires_review",
+        "finding_count": 3,
+        "findings": [
+          {
+            "station_id": "bedok-south",
+            "station_name": "Bedok South"
+          },
+          {
+            "station_id": "sungei-bedok",
+            "station_name": "Sungei Bedok"
+          },
+          {
+            "station_id": "xilin",
+            "station_name": "Xilin"
+          }
+        ],
+        "id": "operator_addition_requires_review:operator_addition_requires_review",
+        "reason": "operator_addition_requires_review",
+        "severity": "WARNING",
+        "station_count": 3,
+        "station_ids": [
+          "bedok-south",
+          "sungei-bedok",
+          "xilin"
+        ],
+        "station_names": [
+          "Bedok South",
+          "Sungei Bedok",
+          "Xilin"
+        ]
+      },
+      {
+        "detail_reason": "no_platform_records",
+        "finding_count": 3,
+        "findings": [
+          {
+            "station_id": "bedok-south",
+            "station_name": "Bedok South"
+          },
+          {
+            "station_id": "sungei-bedok",
+            "station_name": "Sungei Bedok"
+          },
+          {
+            "station_id": "xilin",
+            "station_name": "Xilin"
+          }
+        ],
+        "id": "no_platform_records:no_platform_records",
+        "reason": "no_platform_records",
+        "severity": "WARNING",
+        "station_count": 3,
+        "station_ids": [
+          "bedok-south",
+          "sungei-bedok",
+          "xilin"
+        ],
+        "station_names": [
+          "Bedok South",
+          "Sungei Bedok",
+          "Xilin"
+        ]
+      },
+      {
+        "detail_reason": "no_concourse_record",
+        "finding_count": 3,
+        "findings": [
+          {
+            "station_id": "bedok-south",
+            "station_name": "Bedok South"
+          },
+          {
+            "station_id": "sungei-bedok",
+            "station_name": "Sungei Bedok"
+          },
+          {
+            "station_id": "xilin",
+            "station_name": "Xilin"
+          }
+        ],
+        "id": "no_concourse_record:no_concourse_record",
+        "reason": "no_concourse_record",
+        "severity": "WARNING",
+        "station_count": 3,
+        "station_ids": [
+          "bedok-south",
+          "sungei-bedok",
+          "xilin"
+        ],
+        "station_names": [
+          "Bedok South",
+          "Sungei Bedok",
+          "Xilin"
+        ]
+      }
+    ],
+    "kind": "stage1_reviews",
+    "schema_version": 1,
+    "status": "review_required"
+  },
+  "previous_run": "20261218T071030Z-dhoby-all",
+  "registry_after_sha256": "b1d357fb2607a9e86494ebe7a8950570dcfa9985e6a221fa99227cdd330d63a4",
+  "registry_before_sha256": "f0f6be18c9dcc9bed1a2e674028ed732a59cdbce46814b9cb6449a543a5da55f",
+  "renewal": "Recheck the station pages, source archive and eight IDs. Replace estimates on receipt of verified evidence. No construction geometry is covered.",
+  "retrieved": "2026-12-18",
+  "scheduled_stops": {
+    "DT36_A": {
+      "next_stop": {
+        "Expo": 222
+      },
+      "stop": {
+        "location_type": "0",
+        "parent_station": "DT36",
+        "platform_code": "A",
+        "stop_code": "DT36",
+        "stop_id": "DT36_A",
+        "stop_lat": "1.3287691",
+        "stop_lon": "103.9648834",
+        "stop_name": "Xilin"
+      },
+      "terminal_calls": 0,
+      "terminus": {
+        "Bukit Panjang": 222
+      }
+    },
+    "DT36_B": {
+      "next_stop": {
+        "Sungei Bedok": 225
+      },
+      "stop": {
+        "location_type": "0",
+        "parent_station": "DT36",
+        "platform_code": "B",
+        "stop_code": "DT36",
+        "stop_id": "DT36_B",
+        "stop_lat": "1.3287691",
+        "stop_lon": "103.9648834",
+        "stop_name": "Xilin"
+      },
+      "terminal_calls": 0,
+      "terminus": {
+        "Sungei Bedok": 225
+      }
+    },
+    "DT37_A": {
+      "next_stop": {
+        "Xilin": 222
+      },
+      "stop": {
+        "location_type": "0",
+        "parent_station": "DT37",
+        "platform_code": "A",
+        "stop_code": "DT37",
+        "stop_id": "DT37_A",
+        "stop_lat": "1.3209392",
+        "stop_lon": "103.9581124",
+        "stop_name": "Sungei Bedok"
+      },
+      "terminal_calls": 0,
+      "terminus": {
+        "Bukit Panjang": 222
+      }
+    },
+    "DT37_B": {
+      "next_stop": {},
+      "stop": {
+        "location_type": "0",
+        "parent_station": "DT37",
+        "platform_code": "B",
+        "stop_code": "DT37",
+        "stop_id": "DT37_B",
+        "stop_lat": "1.3209392",
+        "stop_lon": "103.9581124",
+        "stop_name": "Sungei Bedok"
+      },
+      "terminal_calls": 225,
+      "terminus": {}
+    },
+    "TE30_A": {
+      "next_stop": {
+        "Sungei Bedok": 255
+      },
+      "stop": {
+        "location_type": "0",
+        "parent_station": "TE30",
+        "platform_code": "A",
+        "stop_code": "TE30",
+        "stop_id": "TE30_A",
+        "stop_lat": "1.3168047",
+        "stop_lon": "103.949516",
+        "stop_name": "Bedok South"
+      },
+      "terminal_calls": 0,
+      "terminus": {
+        "Sungei Bedok": 255
+      }
+    },
+    "TE30_B": {
+      "next_stop": {
+        "Bayshore": 256
+      },
+      "stop": {
+        "location_type": "0",
+        "parent_station": "TE30",
+        "platform_code": "B",
+        "stop_code": "TE30",
+        "stop_id": "TE30_B",
+        "stop_lat": "1.3168047",
+        "stop_lon": "103.949516",
+        "stop_name": "Bedok South"
+      },
+      "terminal_calls": 0,
+      "terminus": {
+        "Caldecott": 1,
+        "Marine Terrace": 1,
+        "Orchard": 1,
+        "Outram Park": 1,
+        "Woodlands North": 251,
+        "Woodlands South": 1
+      }
+    },
+    "TE31_A": {
+      "next_stop": {},
+      "stop": {
+        "location_type": "0",
+        "parent_station": "DT37",
+        "platform_code": "C",
+        "stop_code": "TE31",
+        "stop_id": "TE31_A",
+        "stop_lat": "1.3201693",
+        "stop_lon": "103.9566578",
+        "stop_name": "Sungei Bedok"
+      },
+      "terminal_calls": 255,
+      "terminus": {}
+    },
+    "TE31_B": {
+      "next_stop": {
+        "Bedok South": 256
+      },
+      "stop": {
+        "location_type": "0",
+        "parent_station": "DT37",
+        "platform_code": "D",
+        "stop_code": "TE31",
+        "stop_id": "TE31_B",
+        "stop_lat": "1.3201693",
+        "stop_lon": "103.9566578",
+        "stop_name": "Sungei Bedok"
+      },
+      "terminal_calls": 0,
+      "terminus": {
+        "Caldecott": 1,
+        "Marine Terrace": 1,
+        "Orchard": 1,
+        "Outram Park": 1,
+        "Woodlands North": 251,
+        "Woodlands South": 1
+      }
+    }
+  },
+  "scope": "Provisional station integration only. Not verified signage, lift or fare-gate information, actual opening-day trip availability, approval of any comparison baseline, track use or publication.",
+  "sources": {
+    "bedok-south": {
+      "guide": {
+        "locator": "Levels L1, B1, B2 and platform diagram. The level table reverses A/B. Use scheduled trip order and the diagram, not the directions in the level table.",
+        "publisher": "Land Transport Guru",
+        "revision": "2026-12-14T11:40:15+08:00",
+        "sha256": "ea2dc1ccd4055763f77e1230f2892464abc2834d0f7b0475806df5b48bad63b3",
+        "url": "https://landtransportguru.net/bedok-south-station/"
+      },
+      "sgwiki": {
+        "finding": "No Layout table, exit table or embedded map.",
+        "page_id": 389,
+        "rendered_sha256": "fde3e6597f9e1e525cb01e414f1da64b8ec080fb0ba3a6a44cf40ff8479eefd3",
+        "response_sha256": "52fdddbfe8d9b411945a3e404cea90ccd40caf9d176749d47c8ac4cf2cb3a151",
+        "revision_id": 40679,
+        "revision_url": "https://sgwiki.miraheze.org/index.php?oldid=40679"
+      }
+    },
+    "sungei-bedok": {
+      "guide": {
+        "locator": "Level table L1, B1 concourse, B2 TEL C/D, B3 DTL A/B. Stacked platforms. No paid transfer path, boarding restriction or walk duration established.",
+        "publisher": "Land Transport Guru",
+        "revision": "2026-12-10T12:02:12+08:00",
+        "sha256": "b70b8a3c4d9465966b2f8e384f66d5a0b15ae0acc7d28ef168b367a48643284e",
+        "url": "https://landtransportguru.net/sungei-bedok-station/"
+      },
+      "sgwiki": {
+        "finding": "No Layout table, exit table or embedded map.",
+        "page_id": 324,
+        "rendered_sha256": "a893a2bd52807a2786dd404918cee4e013431ad456934b5a123f58098d11fac4",
+        "response_sha256": "466de1e92cecf3984bdd1e8c541acc919deb83c354028c23cf95cba64f70f791",
+        "revision_id": 40680,
+        "revision_url": "https://sgwiki.miraheze.org/index.php?oldid=40680"
+      }
+    },
+    "xilin": {
+      "floors": {
+        "locator": "Station statistics, Station layout: B1 subway, B2 concourse, B3 platform. An earlier architectural rendering reverses the timetable direction. No as-built floor plan inferred.",
+        "published": "2025-08-18",
+        "publisher": "Downtown Line Construction",
+        "sha256": "a0bc76f2759f4b2d9ec77a961193d7d28c3ea25341cd28ffa563bf096d7085e7",
+        "title": "DT36 Xilin T313",
+        "url": "https://downtown-line.blogspot.com/p/dt36-xilin-t313.html"
+      },
+      "guide": {
+        "locator": "Platform diagram A via Expo and B to Sungei Bedok. Floor estimates from the construction blog, not this guide.",
+        "publisher": "Land Transport Guru",
+        "revision": "2026-12-10T12:01:30+08:00",
+        "sha256": "9f74bebaae184cbb8bcc1048e2201b93c7860aa94a8c85324abb15142fd2e1b9",
+        "url": "https://landtransportguru.net/xilin-station/"
+      },
+      "sgwiki": {
+        "finding": "No Layout table, exit table or embedded map.",
+        "page_id": 330,
+        "rendered_sha256": "a05fa2d8bd645e51480363a9ddb9744306161983dc6f0e3c947483fb1779c537",
+        "response_sha256": "1aa7ec3feffdfa2a6be91c28339077c685d26f8a047d0361b414dc8b11401c16",
+        "revision_id": 40681,
+        "revision_url": "https://sgwiki.miraheze.org/index.php?oldid=40681"
+      }
+    }
+  },
+  "trial_result": "Three added identities still block comparison against D-056. No full pipeline completion. Separate checks of actual Stage 1 output resolved 625/625 pins and reproduced 72/72 modelled costs in Journey f852709. No release inputs changed by those checks.",
+  "trial_run": "20261218T072058Z-layout-trial"
+}

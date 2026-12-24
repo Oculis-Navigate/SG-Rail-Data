@@ -1,4 +1,5 @@
 import json
+from datetime import date
 from pathlib import Path
 from tempfile import TemporaryDirectory
 import unittest
@@ -19,8 +20,10 @@ class StationCatalogTests(unittest.TestCase):
             config.paths.station_catalog,
             expected_count=config.inventory.expected_station_count,
         )
-        self.assertEqual(len(catalog.stations), 184)
-        self.assertEqual(len({station.name for station in catalog.stations}), 184)
+        self.assertEqual(len(catalog.stations), 187)
+        self.assertEqual(len({station.name for station in catalog.stations}), 187)
+        self.assertEqual(len(catalog.for_service_date(date(2026, 12, 25)).stations), 184)
+        self.assertEqual(catalog.for_service_date(date(2026, 12, 26)), catalog)
         self.assertEqual(station_key("ADMIRALTY MRT STATION"), "ADMIRALTY")
         self.assertEqual(station_key("Admiralty station"), "ADMIRALTY")
 
@@ -57,7 +60,7 @@ class StationCatalogTests(unittest.TestCase):
             path = Path(temporary) / "stations.json"
             path.write_text(json.dumps(document), encoding="utf-8")
             with self.assertRaisesRegex(ContractError, "expected system-map display order"):
-                load_station_catalog(path, expected_count=184)
+                load_station_catalog(path, expected_count=config.inventory.expected_station_count)
 
     def test_catalog_rejects_unknown_station_code_prefix(self):
         config = load_default_config()
@@ -67,7 +70,7 @@ class StationCatalogTests(unittest.TestCase):
             path = Path(temporary) / "stations.json"
             path.write_text(json.dumps(document), encoding="utf-8")
             with self.assertRaisesRegex(ContractError, "unsupported station code prefix 'XX'"):
-                load_station_catalog(path, expected_count=184)
+                load_station_catalog(path, expected_count=config.inventory.expected_station_count)
 
     def test_unknown_station_field_fails_loudly(self):
         config = load_default_config()
@@ -77,7 +80,7 @@ class StationCatalogTests(unittest.TestCase):
             path = Path(temporary) / "stations.json"
             path.write_text(json.dumps(document), encoding="utf-8")
             with self.assertRaisesRegex(ContractError, r"extra=\['new_field'\]"):
-                load_station_catalog(path, expected_count=184)
+                load_station_catalog(path, expected_count=config.inventory.expected_station_count)
 
     def test_station_count_change_fails_loudly(self):
         config = load_default_config()

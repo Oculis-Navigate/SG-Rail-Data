@@ -1,0 +1,335 @@
+{
+  "comparison_sha256": "26a997e8a42812d4031fc435cbb113228ed85cd51b8adca8accd42fc96f1d1e1",
+  "effective_from": "2026-12-26",
+  "gtfs": {
+    "locator": "stops.txt: location_type=2, parent_station, stop_name and stop_id",
+    "network_fingerprint": "rail-network-v1:a68af7b2f488390d14b303f913c1a542975aab0ed5082a711106a8e923e6bddd",
+    "sha256": "4597ddbe23e7c661df533f5c2c8974dc9c06ede1da0b1c1f9e07225c97bfdef0",
+    "source": "LTA Train Schedule",
+    "url": "https://datamall2.mytransport.sg/ltaodataservice/GTFSScheduleTrain"
+  },
+  "instruction": "reviewed the 11 exits. lets integrate it now.",
+  "kind": "opening_exit_source_comparison",
+  "lta": {
+    "locator": "features (zero-based index), OBJECTID, STATION_NA and EXIT_CODE",
+    "sha256": "d40ce16fc6998669b5e94f1be11f6acabf4109df9246ca2be051bb4aae8c62fa",
+    "source": "LTA MRT Station Exit, GeoJSON",
+    "url": "https://data.gov.sg/datasets/d_b39d3a0871985372d7e1637193335da5/view"
+  },
+  "retrieved": "2026-12-18",
+  "review_map_sha256": "38bebc411e5f62b9589d25f786cbc49d6bd3b622cecd8071ff37e38d94e85c57",
+  "schema_version": 1,
+  "scope": "Integrate numbered exits, locations and points in the opening review. Not a baseline, service, accessibility, layout, geometry or publication sign-off.",
+  "stations": [
+    {
+      "guide": {
+        "locator": "Exits table: Exit, Location (not Nearby)",
+        "revision": "2026-12-14T11:40:15+08:00",
+        "sha256": "ea2dc1ccd4055763f77e1230f2892464abc2834d0f7b0475806df5b48bad63b3",
+        "url": "https://landtransportguru.net/bedok-south-station/"
+      },
+      "matches": [
+        {
+          "coordinates": [
+            103.94996609370985,
+            1.3179778069511978
+          ],
+          "exit_id": "MRT:1",
+          "gtfs": {
+            "parent_station": "TE30",
+            "stop_id": "TE30_E1",
+            "stop_lat": "1.3179778",
+            "stop_lon": "103.9499661",
+            "stop_name": "1"
+          },
+          "location": "Upper East Coast Road",
+          "lta_index": 573,
+          "lta_properties": {
+            "EXIT_CODE": "1",
+            "FMEL_UPD_D": "20261216144738",
+            "INC_CRC": "2C397C88081BB5AF",
+            "OBJECTID": 28344,
+            "STATION_NA": "TE30"
+          }
+        },
+        {
+          "coordinates": [
+            103.95007281187715,
+            1.3153922965183704
+          ],
+          "exit_id": "MRT:2",
+          "gtfs": {
+            "parent_station": "TE30",
+            "stop_id": "TE30_E2",
+            "stop_lat": "1.3153923",
+            "stop_lon": "103.9500728",
+            "stop_name": "2"
+          },
+          "location": "Bayshore Drive",
+          "lta_index": 574,
+          "lta_properties": {
+            "EXIT_CODE": "2",
+            "FMEL_UPD_D": "20261216144738",
+            "INC_CRC": "76C03F233BAC6BAA",
+            "OBJECTID": 28345,
+            "STATION_NA": "TE30"
+          }
+        },
+        {
+          "coordinates": [
+            103.9487189875054,
+            1.3149028047566889
+          ],
+          "exit_id": "MRT:3",
+          "gtfs": {
+            "parent_station": "TE30",
+            "stop_id": "TE30_E3",
+            "stop_lat": "1.3149028",
+            "stop_lon": "103.948719",
+            "stop_name": "3"
+          },
+          "location": "Bayshore Drive",
+          "lta_index": 575,
+          "lta_properties": {
+            "EXIT_CODE": "3",
+            "FMEL_UPD_D": "20261216144738",
+            "INC_CRC": "1AB4E6375240616C",
+            "OBJECTID": 28346,
+            "STATION_NA": "TE30"
+          }
+        },
+        {
+          "coordinates": [
+            103.94800309755725,
+            1.3170432586592955
+          ],
+          "exit_id": "MRT:4",
+          "gtfs": {
+            "parent_station": "TE30",
+            "stop_id": "TE30_E4",
+            "stop_lat": "1.3170433",
+            "stop_lon": "103.9480031",
+            "stop_name": "4"
+          },
+          "location": "Upper East Coast Road",
+          "lta_index": 576,
+          "lta_properties": {
+            "EXIT_CODE": "4",
+            "FMEL_UPD_D": "20261216144738",
+            "INC_CRC": "58536ED6B3DB2665",
+            "OBJECTID": 28347,
+            "STATION_NA": "TE30"
+          }
+        },
+        {
+          "coordinates": [
+            103.94765513291686,
+            1.317465266737584
+          ],
+          "exit_id": "MRT:5",
+          "gtfs": {
+            "parent_station": "TE30",
+            "stop_id": "TE30_E5",
+            "stop_lat": "1.3174653",
+            "stop_lon": "103.9476551",
+            "stop_name": "5"
+          },
+          "location": "Upper East Coast Road / Bedok South Rd",
+          "lta_index": 577,
+          "lta_properties": {
+            "EXIT_CODE": "5",
+            "FMEL_UPD_D": "20261216144738",
+            "INC_CRC": "6003EC704DAF8918",
+            "OBJECTID": 28348,
+            "STATION_NA": "TE30"
+          }
+        }
+      ],
+      "sgwiki": {
+        "finding": "No Layout table, exit table or embedded map.",
+        "page_id": 389,
+        "rendered_sha256": "fde3e6597f9e1e525cb01e414f1da64b8ec080fb0ba3a6a44cf40ff8479eefd3",
+        "response_sha256": "52fdddbfe8d9b411945a3e404cea90ccd40caf9d176749d47c8ac4cf2cb3a151",
+        "revision_id": 40679,
+        "revision_url": "https://sgwiki.miraheze.org/index.php?oldid=40679"
+      },
+      "station_id": "bedok-south"
+    },
+    {
+      "guide": {
+        "locator": "Exits table: Exit, Location (not Nearby)",
+        "revision": "2026-12-10T12:02:12+08:00",
+        "sha256": "b70b8a3c4d9465966b2f8e384f66d5a0b15ae0acc7d28ef168b367a48643284e",
+        "url": "https://landtransportguru.net/sungei-bedok-station/"
+      },
+      "matches": [
+        {
+          "coordinates": [
+            103.9556913231492,
+            1.319603817746391
+          ],
+          "exit_id": "MRT:1",
+          "gtfs": {
+            "parent_station": "DT37",
+            "stop_id": "DT37_E1",
+            "stop_lat": "1.3196038",
+            "stop_lon": "103.9556913",
+            "stop_name": "1"
+          },
+          "location": "Bedok Camp",
+          "lta_index": 580,
+          "lta_properties": {
+            "EXIT_CODE": "1",
+            "FMEL_UPD_D": "20261216144738",
+            "INC_CRC": "100D28A3BF87843C",
+            "OBJECTID": 28351,
+            "STATION_NA": "DT37 / TE31"
+          }
+        },
+        {
+          "coordinates": [
+            103.9554612495995,
+            1.320067645045257
+          ],
+          "exit_id": "MRT:2",
+          "gtfs": {
+            "parent_station": "DT37",
+            "stop_id": "DT37_E2",
+            "stop_lat": "1.3200676",
+            "stop_lon": "103.9554612",
+            "stop_name": "2"
+          },
+          "location": "Bedok Food Centre",
+          "lta_index": 579,
+          "lta_properties": {
+            "EXIT_CODE": "2",
+            "FMEL_UPD_D": "20261216144738",
+            "INC_CRC": "1DC5A707CDD7B1F0",
+            "OBJECTID": 28350,
+            "STATION_NA": "DT37 / TE31"
+          }
+        },
+        {
+          "coordinates": [
+            103.95810733693345,
+            1.3209739155904159
+          ],
+          "exit_id": "MRT:3",
+          "gtfs": {
+            "parent_station": "DT37",
+            "stop_id": "DT37_E3",
+            "stop_lat": "1.3209739",
+            "stop_lon": "103.9581073",
+            "stop_name": "3"
+          },
+          "location": "Laguna Golf Green",
+          "lta_index": 578,
+          "lta_properties": {
+            "EXIT_CODE": "3",
+            "FMEL_UPD_D": "20261216144738",
+            "INC_CRC": "BDD6DAE474F28B74",
+            "OBJECTID": 28349,
+            "STATION_NA": "DT37 / TE31"
+          }
+        }
+      ],
+      "sgwiki": {
+        "finding": "No Layout table, exit table or embedded map.",
+        "page_id": 324,
+        "rendered_sha256": "a893a2bd52807a2786dd404918cee4e013431ad456934b5a123f58098d11fac4",
+        "response_sha256": "466de1e92cecf3984bdd1e8c541acc919deb83c354028c23cf95cba64f70f791",
+        "revision_id": 40680,
+        "revision_url": "https://sgwiki.miraheze.org/index.php?oldid=40680"
+      },
+      "station_id": "sungei-bedok"
+    },
+    {
+      "guide": {
+        "locator": "Exits table: Exit, Location (not Nearby)",
+        "revision": "2026-12-10T12:01:30+08:00",
+        "sha256": "9f74bebaae184cbb8bcc1048e2201b93c7860aa94a8c85324abb15142fd2e1b9",
+        "url": "https://landtransportguru.net/xilin-station/"
+      },
+      "matches": [
+        {
+          "coordinates": [
+            103.96426728245802,
+            1.3288292687755707
+          ],
+          "exit_id": "MRT:1",
+          "gtfs": {
+            "parent_station": "DT36",
+            "stop_id": "DT36_E1",
+            "stop_lat": "1.3288293",
+            "stop_lon": "103.9642673",
+            "stop_name": "1"
+          },
+          "location": "Laguna Golf Green",
+          "lta_index": 581,
+          "lta_properties": {
+            "EXIT_CODE": "1",
+            "FMEL_UPD_D": "20261216144738",
+            "INC_CRC": "14B6D095CEBE9B8A",
+            "OBJECTID": 28352,
+            "STATION_NA": "DT36"
+          }
+        },
+        {
+          "coordinates": [
+            103.96444031376713,
+            1.3293510729181879
+          ],
+          "exit_id": "MRT:2",
+          "gtfs": {
+            "parent_station": "DT36",
+            "stop_id": "DT36_E2",
+            "stop_lat": "1.3293511",
+            "stop_lon": "103.9644403",
+            "stop_name": "2"
+          },
+          "location": "Changi South Avenue 3",
+          "lta_index": 582,
+          "lta_properties": {
+            "EXIT_CODE": "2",
+            "FMEL_UPD_D": "20261216144738",
+            "INC_CRC": "1512D0E205861978",
+            "OBJECTID": 28353,
+            "STATION_NA": "DT36"
+          }
+        },
+        {
+          "coordinates": [
+            103.96546233692385,
+            1.3287902999864534
+          ],
+          "exit_id": "MRT:3",
+          "gtfs": {
+            "parent_station": "DT36",
+            "stop_id": "DT36_E3",
+            "stop_lat": "1.3287903",
+            "stop_lon": "103.9654623",
+            "stop_name": "3"
+          },
+          "location": "Xilin Avenue",
+          "lta_index": 583,
+          "lta_properties": {
+            "EXIT_CODE": "3",
+            "FMEL_UPD_D": "20261216144738",
+            "INC_CRC": "802AFF2480AC58AC",
+            "OBJECTID": 28354,
+            "STATION_NA": "DT36"
+          }
+        }
+      ],
+      "sgwiki": {
+        "finding": "No Layout table, exit table or embedded map.",
+        "page_id": 330,
+        "rendered_sha256": "a05fa2d8bd645e51480363a9ddb9744306161983dc6f0e3c947483fb1779c537",
+        "response_sha256": "1aa7ec3feffdfa2a6be91c28339077c685d26f8a047d0361b414dc8b11401c16",
+        "revision_id": 40681,
+        "revision_url": "https://sgwiki.miraheze.org/index.php?oldid=40681"
+      },
+      "station_id": "xilin"
+    }
+  ]
+}

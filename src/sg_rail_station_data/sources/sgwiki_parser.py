@@ -694,7 +694,7 @@ def html_inventory(html, station, *, source=None):
             **({"bus_connections": bus, "layout": layout} if sgwiki else {})}
 
 
-def parse_response(raw, station, *, source=None):
+def parse_response(raw, station, *, source=None, opening_exits=None):
     data = loads(raw)
     # API errors and warnings deliberately cannot become an empty inventory.
     fields(data, {"parse"}, "Wiki API envelope (errors/warnings need review)")
@@ -710,6 +710,17 @@ def parse_response(raw, station, *, source=None):
         require(all(type(x) is str for x in redirect.values()), "Invalid wiki redirect types")
         validate_title(redirect["to"], station)
     validate_title(parsed["title"], station)
-    result = html_inventory(parsed["text"], station, source=source)
+    if opening_exits is not None:
+        # Only the exact reviewed stub may lack both tables. Never catch a
+        # format error on an updated page or attribute external rows to it.
+        digest = sha256(parsed["text"].encode()).hexdigest()
+        require(source == "sgwiki" and not redirects
+                and parsed["pageid"] == opening_exits["page_id"]
+                and parsed["revid"] == opening_exits["revision_id"]
+                and digest == opening_exits["rendered_sha256"],
+                f"{station['name']}: opening page changed; review layout and exits")
+        result = {"status": "unavailable", "rendered_sha256": digest}
+    else:
+        result = html_inventory(parsed["text"], station, source=source)
     result.update(title=parsed["title"], page_id=parsed["pageid"], revision_id=parsed["revid"], redirects=redirects)
     return result, parsed["text"]

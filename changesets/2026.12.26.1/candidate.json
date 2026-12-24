@@ -1,0 +1,34 @@
+{
+  "version": "2026.12.26.1",
+  "previous": "2026.12.17.1",
+  "base": "3f656424117c97585f6b4c25f6eba73c02dbff31",
+  "run_id": "20261218T075146Z-opening-approved",
+  "service_date": "2026-12-26",
+  "effective_from": "2026-12-26",
+  "ledger_head": "a23a28713b75e9b24578b4ff952b79e4ca6a90149c8e5190c859b88b53c33b60",
+  "collection_run": "20261218T060621Z-tel5-dtl3e",
+  "finding_runs": [
+    "20261218T060621Z-tel5-dtl3e",
+    "20261218T061210Z-opening-exits",
+    "20261218T065524Z-dhoby-guard-trial",
+    "20261218T071030Z-dhoby-all",
+    "20261218T072058Z-layout-trial",
+    "20261218T072355Z-opening-layouts",
+    "20261218T074239Z-heading-proposal",
+    "20261218T074302Z-heading-stage2-trial",
+    "20261218T075146Z-opening-approved"
+  ],
+  "findings_sha256": "6dcd4406ef5a8a33652dcc5ac08a18b2e5f100b69f549b1eb9f89ae410281fca",
+  "sources": {
+    "lta-gtfs/active-stations.json": "66a759b99c0d853e11ca097dbe43588d57efad022d8e9c36f665d42a70506e1d",
+    "lta-bus-stops/snapshot.json": "1c6d6cfa949618111ff4d8e0374d431526b81d95df826ecf0f15ca433ff08ea5",
+    "sgwiki/snapshot.json": "3652d0a47ca28b71aec4e1fcf0bd9b153fdf18c50c847b50a4c52a5221469e13",
+    "sgwiki-mapdata/snapshot.json": "81f3ca036930cc35277968d6f02ee41097e4c1e866ee68d445e52254a0536607"
+  },
+  "products": {
+    "stage1/stations.json": "8a05a97f57a566ed069b45337e8b7b189c6a4003425199e2503ca7e58aefa038",
+    "stage2/stations.json": "22f058fab48d7e3ac0fd1e4fc6a1924b38756aba3162b0037d650a94cb4752d3",
+    "stage2/exits.geojson": "29217aee3d0df8a6d9f70d35429111378ce88517ad69f5df73fd11e3b43c6f15",
+    "stage3/rail-lines.geojson": "78bbf47bbb0537fb19175cb1f467b6adf726c63e86bb2018b609206b21049510"
+  }
+}
