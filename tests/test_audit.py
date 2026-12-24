@@ -221,6 +221,16 @@ class InitialAuditTests(AuditFixture, unittest.TestCase):
             self.assertEqual(target["after"], replacement["before"])
             target = replacement
             expected_hash = opening["approved_targets"][did][path]
+        if path == 'config/stage3-release.json':
+            replacement, = json.loads((ROOT / 'audit/decisions/D-071.json').read_bytes())['targets']
+            self.assertEqual(target['after'], replacement['before'])
+            previous = (json.dumps(replacement['before'], ensure_ascii=False, indent=2) + '\n').encode()
+            self.assertEqual(sha256(previous).hexdigest(), expected_hash)
+            target = replacement
+            self.assertEqual(content_hash(target['after']), target['after_sha256'])
+            draft = json.loads((ROOT / 'reports/2026-12-24-D-071.draft.json').read_bytes())
+            approved = (json.dumps(draft['targets'][0]['after'], ensure_ascii=False, indent=2) + '\n').encode()
+            expected_hash = sha256(approved).hexdigest()
         self.assertEqual(json.loads(raw), target["after"])
         self.assertEqual(sha256(raw).hexdigest(), expected_hash)
 

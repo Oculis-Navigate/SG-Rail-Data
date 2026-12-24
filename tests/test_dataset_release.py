@@ -1,4 +1,5 @@
 import json
+import os
 import tempfile
 import unittest
 from contextlib import chdir
@@ -117,7 +118,10 @@ class DatasetReleaseTests(unittest.TestCase):
         self.assertIn("S-114 / D-052 → D-063:", notes)
 
     def test_review_and_gate(self):
-        with tempfile.TemporaryDirectory() as tmp, chdir(tmp):
+        # Git exports repository-local variables to hooks, including GIT_DIR
+        # in a linked worktree. Never init/add/commit in the invoking checkout.
+        isolated = {k: v for k, v in os.environ.items() if not k.startswith('GIT_')}
+        with tempfile.TemporaryDirectory() as tmp, chdir(tmp), patch.dict(os.environ, isolated, clear=True):
 
             def commit():
                 dataset.git("add", ".")
