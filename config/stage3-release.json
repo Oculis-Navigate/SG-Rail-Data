@@ -1,9 +1,30 @@
 {
-  "asset_sha256": "4846cb018cae742c88fd02beabd65fbd72e3a297cb4b13282d45eed46454dd43",
+  "asset_sha256": "78bbf47bbb0537fb19175cb1f467b6adf726c63e86bb2018b609206b21049510",
   "baseline_sha256": "33edd8a9374897db4d1d57fa006ec64741aea67120a502f7fef6487b5aeddc0c",
-  "decision_id": "D-063",
-  "inventory_sha256": "0fa6ac1a45d95936735c54efab2b0975f7bd1fe0127df0c9cc3b5935b88cae2d",
+  "decision_id": "D-071",
+  "inventory_sha256": "66a759b99c0d853e11ca097dbe43588d57efad022d8e9c36f665d42a70506e1d",
   "publication_allowed": true,
-  "scope": "Physical passenger track geometry only; no timetable or routing claims.",
-  "service_date": "2026-12-15"
+  "scope": "Physical passenger track geometry only; no timetable or routing claims. Partial track map: no physical lines for Expo–Xilin–Sungei Bedok or Bayshore–Bedok South–Sungei Bedok in either direction.",
+  "service_date": "2026-12-26",
+  "coverage": {
+    "kind": "partial",
+    "source_service_date": "2026-12-15",
+    "omitted_station_ids": [
+      "bedok-south",
+      "sungei-bedok",
+      "xilin"
+    ],
+    "unmapped_corridors_both_directions": {
+      "DTL": [
+        "expo",
+        "xilin",
+        "sungei-bedok"
+      ],
+      "TEL": [
+        "bayshore",
+        "bedok-south",
+        "sungei-bedok"
+      ]
+    }
+  }
 }

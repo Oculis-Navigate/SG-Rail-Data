@@ -8,6 +8,9 @@ from typing import Any
 
 from .contracts import ContractError, fail, require_fields
 from .landmarks import apply_reviews, validate_cell
+from .opening_exits import opening_contract, opening_inventory
+from .opening_layout import opening_layout
+from .platform_headings import apply_headings
 from .sources.lta_bus_stops import BusStop, select_required_bus_stops
 from .sources.lta_gtfs import match_catalog_stations
 from .sources.sgwiki_parser import rail_scopes
@@ -283,12 +286,13 @@ def _snapshot_records(snapshot: object, catalog: StationCatalog) -> list[dict[st
                 # Replay may predate approval in the current registry. Only
                 # permit promotion, never reversal or another identity change.
                 row["catalog_status"] == "operator_addition_requires_review"
-                and configured.catalog_status == "v1_baseline"
+                and configured.catalog_status in {"v1_baseline", "provisional_opening"}
             ))
             or row["sgwiki_title"] != configured.sgwiki_title
         ):
             fail(context, "station identity disagrees with the reviewed registry")
-        source = _validate_source(row["source"], configured.name)
+        source = (opening_inventory(configured, row["source"])
+                  if configured.opening_exits else _validate_source(row["source"], configured.name))
         records.append({**row, "codes": list(configured.codes),
                         "catalog_status": configured.catalog_status, "source": source})
     return records
@@ -336,11 +340,7 @@ def _resolver_input(records: list[dict[str, object]]) -> tuple[dict[str, object]
             "page_id": source["page_id"],
             "revision_id": source["revision_id"],
             "source_inventory_status": source["status"],
-            "source_inventory_evidence_kind": (
-                source["evidence_kind"]
-                if source["status"] == "partial"
-                else "sgwiki_exit_table"
-            ),
+            "source_inventory_evidence_kind": source.get("evidence_kind", "sgwiki_exit_table"),
             "exits": exits,
             "bus_links": [
                 {
@@ -544,7 +544,7 @@ def build_full_stage1(
     has_landmarks = bool(remaining_rules) or any(
         "landmark_cell" in entry for record in source_records for entry in record["source"]["entries"]
     )
-    for source_record in source_records:
+    for source_record, configured in zip(source_records, catalog.stations, strict=True):
         name = str(source_record["name"])
         codes = source_record["codes"]
         source = source_record["source"]
@@ -567,6 +567,17 @@ def build_full_stage1(
             }
             for item in identity["exits"]
         ]
+        opening = configured.opening_exits
+        if opening:
+            identity["contracts_applied"].append(opening_contract(
+                configured, gtfs_matches.get(name, []), gtfs_inventory
+            ))
+            locations = {row["label"]: row["location"] for row in opening["exits"]}
+            if {item["id"] for item in exits} != {f"MRT:{label}" for label in locations}:
+                fail(name, "opening exit identities differ from the LTA inventory")
+            for item in exits:
+                item["inventory_evidence"] = "lta_opening_exits"
+                item["destinations"] = [locations[item["label"]]]
         entries_by_exit = {}
         for entry_index, entry in enumerate(source["entries"]):
             _validate_entry(entry, f"{name}.source.entries[{entry_index}]")
@@ -693,7 +704,12 @@ def build_full_stage1(
                 "lta": lta.as_source_dict(),
             })
 
-        layout = normalize_layout(source["layout"], station=name, codes=codes)
+        if configured.catalog_status == "provisional_opening":
+            # opening_contract already validated the single active parent and exact page.
+            layout, layout_contract = opening_layout(configured, gtfs_matches[name][0], gtfs_inventory)
+            identity["contracts_applied"].append(layout_contract)
+        else:
+            layout = normalize_layout(source["layout"], station=name, codes=codes, exit_only=bool(opening))
         reviews: list[dict[str, object]] = []
         inventory_overridden = identity["exit_inventory_status"] == "complete_reviewed_override"
         scope_contract_applied = any(
@@ -706,7 +722,7 @@ def build_full_stage1(
                 "reason": "partial_exit_inventory",
                 "evidence_kind": source["evidence_kind"],
             })
-        if source_record["catalog_status"] != "v1_baseline" and not inventory_overridden:
+        if source_record["catalog_status"] not in {"v1_baseline", "provisional_opening"} and not inventory_overridden:
             reviews.append({
                 "severity": "WARNING",
                 "reason": "operator_addition_requires_review",
@@ -793,6 +809,7 @@ def build_full_stage1(
             "reviews": reviews,
         })
 
+    apply_headings(stations, gtfs_inventory, decisions.platform_heading_reviews)
     for kind, unused in (("lift_access_reviews", lift_rules), ("destination_reviews", destination_rules)):
         if unused:
             fail(kind, f"reviewed exits missing: {sorted(unused)}")

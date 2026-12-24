@@ -1,0 +1,81 @@
+{
+  "change_type": "geometry_publication_approval",
+  "evidence": [
+    {
+      "description": "Exact previously released asset and baseline",
+      "path": "audit/evidence/2026-12-17-stage3-release.json",
+      "sha256": "4a430b645ebff4f0db84a81d21aa795e243e63127a02d5e7840297ae7fc29516"
+    },
+    {
+      "description": "Opening inventory and original findings",
+      "path": "audit/evidence/2026-12-18-opening-comparison.json",
+      "sha256": "5f8f282b35910c2d51de2787a7db028aa9ea74bd1f2005cb2ce071f35444be3f"
+    },
+    {
+      "description": "Partial map scope, source checks, limitations and diagnostic routing results",
+      "path": "reports/2026-12-24-partial-track-evidence.md",
+      "sha256": "34bc2db6fef63921caaf209eeccd6ba046f5b1774fe514b7e142fd42f7cf9444"
+    }
+  ],
+  "id": "D-071",
+  "kind": "audit_decision",
+  "limitations": [
+    "Omit all eight directed segments on the two extensions. No construction ways or comparison features. No live alignment tracking on affected rides.",
+    "Do not infer operating status, first trains, interchange timings or step-free access. Confirm opening before separate protected promotion."
+  ],
+  "reason": "Separate verified station and timetable coverage from physical line drawing. This proposed replacement of D-063 is limited to the exact inventory and partial GeoJSON below. It does not authorize promotion or Journey publication.",
+  "schema_version": 2,
+  "source_revisions": [
+    "D-062 physical baseline for 15 December 2026, OSM snapshot 2026-12-15T21:21:14Z. No added ways.",
+    "LTA GTFS 2026-12-26, retained 18 December station replay 20261218T075146Z-opening-approved."
+  ],
+  "targets": [
+    {
+      "after": {
+        "asset_sha256": "78bbf47bbb0537fb19175cb1f467b6adf726c63e86bb2018b609206b21049510",
+        "baseline_sha256": "33edd8a9374897db4d1d57fa006ec64741aea67120a502f7fef6487b5aeddc0c",
+        "coverage": {
+          "kind": "partial",
+          "omitted_station_ids": [
+            "bedok-south",
+            "sungei-bedok",
+            "xilin"
+          ],
+          "source_service_date": "2026-12-15",
+          "unmapped_corridors_both_directions": {
+            "DTL": [
+              "expo",
+              "xilin",
+              "sungei-bedok"
+            ],
+            "TEL": [
+              "bayshore",
+              "bedok-south",
+              "sungei-bedok"
+            ]
+          }
+        },
+        "decision_id": "D-071",
+        "inventory_sha256": "66a759b99c0d853e11ca097dbe43588d57efad022d8e9c36f665d42a70506e1d",
+        "publication_allowed": true,
+        "scope": "Physical passenger track geometry only; no timetable or routing claims. Partial track map: no physical lines for Expo–Xilin–Sungei Bedok or Bayshore–Bedok South–Sungei Bedok in either direction.",
+        "service_date": "2026-12-26"
+      },
+      "after_sha256": "c67edaebbaa00cfb3cb5f2aed105cc14b344379221a15c0434c2d798d3b3dd73",
+      "before": {
+        "asset_sha256": "4846cb018cae742c88fd02beabd65fbd72e3a297cb4b13282d45eed46454dd43",
+        "baseline_sha256": "33edd8a9374897db4d1d57fa006ec64741aea67120a502f7fef6487b5aeddc0c",
+        "decision_id": "D-063",
+        "inventory_sha256": "0fa6ac1a45d95936735c54efab2b0975f7bd1fe0127df0c9cc3b5935b88cae2d",
+        "publication_allowed": true,
+        "scope": "Physical passenger track geometry only; no timetable or routing claims.",
+        "service_date": "2026-12-15"
+      },
+      "before_sha256": "02a2fa75444d9ae125a9ded9666f73a5a51fe0cd45baf4d48bf53697c3d0cf29",
+      "identity": "Stage 3 physical geometry release manifest",
+      "path": "config/stage3-release.json",
+      "pointer": ""
+    }
+  ],
+  "title": "Limit the 26 December physical map to the existing 283 passenger ways"
+}

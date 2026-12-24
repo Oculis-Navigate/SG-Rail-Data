@@ -1,0 +1,372 @@
+{
+  "authorization": "carry on with sg wiki then. any other blockers before publish?",
+  "baseline": "D-061",
+  "collection": "20261218T060621Z-tel5-dtl3e",
+  "context": "The recommendation immediately before this instruction preferred the SgWiki F coordinate and provisionally the SgWiki G coordinate. It left E for separate review.",
+  "decision_date": "2026-12-18",
+  "diagnostics": {
+    "changes": [
+      {
+        "distance_metres": 45.064,
+        "exit_id": "MRT:F",
+        "from_coordinates": [
+          103.8458423177257,
+          1.299634891709077
+        ],
+        "reason": "coordinate_moved",
+        "review_threshold_metres": 25.0,
+        "severity": "WARNING",
+        "station_id": "dhoby-ghaut",
+        "to_coordinates": [
+          103.8456,
+          1.29931
+        ]
+      },
+      {
+        "distance_metres": 55.581,
+        "exit_id": "MRT:G",
+        "from_coordinates": [
+          103.845889867433,
+          1.299936384813703
+        ],
+        "reason": "coordinate_moved",
+        "review_threshold_metres": 25.0,
+        "severity": "WARNING",
+        "station_id": "dhoby-ghaut",
+        "to_coordinates": [
+          103.84571,
+          1.29947
+        ]
+      },
+      {
+        "current_revision_id": 42909,
+        "exit_id": "MRT:F",
+        "previous_revision_id": 42690,
+        "reason": "kartographer_source_page_revision_changed",
+        "severity": "WARNING",
+        "station_id": "dhoby-ghaut"
+      },
+      {
+        "current_revision_id": 42909,
+        "exit_id": "MRT:G",
+        "previous_revision_id": 42690,
+        "reason": "kartographer_source_page_revision_changed",
+        "severity": "WARNING",
+        "station_id": "dhoby-ghaut"
+      }
+    ],
+    "fallback_trial": "Removing F/G from the OneMap input in memory left both selections identical. Five guard errors remain. Unmodified source precedence also moves A–E. This trial does not authorize them.",
+    "original_guard_findings": [
+      {
+        "actual_page_id": 119,
+        "actual_revision_id": 42909,
+        "actual_station_codes": [
+          "NS24",
+          "NE6",
+          "CC1"
+        ],
+        "actual_station_name": "Dhoby Ghaut",
+        "candidate_id": "MRT:5",
+        "exit_id": "MRT:F",
+        "expected_page_id": 119,
+        "expected_revision_id": 42690,
+        "expected_station_codes": [
+          "NS24",
+          "NE6",
+          "CC1"
+        ],
+        "expected_station_name": "Dhoby Ghaut",
+        "original_exit_id": "MRT:F",
+        "reason": "trusted_onemap_source_guard_changed",
+        "severity": "ERROR",
+        "station_id": "dhoby-ghaut"
+      },
+      {
+        "actual_page_id": 119,
+        "actual_revision_id": 42909,
+        "actual_station_codes": [
+          "NS24",
+          "NE6",
+          "CC1"
+        ],
+        "actual_station_name": "Dhoby Ghaut",
+        "candidate_id": "MRT:6",
+        "exit_id": "MRT:G",
+        "expected_page_id": 119,
+        "expected_revision_id": 42690,
+        "expected_station_codes": [
+          "NS24",
+          "NE6",
+          "CC1"
+        ],
+        "expected_station_name": "Dhoby Ghaut",
+        "original_exit_id": "MRT:G",
+        "reason": "trusted_onemap_source_guard_changed",
+        "severity": "ERROR",
+        "station_id": "dhoby-ghaut"
+      }
+    ],
+    "scope": "Diagnostic against D-056 identities and D-061 positions; only substitute trial Dhoby Ghaut source metadata. No opening run, no approved guard renewal.",
+    "stage1_result": "Isolated revision guard trial only. The same three findings match at 42909. Failed on three station additions; nine station/layout findings. No opening Stage 2 run.",
+    "stage1_trial": "20261218T065524Z-dhoby-guard-trial"
+  },
+  "lta": {
+    "F": {
+      "baseline_to_lta_m": 0.0,
+      "geojson": {
+        "geometry": {
+          "coordinates": [
+            103.84584231801777,
+            1.299634891911056
+          ],
+          "type": "Point"
+        },
+        "properties": {
+          "EXIT_CODE": "Exit F",
+          "FMEL_UPD_D": "20251202172807",
+          "INC_CRC": "3DC596781F39163C",
+          "OBJECTID": 28203,
+          "STATION_NA": "DHOBY GHAUT MRT STATION"
+        },
+        "type": "Feature"
+      },
+      "gtfs_coordinates": [
+        103.8458423,
+        1.299634892
+      ],
+      "gtfs_stop": "NS24_EF",
+      "sgwiki_to_lta_m": 45.064
+    },
+    "geojson_sha256": "d40ce16fc6998669b5e94f1be11f6acabf4109df9246ca2be051bb4aae8c62fa",
+    "gtfs_sha256": "4597ddbe23e7c661df533f5c2c8974dc9c06ede1da0b1c1f9e07225c97bfdef0",
+    "limitation": "LTA GeoJSON and GTFS stops.txt agree with the prior OneMap F position. Neither lists G.",
+    "url": "https://data.gov.sg/datasets/d_b39d3a0871985372d7e1637193335da5/view"
+  },
+  "observations": [
+    "The sign at 4:27 pairs F with The Atrium @ Orchard and G with Plaza Singapura. The corridor connects the mall end at G to the road-facing F. This supports the relative placement, not surveyed coordinates. Both map markers say The Atrium@Orchard; the marker descriptions are not the sign labels.",
+    "The new F point is about 1 metre from OSM entrance F. G is provisional: no equivalent G entrance node was identified in the local extract. SgWiki and OSM may share a source."
+  ],
+  "osm_entrances_for_comparison_only": {
+    "attribution": "© OpenStreetMap contributors, https://www.openstreetmap.org/copyright (ODbL 1.0)",
+    "nodes": [
+      {
+        "coordinates": [
+          103.8450774,
+          1.2995312
+        ],
+        "name": "Dhoby Ghaut (NSL/CCL/NEL) Exit E",
+        "node_id": 1839603990,
+        "ref": "E",
+        "timestamp": "2023-06-09T03:51:29Z",
+        "to_OneMap_m": 40.72,
+        "to_SgWiki_m": 5.87,
+        "version": 8
+      },
+      {
+        "coordinates": [
+          103.8467432,
+          1.2985137
+        ],
+        "name": "Dhoby Ghaut (NSL/CCL/NEL) Exit A",
+        "node_id": 2402426981,
+        "ref": "A",
+        "timestamp": "2023-06-07T06:39:44Z",
+        "to_OneMap_m": 7.93,
+        "to_SgWiki_m": 0.54,
+        "version": 7
+      },
+      {
+        "coordinates": [
+          103.8454837,
+          1.2989274
+        ],
+        "name": "Dhoby Ghaut (NSL/CCL/NEL) Exit B",
+        "node_id": 2402426982,
+        "ref": "B",
+        "timestamp": "2020-07-03T02:36:13Z",
+        "to_OneMap_m": 32.48,
+        "to_SgWiki_m": 0.92,
+        "version": 4
+      },
+      {
+        "coordinates": [
+          103.8450401,
+          1.3000226
+        ],
+        "name": "Dhoby Ghaut (NSL/CCL/NEL) Exit D",
+        "node_id": 3288605478,
+        "ref": "D",
+        "timestamp": "2023-06-09T03:51:29Z",
+        "to_OneMap_m": 10.28,
+        "to_SgWiki_m": 5.32,
+        "version": 5
+      },
+      {
+        "coordinates": [
+          103.8455988,
+          1.2993008
+        ],
+        "name": "Dhoby Ghaut (NSL/CCL/NEL) Exit F",
+        "node_id": 3288605479,
+        "ref": "F",
+        "timestamp": "2023-06-09T03:51:29Z",
+        "to_OneMap_m": 45.97,
+        "to_SgWiki_m": 1.03,
+        "version": 5
+      },
+      {
+        "coordinates": [
+          103.8448235,
+          1.2996005
+        ],
+        "name": "Dhoby Ghaut (NSL/CCL/NEL) Exit C",
+        "node_id": 6917722569,
+        "ref": "C",
+        "timestamp": "2023-06-09T03:51:29Z",
+        "to_OneMap_m": 10.0,
+        "to_SgWiki_m": 0.72,
+        "version": 3
+      }
+    ],
+    "retrieved": "2026-12-18T06:56:09.007380+00:00",
+    "sha256": "e6d43b7ca5d8b95e42a4ac012b6d52c8f3dc070a597c83a1cf00d6f1eadb62b3",
+    "url": "https://api.openstreetmap.org/api/0.6/map?bbox=103.84440,1.29810,103.84730,1.30050"
+  },
+  "physical_change_date": null,
+  "proposed_release_effective_from": "2026-12-26",
+  "retrieved": "2026-12-18",
+  "scope": "Select only the MRT:F and MRT:G positions for the opening draft. Not adoption of marker descriptions, a finding of physical relocation, or approval of the other five markers, changed source guards, baselines or publication.",
+  "sgwiki": {
+    "feature_index_basis": "zero-based",
+    "markers": [
+      {
+        "coordinates": [
+          103.8456,
+          1.29931
+        ],
+        "destination_verbatim": "The Atrium@Orchard",
+        "feature_index": 19,
+        "label": "F",
+        "title": "[Exit-F]Exit F"
+      },
+      {
+        "coordinates": [
+          103.84571,
+          1.29947
+        ],
+        "destination_verbatim": "The Atrium@Orchard",
+        "feature_index": 20,
+        "label": "G",
+        "title": "[Exit-G]Exit G"
+      }
+    ],
+    "overlay": "_da951178478a15bcd3696a14ab55e376a7f8440f",
+    "page_id": 119,
+    "publisher": "SgWiki",
+    "response_sha256": "95459f0bd5d700a5b4d3874af90d36d995763e3cd3652da7fcec7cf71e425b21",
+    "revision_id": 42909,
+    "revisions": [
+      "https://sgwiki.miraheze.org/index.php?oldid=42690",
+      "https://sgwiki.miraheze.org/index.php?oldid=42909"
+    ],
+    "title": "Dhoby Ghaut station",
+    "url": "https://sgwiki.miraheze.org/w/api.php?action=query&prop=mapdata&revids=42909&mpdgroups=_da951178478a15bcd3696a14ab55e376a7f8440f&mpdparser=legacy&format=json&formatversion=2"
+  },
+  "sha256": {
+    "config/stage2-approved-baseline.json": "12c8ae43ba3550ff05f542e086fd994b997a66a127fdf6e1ad763c17aa82c5be",
+    "config/stage2-trusted-onemap-baseline.geojson": "384871a9b46498349606f4f24434e53ebf182f7fc0dfd3b6e7b5caec15eb7a05",
+    "runs/20261218-opening-dhoby-fg/isolated-before.json": "3c8d1cf3f51cd7a93d3ca754673fe330e8b967b6cbef8aa30523c9fc2fdeea4a",
+    "runs/20261218-opening-dhoby-fg/isolated-fg-only.json": "4142403de7b526e87d3a563d8dd541d3f3f9f34270a413b24d83088e126d91e3",
+    "runs/20261218-opening-exit-diagnostic/dhoby-fg/evidence.json": "c991aca0f90466dce21d006079a3e41b39a622254aa59099fe7fcc2eef6f0f70",
+    "runs/20261218-opening-exit-diagnostic/dhoby-ghaut.json": "021d1828aadc74f24d980292d11d04485d928aeb9d52ffc0a0fdf78e161e8111",
+    "runs/20261218T060621Z-tel5-dtl3e/manifest.json": "4fb7c41a1913e38d3d09a6757e9162d9d07016451170592d090e8190dfc7e44e",
+    "runs/20261218T060621Z-tel5-dtl3e/sources/sgwiki-mapdata/snapshot.json": "81f3ca036930cc35277968d6f02ee41097e4c1e866ee68d445e52254a0536607",
+    "runs/20261218T065524Z-dhoby-guard-trial/stage1/changes.json": "6ce56d05fb32a1312a66ce5b6bc38b06699f32052738571936d6ec7433bf1928",
+    "runs/20261218T065524Z-dhoby-guard-trial/stage1/reviews.json": "ea86616ab590a77eb8de312d44f3e40d0d636a0d9c35921feedb2eebb83a4b03"
+  },
+  "station_id": "dhoby-ghaut",
+  "walkthrough": {
+    "method": "Straight-line distances to the OSM F node (haversine) and a mapped Orchard Rd road line (nearest segment, local projection with 111166 and 111195 metres per degree). Not walking distances, curb distances or surveyed door locations. OSM and SgWiki may share sources.",
+    "points": [
+      {
+        "coordinates": [
+          103.8458423177257,
+          1.299634891709077
+        ],
+        "distance_to_OSM_F_node_3288605479_m": 46.0,
+        "distance_to_OSM_Orchard_Road_way_778776457_m": 58.6,
+        "exit_id": "MRT:F",
+        "pin": "current"
+      },
+      {
+        "coordinates": [
+          103.8456,
+          1.29931
+        ],
+        "distance_to_OSM_F_node_3288605479_m": 1.0,
+        "distance_to_OSM_Orchard_Road_way_778776457_m": 16.0,
+        "exit_id": "MRT:F",
+        "pin": "sgwiki_42909"
+      },
+      {
+        "coordinates": [
+          103.845889867433,
+          1.299936384813703
+        ],
+        "distance_to_OSM_F_node_3288605479_m": 77.7,
+        "distance_to_OSM_Orchard_Road_way_778776457_m": 92.1,
+        "exit_id": "MRT:G",
+        "pin": "current"
+      },
+      {
+        "coordinates": [
+          103.84571,
+          1.29947
+        ],
+        "distance_to_OSM_F_node_3288605479_m": 22.5,
+        "distance_to_OSM_Orchard_Road_way_778776457_m": 36.7,
+        "exit_id": "MRT:G",
+        "pin": "sgwiki_42909"
+      }
+    ],
+    "sha256": {
+      "osm-local.xml": "338f60e664acf610556e460ab8936dc7b500b5c5434c93ce782a5e8a9b983dfd",
+      "sbs-station": "8c8cc3248494b487cb2be286ae006c064dd354bac9f77aba2245926696d38939",
+      "smrt-exits.html": "befbb89cfa5df2db80b2683439b57f166bf8d5a8548090d7536f6d4adeb3885f",
+      "smrt-map.jpg": "7109bfa9f57462bfea3c0be882654b35da08589b34ba11e3ffedf29b48958d47",
+      "v-tckvy3FX_mw-267.jpg": "26d132d9ea45dcb5a764558645c635bedd92455583f8dca13b05678a6dadda47",
+      "v-tckvy3FX_mw-316.jpg": "089873d1f60fe605db4bf0ee996a5268ea7736ac3144031344434d173910ee4f",
+      "v-tckvy3FX_mw-337.jpg": "f6b3baf5f535ca7e17c5459f777df129e8966965b2b4e378e9e1bf292c21c9e0",
+      "v-tckvy3FX_mw-355.jpg": "58452397184e58ba23b776ae0eb93b81f2ad65ad0cb3698d10eba265588aca8e"
+    },
+    "sources": {
+      "map": "https://connect-cdn.smrt.wwprojects.com/autoupdate/images/locality/Dhoby%20Ghaut.jpg",
+      "osm": "https://api.openstreetmap.org/api/0.6/map?bbox=103.84480,1.29880,103.84645,1.30025",
+      "osm_credit": "© OpenStreetMap contributors, ODbL, https://www.openstreetmap.org/copyright",
+      "osm_exit_F": {
+        "node": 3288605479,
+        "timestamp": "2023-06-09T03:51:29Z",
+        "version": 5
+      },
+      "osm_road": {
+        "timestamp": "2026-07-04T06:45:27Z",
+        "version": "7",
+        "way": 778776457
+      },
+      "sbs": "https://www.sbstransit.com.sg/Service/TrainInformation?TrainLine=NEL&Station=DBG",
+      "smrt": "https://journey.smrt.com.sg/journey/station_info/dhoby-ghaut/exits/",
+      "video_1": {
+        "channel": "Yes Site by ahhookpin",
+        "filmed": "August 2026 per description",
+        "frames_seconds": {
+          "267–269": "Plaza Singapura G; The Atrium @ Orchard F. Both arrows up-right.",
+          "296–316": "Mall-side doorway marked G.",
+          "322–341": "Walk along same hall out to road frontage.",
+          "355": "Camera facing back at doorway F from outside."
+        },
+        "published": "2026-11-20",
+        "url": "https://www.youtube.com/watch?v=tckvy3FX_mw"
+      }
+    }
+  }
+}

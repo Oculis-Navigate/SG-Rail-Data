@@ -1,6 +1,6 @@
 {
   "gtfs": {
-    "active_station_record_count": 186,
+    "active_station_record_count": 189,
     "feed_info": {
       "end_date": "2026-12-31",
       "language": "en",
@@ -9,9 +9,9 @@
       "start_date": "2025-01-01",
       "version": "0.1"
     },
-    "network_fingerprint": "rail-network-v1:db607f634ad5447175c4dd1d216db2c71e54bf7d80191868e23e5ece3e3b98b2",
-    "service_date": "2026-12-15",
-    "source_zip_sha256": "59357f69cad7fe56a1fb9fbd78f7741d4011e357430713442cc776db6505513c"
+    "network_fingerprint": "rail-network-v1:a68af7b2f488390d14b303f913c1a542975aab0ed5082a711106a8e923e6bddd",
+    "service_date": "2026-12-26",
+    "source_zip_sha256": "4597ddbe23e7c661df533f5c2c8974dc9c06ede1da0b1c1f9e07225c97bfdef0"
   },
   "kind": "sg_rail_station_data_stage_1",
   "normalizations": [
@@ -29,7 +29,7 @@
   "publication_allowed": true,
   "reviewed_decisions": {
     "path": "stage1-reviewed-decisions.json",
-    "sha256": "e35e7309c5315b39e55deac4b30acf01bff211c7c1e1bc5e784d3d0f8c7f71d6"
+    "sha256": "9b66e62579f316e5e8c44b2616e0c394e2aa226e3aeb0c2e7da406abcb4f1452"
   },
   "schema_version": 1,
   "stations": [
@@ -279,11 +279,9 @@
           "name": "Admiralty",
           "route_ids": [
             "NSL_NS16_NS1",
-            "NSL_NS17_NS1",
             "NSL_NS1_NS16",
             "NSL_NS1_NS19",
             "NSL_NS1_NS28",
-            "NSL_NS21_NS1",
             "NSL_NS27_NS1",
             "NSL_NS28_NS1",
             "NSL_NS28_NS7",
@@ -577,9 +575,7 @@
             "EWL_EW1_EW33",
             "EWL_EW23_EW1",
             "EWL_EW29_EW1",
-            "EWL_EW33_EW1",
-            "EWL_EW4_EW29",
-            "EWL_EW4_EW33"
+            "EWL_EW33_EW1"
           ],
           "route_names": [
             "EW"
@@ -982,12 +978,9 @@
             "NSL_NS13_NS28",
             "NSL_NS16_NS1",
             "NSL_NS16_NS13",
-            "NSL_NS16_NS28",
-            "NSL_NS17_NS1",
             "NSL_NS1_NS16",
             "NSL_NS1_NS19",
             "NSL_NS1_NS28",
-            "NSL_NS21_NS1",
             "NSL_NS27_NS1",
             "NSL_NS28_NS1",
             "NSL_NS28_NS13",
@@ -1820,13 +1813,15 @@
           "match_method": "station_code",
           "name": "Bartley",
           "route_ids": [
-            "CCL_CC11_CC32",
-            "CCL_CC12_CC26",
             "CCL_CC12_CC32",
+            "CCL_CC12_CC33",
             "CCL_CC17_CC32",
-            "CCL_CC1_CC29",
-            "CCL_CC1_CC32",
+            "CCL_CC17_CC33",
+            "CCL_CC1_CC17",
+            "CCL_CC1_CC23",
+            "CCL_CC23_CC33",
             "CCL_CC26_CC32",
+            "CCL_CC26_CC33",
             "CCL_CC29_CC32",
             "CCL_CC32_CC32",
             "CCL_CC32_CC33",
@@ -1834,13 +1829,12 @@
             "CCL_CC4_CC17",
             "CCL_CC4_CC23",
             "CCL_CC4_CC26",
-            "CCL_CC4_CC29",
-            "CCL_CC4_CC32",
+            "CCL_CC4_CC33",
             "CCL_CC4_CC4",
+            "CCL_CC4_CC6",
             "CCL_CC4_CC7",
-            "CCL_CC4_CC9",
-            "CCL_CC6_CC9",
             "CCL_CC7_CC32",
+            "CCL_CC9_CC17",
             "CCL_CC9_CC32"
           ],
           "route_names": [
@@ -2254,8 +2248,12 @@
           "name": "Bayfront",
           "route_ids": [
             "CCL_CC11_CC32",
+            "CCL_CC11_CC33",
             "CCL_CC17_CC32",
+            "CCL_CC17_CC33",
+            "CCL_CC23_CC33",
             "CCL_CC26_CC32",
+            "CCL_CC26_CC33",
             "CCL_CC29_CC32",
             "CCL_CC32_CC32",
             "CCL_CC32_CC33",
@@ -2263,10 +2261,9 @@
             "CCL_CC4_CC24",
             "CCL_CC4_CC31",
             "CCL_CC4_CC4",
+            "CCL_CC4_CC6",
             "CCL_CC4_CC7",
-            "CCL_CC4_CC9",
-            "CCL_CC6_CC9",
-            "DTL_DT1_DT35"
+            "DTL_DT1_DT37"
           ],
           "route_names": [
             "CC",
@@ -2316,12 +2313,16 @@
             "B1"
           ],
           "concourse_match_basis": "sole_concourse_record",
-          "heading_verbatim": "A Platform ➔ DT35 Expo",
+          "gtfs_stop_id": "DT16_B",
+          "heading_source": "platform_heading_reviews",
+          "heading_verbatim": "Provisional: Towards DT37 Sungei Bedok",
           "label": "A",
           "level": "B2",
           "line_keys": [],
           "line_or_area": "Upper Platform",
           "line_or_area_source": "caption",
+          "provisional": true,
+          "sgwiki_heading_verbatim": "A Platform ➔ DT35 Expo",
           "source_group_label": null,
           "source_row": 3
         },
@@ -2678,16 +2679,17 @@
           "match_method": "station_code",
           "name": "Bayshore",
           "route_ids": [
-            "TEL_TE14_TE29",
-            "TEL_TE17_TE29",
-            "TEL_TE1_TE29",
-            "TEL_TE22_TE29",
-            "TEL_TE27_TE29",
-            "TEL_TE3_TE29",
-            "TEL_TE9_TE29"
+            "TEL_TE14_TE31",
+            "TEL_TE17_TE31",
+            "TEL_TE1_TE31",
+            "TEL_TE22_TE31",
+            "TEL_TE26_TE31",
+            "TEL_TE27_TE31",
+            "TEL_TE3_TE31",
+            "TEL_TE9_TE31"
           ],
           "route_names": [
-            "TE"
+            "TEL"
           ],
           "stop_code": "TE29",
           "stop_id": "TE29"
@@ -2728,7 +2730,9 @@
             "B1"
           ],
           "concourse_match_basis": "line_token",
-          "heading_verbatim": "A Platform Alighting only No train service at this platform",
+          "gtfs_stop_id": "TE29_A",
+          "heading_source": "platform_heading_reviews",
+          "heading_verbatim": "Provisional: Towards TE31 Sungei Bedok via Bedok South",
           "label": "A",
           "level": "B2",
           "line_keys": [
@@ -2736,6 +2740,8 @@
           ],
           "line_or_area": "TEL Platform",
           "line_or_area_source": "caption",
+          "provisional": true,
+          "sgwiki_heading_verbatim": "A Platform Alighting only No train service at this platform",
           "source_group_label": null,
           "source_row": 3
         },
@@ -3102,7 +3108,7 @@
           "route_ids": [
             "DTL_DT1_DT11",
             "DTL_DT1_DT14",
-            "DTL_DT1_DT35"
+            "DTL_DT1_DT37"
           ],
           "route_names": [
             "DT"
@@ -3178,7 +3184,9 @@
             "B1"
           ],
           "concourse_match_basis": "line_token",
-          "heading_verbatim": "B Platform ➔ DT35 Expo",
+          "gtfs_stop_id": "DT5_B",
+          "heading_source": "platform_heading_reviews",
+          "heading_verbatim": "Provisional: Towards DT37 Sungei Bedok",
           "label": "B",
           "level": "B2",
           "line_keys": [
@@ -3186,6 +3194,8 @@
           ],
           "line_or_area": "DTL Platform",
           "line_or_area_source": "caption",
+          "provisional": true,
+          "sgwiki_heading_verbatim": "B Platform ➔ DT35 Expo",
           "source_group_label": null,
           "source_row": 3
         }
@@ -3429,9 +3439,7 @@
             "EWL_EW1_EW33",
             "EWL_EW23_EW1",
             "EWL_EW29_EW1",
-            "EWL_EW33_EW1",
-            "EWL_EW4_EW29",
-            "EWL_EW4_EW33"
+            "EWL_EW33_EW1"
           ],
           "route_names": [
             "EW"
@@ -3767,8 +3775,8 @@
           "match_method": "station_code",
           "name": "Bedok North",
           "route_ids": [
-            "DTL_DT19_DT35",
-            "DTL_DT1_DT35"
+            "DTL_DT19_DT37",
+            "DTL_DT1_DT37"
           ],
           "route_names": [
             "DT"
@@ -3844,7 +3852,9 @@
             "B2"
           ],
           "concourse_match_basis": "line_token",
-          "heading_verbatim": "B Platform ➔ DT35 Expo",
+          "gtfs_stop_id": "DT29_B",
+          "heading_source": "platform_heading_reviews",
+          "heading_verbatim": "Provisional: Towards DT37 Sungei Bedok",
           "label": "B",
           "level": "B4",
           "line_keys": [
@@ -3852,6 +3862,8 @@
           ],
           "line_or_area": "DTL Platform",
           "line_or_area_source": "caption",
+          "provisional": true,
+          "sgwiki_heading_verbatim": "B Platform ➔ DT35 Expo",
           "source_group_label": null,
           "source_row": 5
         }
@@ -4041,8 +4053,8 @@
           "match_method": "station_code",
           "name": "Bedok Reservoir",
           "route_ids": [
-            "DTL_DT19_DT35",
-            "DTL_DT1_DT35"
+            "DTL_DT19_DT37",
+            "DTL_DT1_DT37"
           ],
           "route_names": [
             "DT"
@@ -4113,7 +4125,9 @@
             "B2"
           ],
           "concourse_match_basis": "line_token",
-          "heading_verbatim": "B Platform ➔ DT35 Expo",
+          "gtfs_stop_id": "DT30_B",
+          "heading_source": "platform_heading_reviews",
+          "heading_verbatim": "Provisional: Towards DT37 Sungei Bedok",
           "label": "B",
           "level": "B3",
           "line_keys": [
@@ -4121,6 +4135,8 @@
           ],
           "line_or_area": "DTL Platform",
           "line_or_area_source": "caption",
+          "provisional": true,
+          "sgwiki_heading_verbatim": "B Platform ➔ DT35 Expo",
           "source_group_label": null,
           "source_row": 4
         }
@@ -4136,6 +4152,333 @@
         "revision_url": "https://sgwiki.miraheze.org/index.php?oldid=36773",
         "title": "Bedok Reservoir station",
         "url": "https://sgwiki.miraheze.org/wiki/Bedok_Reservoir_station"
+      },
+      "station_connections": []
+    },
+    {
+      "areas": [
+        {
+          "area_verbatim": "Street Level (provisional)",
+          "kinds": [
+            "street_level"
+          ],
+          "level": "L1",
+          "provisional": true,
+          "source_row": 1
+        },
+        {
+          "area_verbatim": "Concourse (provisional)",
+          "kinds": [
+            "concourse"
+          ],
+          "level": "B1",
+          "provisional": true,
+          "source_row": 2
+        },
+        {
+          "area_verbatim": "TEL platforms (provisional)",
+          "kinds": [
+            "other"
+          ],
+          "level": "B2",
+          "provisional": true,
+          "source_row": 3
+        }
+      ],
+      "bus_links": [],
+      "catalog_status": "provisional_opening",
+      "codes": [
+        "TE30"
+      ],
+      "excluded_bus_links": [],
+      "exit_inventory_status": "complete",
+      "exits": [
+        {
+          "accessibility": {
+            "evidence": [],
+            "status": "not_classified",
+            "uninterpreted_source_icon": false
+          },
+          "alternative_exits": [],
+          "bus_stop_codes": [],
+          "destinations": [
+            "Upper East Coast Road"
+          ],
+          "id": "MRT:1",
+          "inventory_evidence": "lta_opening_exits",
+          "label": "1",
+          "nearby_landmarks": [],
+          "operating_hours": [],
+          "operating_status": "not_stated",
+          "scopes": [
+            "MRT"
+          ],
+          "source_rows": [],
+          "status_notes": []
+        },
+        {
+          "accessibility": {
+            "evidence": [],
+            "status": "not_classified",
+            "uninterpreted_source_icon": false
+          },
+          "alternative_exits": [],
+          "bus_stop_codes": [],
+          "destinations": [
+            "Bayshore Drive"
+          ],
+          "id": "MRT:2",
+          "inventory_evidence": "lta_opening_exits",
+          "label": "2",
+          "nearby_landmarks": [],
+          "operating_hours": [],
+          "operating_status": "not_stated",
+          "scopes": [
+            "MRT"
+          ],
+          "source_rows": [],
+          "status_notes": []
+        },
+        {
+          "accessibility": {
+            "evidence": [],
+            "status": "not_classified",
+            "uninterpreted_source_icon": false
+          },
+          "alternative_exits": [],
+          "bus_stop_codes": [],
+          "destinations": [
+            "Bayshore Drive"
+          ],
+          "id": "MRT:3",
+          "inventory_evidence": "lta_opening_exits",
+          "label": "3",
+          "nearby_landmarks": [],
+          "operating_hours": [],
+          "operating_status": "not_stated",
+          "scopes": [
+            "MRT"
+          ],
+          "source_rows": [],
+          "status_notes": []
+        },
+        {
+          "accessibility": {
+            "evidence": [],
+            "status": "not_classified",
+            "uninterpreted_source_icon": false
+          },
+          "alternative_exits": [],
+          "bus_stop_codes": [],
+          "destinations": [
+            "Upper East Coast Road"
+          ],
+          "id": "MRT:4",
+          "inventory_evidence": "lta_opening_exits",
+          "label": "4",
+          "nearby_landmarks": [],
+          "operating_hours": [],
+          "operating_status": "not_stated",
+          "scopes": [
+            "MRT"
+          ],
+          "source_rows": [],
+          "status_notes": []
+        },
+        {
+          "accessibility": {
+            "evidence": [],
+            "status": "not_classified",
+            "uninterpreted_source_icon": false
+          },
+          "alternative_exits": [],
+          "bus_stop_codes": [],
+          "destinations": [
+            "Upper East Coast Road / Bedok South Rd"
+          ],
+          "id": "MRT:5",
+          "inventory_evidence": "lta_opening_exits",
+          "label": "5",
+          "nearby_landmarks": [],
+          "operating_hours": [],
+          "operating_status": "not_stated",
+          "scopes": [
+            "MRT"
+          ],
+          "source_rows": [],
+          "status_notes": []
+        }
+      ],
+      "gtfs_matches": [
+        {
+          "child_stop_ids": [
+            "TE30_A",
+            "TE30_B"
+          ],
+          "codes": [
+            "TE30"
+          ],
+          "match_method": "station_code",
+          "name": "Bedok South",
+          "route_ids": [
+            "TEL_TE14_TE31",
+            "TEL_TE17_TE31",
+            "TEL_TE1_TE31",
+            "TEL_TE22_TE31",
+            "TEL_TE26_TE31",
+            "TEL_TE27_TE31",
+            "TEL_TE3_TE31",
+            "TEL_TE9_TE31"
+          ],
+          "route_names": [
+            "TEL"
+          ],
+          "stop_code": "TE30",
+          "stop_id": "TE30"
+        }
+      ],
+      "id": "bedok-south",
+      "layout_coverage": {
+        "all_platforms_have_levels": true,
+        "concourse_count": 1,
+        "explicit_exit_to_level_relationships": 0,
+        "grouped_source_platform_record_count": 0,
+        "has_concourse": true,
+        "has_street_level": true,
+        "level_row_count": 3,
+        "platform_count": 2,
+        "platforms_with_ambiguous_concourse_level": 0,
+        "platforms_with_unique_concourse_level": 2,
+        "platforms_without_concourse_candidate": 0,
+        "provisional": true,
+        "source_platform_record_count": 2
+      },
+      "layout_supplements": [],
+      "name": "Bedok South",
+      "operational_status": "active",
+      "platforms": [
+        {
+          "concourse_candidates": [
+            {
+              "area_verbatim": "Concourse (provisional)",
+              "kinds": [
+                "concourse"
+              ],
+              "level": "B1",
+              "provisional": true,
+              "source_row": 2
+            }
+          ],
+          "concourse_level_is_unique": true,
+          "concourse_levels": [
+            "B1"
+          ],
+          "concourse_match_basis": "sole_concourse_record",
+          "gtfs_stop_id": "TE30_A",
+          "heading_verbatim": "Provisional: Towards Sungei Bedok",
+          "label": "A",
+          "level": "B2",
+          "line_keys": [
+            "TEL"
+          ],
+          "line_or_area": "TEL Platform",
+          "line_or_area_source": "station_code",
+          "provisional": true,
+          "source_group_label": null,
+          "source_row": 3
+        },
+        {
+          "concourse_candidates": [
+            {
+              "area_verbatim": "Concourse (provisional)",
+              "kinds": [
+                "concourse"
+              ],
+              "level": "B1",
+              "provisional": true,
+              "source_row": 2
+            }
+          ],
+          "concourse_level_is_unique": true,
+          "concourse_levels": [
+            "B1"
+          ],
+          "concourse_match_basis": "sole_concourse_record",
+          "gtfs_stop_id": "TE30_B",
+          "heading_verbatim": "Provisional: Towards Woodlands North via Bayshore",
+          "label": "B",
+          "level": "B2",
+          "line_keys": [
+            "TEL"
+          ],
+          "line_or_area": "TEL Platform",
+          "line_or_area_source": "station_code",
+          "provisional": true,
+          "source_group_label": null,
+          "source_row": 3
+        }
+      ],
+      "reviews": [],
+      "source": {
+        "api_url": "https://sgwiki.miraheze.org/w/api.php?action=parse&page=Bedok+South+station&prop=text%7Crevid&format=json&formatversion=2&redirects=1",
+        "contracts_applied": [
+          {
+            "effective_from": "2026-12-26",
+            "entrances": [
+              {
+                "gtfs_id": "TE30_E1",
+                "label": "1",
+                "object_id": 28344
+              },
+              {
+                "gtfs_id": "TE30_E2",
+                "label": "2",
+                "object_id": 28345
+              },
+              {
+                "gtfs_id": "TE30_E3",
+                "label": "3",
+                "object_id": 28346
+              },
+              {
+                "gtfs_id": "TE30_E4",
+                "label": "4",
+                "object_id": 28347
+              },
+              {
+                "gtfs_id": "TE30_E5",
+                "label": "5",
+                "object_id": 28348
+              }
+            ],
+            "exit_sha256": "d40ce16fc6998669b5e94f1be11f6acabf4109df9246ca2be051bb4aae8c62fa",
+            "exit_source": "https://data.gov.sg/datasets/d_b39d3a0871985372d7e1637193335da5/view",
+            "guide_column": "Exits / Location",
+            "guide_sha256": "ea2dc1ccd4055763f77e1230f2892464abc2834d0f7b0475806df5b48bad63b3",
+            "guide_url": "https://landtransportguru.net/bedok-south-station/",
+            "kind": "lta_opening_exits",
+            "network_fingerprint": "rail-network-v1:a68af7b2f488390d14b303f913c1a542975aab0ed5082a711106a8e923e6bddd",
+            "sgwiki_layout": "unavailable",
+            "source_updated_at": "20261216144738"
+          },
+          {
+            "effective_from": "2026-12-26",
+            "kind": "provisional_opening_layout",
+            "level_sha256": "ea2dc1ccd4055763f77e1230f2892464abc2834d0f7b0475806df5b48bad63b3",
+            "level_url": "https://landtransportguru.net/bedok-south-station/",
+            "platform_basis": "GTFS platform_code and scheduled stop order; not observed signage",
+            "row_sha256": "3234b1814b9f38b57fbe0f3d841906454308a0c9a5d29e5b21bf0c40bc56faf2",
+            "row_source": "config/stations.json:provisional_layout",
+            "schedule_sha256": "4597ddbe23e7c661df533f5c2c8974dc9c06ede1da0b1c1f9e07225c97bfdef0"
+          }
+        ],
+        "kind": "sgwiki_station_page",
+        "page_id": 389,
+        "redirects": [],
+        "revision_id": 40679,
+        "revision_url": "https://sgwiki.miraheze.org/index.php?oldid=40679",
+        "title": "Bedok South station",
+        "url": "https://sgwiki.miraheze.org/wiki/Bedok_South_station"
       },
       "station_connections": []
     },
@@ -4393,8 +4736,8 @@
           "match_method": "station_code",
           "name": "Bencoolen",
           "route_ids": [
-            "DTL_DT19_DT35",
-            "DTL_DT1_DT35"
+            "DTL_DT19_DT37",
+            "DTL_DT1_DT37"
           ],
           "route_names": [
             "DT"
@@ -4465,7 +4808,9 @@
             "B2"
           ],
           "concourse_match_basis": "line_token",
-          "heading_verbatim": "B Platform ➔ DT35 Expo",
+          "gtfs_stop_id": "DT21_B",
+          "heading_source": "platform_heading_reviews",
+          "heading_verbatim": "Provisional: Towards DT37 Sungei Bedok",
           "label": "B",
           "level": "B6",
           "line_keys": [
@@ -4473,6 +4818,8 @@
           ],
           "line_or_area": "DTL Platform",
           "line_or_area_source": "caption",
+          "provisional": true,
+          "sgwiki_heading_verbatim": "B Platform ➔ DT35 Expo",
           "source_group_label": null,
           "source_row": 7
         }
@@ -4670,8 +5017,8 @@
           "match_method": "station_code",
           "name": "Bendemeer",
           "route_ids": [
-            "DTL_DT19_DT35",
-            "DTL_DT1_DT35"
+            "DTL_DT19_DT37",
+            "DTL_DT1_DT37"
           ],
           "route_names": [
             "DT"
@@ -4742,7 +5089,9 @@
             "B2"
           ],
           "concourse_match_basis": "line_token",
-          "heading_verbatim": "B Platform ➔ DT35 Expo",
+          "gtfs_stop_id": "DT23_B",
+          "heading_source": "platform_heading_reviews",
+          "heading_verbatim": "Provisional: Towards DT37 Sungei Bedok",
           "label": "B",
           "level": "B4",
           "line_keys": [
@@ -4750,6 +5099,8 @@
           ],
           "line_or_area": "DTL Platform",
           "line_or_area_source": "caption",
+          "provisional": true,
+          "sgwiki_heading_verbatim": "B Platform ➔ DT35 Expo",
           "source_group_label": null,
           "source_row": 5
         }
@@ -5094,13 +5445,15 @@
           "match_method": "station_code",
           "name": "Bishan",
           "route_ids": [
-            "CCL_CC11_CC32",
-            "CCL_CC12_CC26",
             "CCL_CC12_CC32",
+            "CCL_CC12_CC33",
             "CCL_CC17_CC32",
-            "CCL_CC1_CC29",
-            "CCL_CC1_CC32",
+            "CCL_CC17_CC33",
+            "CCL_CC1_CC17",
+            "CCL_CC1_CC23",
+            "CCL_CC23_CC33",
             "CCL_CC26_CC32",
+            "CCL_CC26_CC33",
             "CCL_CC29_CC32",
             "CCL_CC32_CC32",
             "CCL_CC32_CC33",
@@ -5108,22 +5461,18 @@
             "CCL_CC4_CC17",
             "CCL_CC4_CC23",
             "CCL_CC4_CC26",
-            "CCL_CC4_CC29",
-            "CCL_CC4_CC32",
+            "CCL_CC4_CC33",
             "CCL_CC4_CC4",
+            "CCL_CC4_CC6",
             "CCL_CC4_CC7",
-            "CCL_CC4_CC9",
-            "CCL_CC6_CC9",
             "CCL_CC7_CC32",
+            "CCL_CC9_CC17",
             "CCL_CC9_CC32",
             "NSL_NS13_NS26",
             "NSL_NS13_NS28",
-            "NSL_NS16_NS28",
-            "NSL_NS17_NS1",
             "NSL_NS17_NS28",
             "NSL_NS1_NS19",
             "NSL_NS1_NS28",
-            "NSL_NS21_NS1",
             "NSL_NS27_NS1",
             "NSL_NS28_NS1",
             "NSL_NS28_NS13",
@@ -5941,9 +6290,7 @@
             "EWL_EW1_EW33",
             "EWL_EW24_EW33",
             "EWL_EW29_EW1",
-            "EWL_EW33_EW1",
-            "EWL_EW4_EW29",
-            "EWL_EW4_EW33"
+            "EWL_EW33_EW1"
           ],
           "route_names": [
             "EW"
@@ -6232,29 +6579,27 @@
           "match_method": "station_code",
           "name": "Botanic Gardens",
           "route_ids": [
-            "CCL_CC11_CC32",
-            "CCL_CC12_CC26",
             "CCL_CC12_CC32",
-            "CCL_CC1_CC29",
-            "CCL_CC1_CC32",
+            "CCL_CC12_CC33",
+            "CCL_CC1_CC23",
+            "CCL_CC23_CC33",
             "CCL_CC26_CC32",
+            "CCL_CC26_CC33",
             "CCL_CC29_CC32",
             "CCL_CC32_CC32",
             "CCL_CC32_CC33",
             "CCL_CC4_CC12",
             "CCL_CC4_CC23",
             "CCL_CC4_CC26",
-            "CCL_CC4_CC29",
-            "CCL_CC4_CC32",
+            "CCL_CC4_CC33",
             "CCL_CC4_CC4",
+            "CCL_CC4_CC6",
             "CCL_CC4_CC7",
-            "CCL_CC4_CC9",
-            "CCL_CC6_CC9",
             "CCL_CC7_CC32",
             "CCL_CC9_CC32",
             "DTL_DT1_DT11",
             "DTL_DT1_DT14",
-            "DTL_DT1_DT35"
+            "DTL_DT1_DT37"
           ],
           "route_names": [
             "CC",
@@ -6389,7 +6734,9 @@
             "B1"
           ],
           "concourse_match_basis": "sole_concourse_record",
-          "heading_verbatim": "B Platform ➔ DT35 Expo",
+          "gtfs_stop_id": "DT9_B",
+          "heading_source": "platform_heading_reviews",
+          "heading_verbatim": "Provisional: Towards DT37 Sungei Bedok",
           "label": "B",
           "level": "B3",
           "line_keys": [
@@ -6397,6 +6744,8 @@
           ],
           "line_or_area": "DTL Platform",
           "line_or_area_source": "caption",
+          "provisional": true,
+          "sgwiki_heading_verbatim": "B Platform ➔ DT35 Expo",
           "source_group_label": null,
           "source_row": 5
         }
@@ -6633,11 +6982,9 @@
           "route_ids": [
             "NSL_NS13_NS26",
             "NSL_NS13_NS28",
-            "NSL_NS16_NS28",
             "NSL_NS17_NS28",
             "NSL_NS1_NS19",
             "NSL_NS1_NS28",
-            "NSL_NS21_NS1",
             "NSL_NS27_NS1",
             "NSL_NS28_NS1",
             "NSL_NS28_NS13",
@@ -7107,10 +7454,10 @@
           "name": "Bras Basah",
           "route_ids": [
             "CCL_CC1_CC11",
-            "CCL_CC1_CC29",
-            "CCL_CC1_CC32",
-            "CCL_CC1_CC4",
-            "CCL_CC1_CC6"
+            "CCL_CC1_CC17",
+            "CCL_CC1_CC23",
+            "CCL_CC1_CC6",
+            "CCL_CC1_CC7"
           ],
           "route_names": [
             "CC"
@@ -7502,13 +7849,14 @@
             "TEL_TE1_TE22",
             "TEL_TE1_TE26",
             "TEL_TE1_TE27",
-            "TEL_TE1_TE29",
+            "TEL_TE1_TE31",
             "TEL_TE1_TE9",
-            "TEL_TE3_TE26",
-            "TEL_TE3_TE29"
+            "TEL_TE3_TE31",
+            "TEL_TE3_TE9"
           ],
           "route_names": [
-            "TE"
+            "TE",
+            "TEL"
           ],
           "stop_code": "TE7",
           "stop_id": "TE7"
@@ -7549,7 +7897,9 @@
             "B2"
           ],
           "concourse_match_basis": "line_token",
-          "heading_verbatim": "A Platform ➔ TE29 Bayshore",
+          "gtfs_stop_id": "TE7_A",
+          "heading_source": "platform_heading_reviews",
+          "heading_verbatim": "Provisional: Towards TE31 Sungei Bedok",
           "label": "A",
           "level": "B3",
           "line_keys": [
@@ -7557,6 +7907,8 @@
           ],
           "line_or_area": "TEL Platform",
           "line_or_area_source": "caption",
+          "provisional": true,
+          "sgwiki_heading_verbatim": "A Platform ➔ TE29 Bayshore",
           "source_group_label": null,
           "source_row": 4
         },
@@ -8357,14 +8709,12 @@
           "name": "Bugis",
           "route_ids": [
             "DTL_DT1_DT14",
-            "DTL_DT1_DT35",
+            "DTL_DT1_DT37",
             "EWL_EW1_EW29",
             "EWL_EW1_EW33",
             "EWL_EW23_EW1",
             "EWL_EW29_EW1",
-            "EWL_EW33_EW1",
-            "EWL_EW4_EW29",
-            "EWL_EW4_EW33"
+            "EWL_EW33_EW1"
           ],
           "route_names": [
             "DT",
@@ -8499,7 +8849,9 @@
             "B1"
           ],
           "concourse_match_basis": "line_token",
-          "heading_verbatim": "B Platform ➔ DT35 Expo",
+          "gtfs_stop_id": "DT14_B",
+          "heading_source": "platform_heading_reviews",
+          "heading_verbatim": "Provisional: Towards DT37 Sungei Bedok",
           "label": "B",
           "level": "B5",
           "line_keys": [
@@ -8507,6 +8859,8 @@
           ],
           "line_or_area": "DTL Platform",
           "line_or_area_source": "caption",
+          "provisional": true,
+          "sgwiki_heading_verbatim": "B Platform ➔ DT35 Expo",
           "source_group_label": null,
           "source_row": 7
         }
@@ -8827,12 +9181,10 @@
           "name": "Bukit Batok",
           "route_ids": [
             "NSL_NS16_NS1",
-            "NSL_NS17_NS1",
             "NSL_NS1_NS16",
             "NSL_NS1_NS19",
             "NSL_NS1_NS28",
             "NSL_NS1_NS5",
-            "NSL_NS21_NS1",
             "NSL_NS27_NS1",
             "NSL_NS28_NS1",
             "NSL_NS5_NS1"
@@ -9157,12 +9509,10 @@
           "name": "Bukit Gombak",
           "route_ids": [
             "NSL_NS16_NS1",
-            "NSL_NS17_NS1",
             "NSL_NS1_NS16",
             "NSL_NS1_NS19",
             "NSL_NS1_NS28",
             "NSL_NS1_NS5",
-            "NSL_NS21_NS1",
             "NSL_NS27_NS1",
             "NSL_NS28_NS1",
             "NSL_NS5_NS1"
@@ -9913,7 +10263,7 @@
           "route_ids": [
             "DTL_DT1_DT11",
             "DTL_DT1_DT14",
-            "DTL_DT1_DT35"
+            "DTL_DT1_DT37"
           ],
           "route_names": [
             "DT"
@@ -10038,7 +10388,9 @@
             "B2"
           ],
           "concourse_match_basis": "line_token",
-          "heading_verbatim": "A Platform ➔ DT35 Expo",
+          "gtfs_stop_id": "DT1_A",
+          "heading_source": "platform_heading_reviews",
+          "heading_verbatim": "Provisional: Arrivals in the timetable. Check displays for boarding.",
           "label": "A",
           "level": "B3",
           "line_keys": [
@@ -10046,6 +10398,8 @@
           ],
           "line_or_area": "DTL Platform",
           "line_or_area_source": "caption",
+          "provisional": true,
+          "sgwiki_heading_verbatim": "A Platform ➔ DT35 Expo",
           "source_group_label": null,
           "source_row": 8
         },
@@ -10065,7 +10419,9 @@
             "B2"
           ],
           "concourse_match_basis": "line_token",
-          "heading_verbatim": "B Platform ➔ DT35 Expo",
+          "gtfs_stop_id": "DT1_B",
+          "heading_source": "platform_heading_reviews",
+          "heading_verbatim": "Provisional: Towards DT37 Sungei Bedok",
           "label": "B",
           "level": "B3",
           "line_keys": [
@@ -10073,6 +10429,8 @@
           ],
           "line_or_area": "DTL Platform",
           "line_or_area_source": "caption",
+          "provisional": true,
+          "sgwiki_heading_verbatim": "B Platform ➔ DT35 Expo",
           "source_group_label": null,
           "source_row": 8
         }
@@ -10479,33 +10837,29 @@
           "match_method": "station_code",
           "name": "Buona Vista",
           "route_ids": [
-            "CCL_CC11_CC32",
-            "CCL_CC12_CC26",
             "CCL_CC12_CC32",
-            "CCL_CC1_CC29",
-            "CCL_CC1_CC32",
+            "CCL_CC12_CC33",
+            "CCL_CC1_CC23",
+            "CCL_CC23_CC33",
             "CCL_CC26_CC32",
+            "CCL_CC26_CC33",
             "CCL_CC29_CC32",
             "CCL_CC32_CC32",
             "CCL_CC32_CC33",
             "CCL_CC4_CC12",
             "CCL_CC4_CC23",
             "CCL_CC4_CC26",
-            "CCL_CC4_CC29",
-            "CCL_CC4_CC32",
+            "CCL_CC4_CC33",
             "CCL_CC4_CC4",
+            "CCL_CC4_CC6",
             "CCL_CC4_CC7",
-            "CCL_CC4_CC9",
-            "CCL_CC6_CC9",
             "CCL_CC7_CC32",
             "CCL_CC9_CC32",
             "EWL_EW1_EW29",
             "EWL_EW1_EW33",
             "EWL_EW23_EW1",
             "EWL_EW29_EW1",
-            "EWL_EW33_EW1",
-            "EWL_EW4_EW29",
-            "EWL_EW4_EW33"
+            "EWL_EW33_EW1"
           ],
           "route_names": [
             "CC",
@@ -11051,13 +11405,15 @@
           "match_method": "station_code",
           "name": "Caldecott",
           "route_ids": [
-            "CCL_CC11_CC32",
-            "CCL_CC12_CC26",
             "CCL_CC12_CC32",
+            "CCL_CC12_CC33",
             "CCL_CC17_CC32",
-            "CCL_CC1_CC29",
-            "CCL_CC1_CC32",
+            "CCL_CC17_CC33",
+            "CCL_CC1_CC17",
+            "CCL_CC1_CC23",
+            "CCL_CC23_CC33",
             "CCL_CC26_CC32",
+            "CCL_CC26_CC33",
             "CCL_CC29_CC32",
             "CCL_CC32_CC32",
             "CCL_CC32_CC33",
@@ -11065,28 +11421,28 @@
             "CCL_CC4_CC17",
             "CCL_CC4_CC23",
             "CCL_CC4_CC26",
-            "CCL_CC4_CC29",
-            "CCL_CC4_CC32",
+            "CCL_CC4_CC33",
             "CCL_CC4_CC4",
+            "CCL_CC4_CC6",
             "CCL_CC4_CC7",
-            "CCL_CC4_CC9",
-            "CCL_CC6_CC9",
             "CCL_CC7_CC32",
+            "CCL_CC9_CC17",
             "CCL_CC9_CC32",
             "TEL_TE1_TE14",
             "TEL_TE1_TE17",
             "TEL_TE1_TE22",
             "TEL_TE1_TE26",
             "TEL_TE1_TE27",
-            "TEL_TE1_TE29",
+            "TEL_TE1_TE31",
             "TEL_TE1_TE9",
-            "TEL_TE3_TE26",
-            "TEL_TE3_TE29",
-            "TEL_TE9_TE29"
+            "TEL_TE3_TE31",
+            "TEL_TE3_TE9",
+            "TEL_TE9_TE31"
           ],
           "route_names": [
             "CC",
-            "TE"
+            "TE",
+            "TEL"
           ],
           "stop_code": "CC17",
           "stop_id": "CC17"
@@ -11190,7 +11546,9 @@
             "B1"
           ],
           "concourse_match_basis": "line_token",
-          "heading_verbatim": "C Platform ➔ TE29 Bayshore",
+          "gtfs_stop_id": "TE9_A",
+          "heading_source": "platform_heading_reviews",
+          "heading_verbatim": "Provisional: Towards TE31 Sungei Bedok",
           "label": "C",
           "level": "B4",
           "line_keys": [
@@ -11198,6 +11556,8 @@
           ],
           "line_or_area": "TEL Platform",
           "line_or_area_source": "caption",
+          "provisional": true,
+          "sgwiki_heading_verbatim": "C Platform ➔ TE29 Bayshore",
           "source_group_label": null,
           "source_row": 8
         },
@@ -11494,11 +11854,9 @@
           "name": "Canberra",
           "route_ids": [
             "NSL_NS16_NS1",
-            "NSL_NS17_NS1",
             "NSL_NS1_NS16",
             "NSL_NS1_NS19",
             "NSL_NS1_NS28",
-            "NSL_NS21_NS1",
             "NSL_NS27_NS1",
             "NSL_NS28_NS1",
             "NSL_NS28_NS7",
@@ -11895,19 +12253,17 @@
           "match_method": "station_code",
           "name": "Cantonment",
           "route_ids": [
-            "CCL_CC11_CC32",
             "CCL_CC12_CC32",
-            "CCL_CC1_CC32",
+            "CCL_CC12_CC33",
             "CCL_CC32_CC32",
             "CCL_CC32_CC33",
             "CCL_CC4_CC12",
             "CCL_CC4_CC24",
             "CCL_CC4_CC31",
-            "CCL_CC4_CC32",
+            "CCL_CC4_CC33",
             "CCL_CC4_CC4",
+            "CCL_CC4_CC6",
             "CCL_CC4_CC7",
-            "CCL_CC4_CC9",
-            "CCL_CC6_CC9",
             "CCL_CC7_CC32",
             "CCL_CC9_CC32"
           ],
@@ -12142,7 +12498,7 @@
           "route_ids": [
             "DTL_DT1_DT11",
             "DTL_DT1_DT14",
-            "DTL_DT1_DT35"
+            "DTL_DT1_DT37"
           ],
           "route_names": [
             "DT"
@@ -12218,7 +12574,9 @@
             "B1"
           ],
           "concourse_match_basis": "line_token",
-          "heading_verbatim": "B Platform ➔ DT35 Expo",
+          "gtfs_stop_id": "DT2_B",
+          "heading_source": "platform_heading_reviews",
+          "heading_verbatim": "Provisional: Towards DT37 Sungei Bedok",
           "label": "B",
           "level": "B2",
           "line_keys": [
@@ -12226,6 +12584,8 @@
           ],
           "line_or_area": "DTL Platform",
           "line_or_area_source": "caption",
+          "provisional": true,
+          "sgwiki_heading_verbatim": "B Platform ➔ DT35 Expo",
           "source_group_label": null,
           "source_row": 3
         }
@@ -13250,8 +13610,8 @@
           "match_method": "station_code",
           "name": "Chinatown",
           "route_ids": [
-            "DTL_DT19_DT35",
-            "DTL_DT1_DT35",
+            "DTL_DT19_DT37",
+            "DTL_DT1_DT37",
             "NEL_NE1_NE18",
             "NEL_NE3_NE18"
           ],
@@ -13325,7 +13685,9 @@
             "B1"
           ],
           "concourse_match_basis": "line_token",
-          "heading_verbatim": "D Platform ➔ DT35 Expo",
+          "gtfs_stop_id": "DT19_B",
+          "heading_source": "platform_heading_reviews",
+          "heading_verbatim": "Provisional: Towards DT37 Sungei Bedok",
           "label": "D",
           "level": "B2",
           "line_keys": [
@@ -13333,6 +13695,8 @@
           ],
           "line_or_area": "DTL Platform",
           "line_or_area_source": "caption",
+          "provisional": true,
+          "sgwiki_heading_verbatim": "D Platform ➔ DT35 Expo",
           "source_group_label": null,
           "source_row": 4
         },
@@ -13642,9 +14006,7 @@
             "EWL_EW1_EW33",
             "EWL_EW24_EW33",
             "EWL_EW29_EW1",
-            "EWL_EW33_EW1",
-            "EWL_EW4_EW29",
-            "EWL_EW4_EW33"
+            "EWL_EW33_EW1"
           ],
           "route_names": [
             "EW"
@@ -14083,12 +14445,10 @@
           "name": "Choa Chu Kang",
           "route_ids": [
             "NSL_NS16_NS1",
-            "NSL_NS17_NS1",
             "NSL_NS1_NS16",
             "NSL_NS1_NS19",
             "NSL_NS1_NS28",
             "NSL_NS1_NS5",
-            "NSL_NS21_NS1",
             "NSL_NS27_NS1",
             "NSL_NS28_NS1",
             "NSL_NS5_NS1"
@@ -14646,11 +15006,8 @@
             "EWL_EW23_EW1",
             "EWL_EW29_EW1",
             "EWL_EW33_EW1",
-            "EWL_EW4_EW29",
-            "EWL_EW4_EW33",
             "NSL_NS13_NS26",
             "NSL_NS13_NS28",
-            "NSL_NS16_NS28",
             "NSL_NS17_NS28",
             "NSL_NS1_NS28",
             "NSL_NS27_NS1",
@@ -15529,9 +15886,7 @@
             "EWL_EW1_EW33",
             "EWL_EW23_EW1",
             "EWL_EW29_EW1",
-            "EWL_EW33_EW1",
-            "EWL_EW4_EW29",
-            "EWL_EW4_EW33"
+            "EWL_EW33_EW1"
           ],
           "route_names": [
             "EW"
@@ -15907,9 +16262,7 @@
             "EWL_EW1_EW33",
             "EWL_EW23_EW1",
             "EWL_EW29_EW1",
-            "EWL_EW33_EW1",
-            "EWL_EW4_EW29",
-            "EWL_EW4_EW33"
+            "EWL_EW33_EW1"
           ],
           "route_names": [
             "EW"
@@ -16910,11 +17263,15 @@
           "name": "Dakota",
           "route_ids": [
             "CCL_CC11_CC32",
+            "CCL_CC11_CC33",
             "CCL_CC17_CC32",
+            "CCL_CC17_CC33",
             "CCL_CC1_CC11",
-            "CCL_CC1_CC29",
-            "CCL_CC1_CC32",
+            "CCL_CC1_CC17",
+            "CCL_CC1_CC23",
+            "CCL_CC23_CC33",
             "CCL_CC26_CC32",
+            "CCL_CC26_CC33",
             "CCL_CC29_CC32",
             "CCL_CC32_CC32",
             "CCL_CC32_CC33",
@@ -16922,9 +17279,9 @@
             "CCL_CC4_CC17",
             "CCL_CC4_CC23",
             "CCL_CC4_CC26",
-            "CCL_CC4_CC29",
-            "CCL_CC4_CC32",
+            "CCL_CC4_CC33",
             "CCL_CC4_CC4",
+            "CCL_CC4_CC6",
             "CCL_CC4_CC7",
             "CCL_CC7_CC32"
           ],
@@ -17732,15 +18089,14 @@
           "name": "Dhoby Ghaut",
           "route_ids": [
             "CCL_CC1_CC11",
-            "CCL_CC1_CC29",
-            "CCL_CC1_CC32",
-            "CCL_CC1_CC4",
+            "CCL_CC1_CC17",
+            "CCL_CC1_CC23",
             "CCL_CC1_CC6",
+            "CCL_CC1_CC7",
             "NEL_NE1_NE18",
             "NEL_NE3_NE18",
             "NSL_NS13_NS26",
             "NSL_NS13_NS28",
-            "NSL_NS16_NS28",
             "NSL_NS17_NS28",
             "NSL_NS1_NS28",
             "NSL_NS27_NS1",
@@ -17964,7 +18320,7 @@
               "mrt-data-v2 operator comparison: SBS and SMRT each list one physical Exit G for Dhoby Ghaut",
               "Human-reviewed interpretation: MRT:E, MRT:F and MRT:G are three separate physical exit identities",
               "Deterministic rule: de-duplicate only the repeated MRT:G identity; keep MRT:E and MRT:F separate and attach both destination rows to MRT:G",
-              "Human-reviewed decision: accept the NEL scope cell's trailing rowspan, pinned to revision 42690"
+              "NEL scope cell: same trailing rowspan and exit rows as revision 42690; retain the interpretation at revision 42909."
             ],
             "findings": [
               {
@@ -17982,14 +18338,14 @@
             ],
             "kind": "review_acceptance",
             "page_id": 119,
-            "revision_id": 42690
+            "revision_id": 42909
           }
         ],
         "kind": "sgwiki_station_page",
         "page_id": 119,
         "redirects": [],
-        "revision_id": 42690,
-        "revision_url": "https://sgwiki.miraheze.org/index.php?oldid=42690",
+        "revision_id": 42909,
+        "revision_url": "https://sgwiki.miraheze.org/index.php?oldid=42909",
         "title": "Dhoby Ghaut station",
         "url": "https://sgwiki.miraheze.org/wiki/Dhoby_Ghaut_station"
       },
@@ -18160,9 +18516,7 @@
             "EWL_EW1_EW33",
             "EWL_EW23_EW1",
             "EWL_EW29_EW1",
-            "EWL_EW33_EW1",
-            "EWL_EW4_EW29",
-            "EWL_EW4_EW33"
+            "EWL_EW33_EW1"
           ],
           "route_names": [
             "EW"
@@ -18622,7 +18976,7 @@
           "match_method": "station_code",
           "name": "Downtown",
           "route_ids": [
-            "DTL_DT1_DT35"
+            "DTL_DT1_DT37"
           ],
           "route_names": [
             "DT"
@@ -18693,7 +19047,9 @@
             "B1"
           ],
           "concourse_match_basis": "line_token",
-          "heading_verbatim": "B Platform ➔ DT35 Expo",
+          "gtfs_stop_id": "DT17_B",
+          "heading_source": "platform_heading_reviews",
+          "heading_verbatim": "Provisional: Towards DT37 Sungei Bedok",
           "label": "B",
           "level": "B2",
           "line_keys": [
@@ -18701,6 +19057,8 @@
           ],
           "line_or_area": "DTL Platform",
           "line_or_area_source": "caption",
+          "provisional": true,
+          "sgwiki_heading_verbatim": "B Platform ➔ DT35 Expo",
           "source_group_label": null,
           "source_row": 3
         }
@@ -19168,10 +19526,10 @@
           "name": "Esplanade",
           "route_ids": [
             "CCL_CC1_CC11",
-            "CCL_CC1_CC29",
-            "CCL_CC1_CC32",
-            "CCL_CC1_CC4",
-            "CCL_CC1_CC6"
+            "CCL_CC1_CC17",
+            "CCL_CC1_CC23",
+            "CCL_CC1_CC6",
+            "CCL_CC1_CC7"
           ],
           "route_names": [
             "CC"
@@ -19511,9 +19869,7 @@
             "EWL_EW1_EW33",
             "EWL_EW23_EW1",
             "EWL_EW29_EW1",
-            "EWL_EW33_EW1",
-            "EWL_EW4_EW29",
-            "EWL_EW4_EW33"
+            "EWL_EW33_EW1"
           ],
           "route_names": [
             "EW"
@@ -20114,8 +20470,8 @@
           "match_method": "station_code",
           "name": "Expo",
           "route_ids": [
-            "DTL_DT19_DT35",
-            "DTL_DT1_DT35",
+            "DTL_DT19_DT37",
+            "DTL_DT1_DT37",
             "EWL_CGL_CG2_CG",
             "EWL_CGL_CG_CG2"
           ],
@@ -20252,7 +20608,9 @@
             "B2"
           ],
           "concourse_match_basis": "line_token",
-          "heading_verbatim": "D Platform Alighting only No train service at this platform",
+          "gtfs_stop_id": "DT35_B",
+          "heading_source": "platform_heading_reviews",
+          "heading_verbatim": "Provisional: Towards DT37 Sungei Bedok via Xilin",
           "label": "D",
           "level": "B3",
           "line_keys": [
@@ -20260,6 +20618,8 @@
           ],
           "line_or_area": "DTL Platform",
           "line_or_area_source": "caption",
+          "provisional": true,
+          "sgwiki_heading_verbatim": "D Platform Alighting only No train service at this platform",
           "source_group_label": null,
           "source_row": 6
         }
@@ -21446,24 +21806,22 @@
           "match_method": "station_code",
           "name": "Farrer Road",
           "route_ids": [
-            "CCL_CC11_CC32",
-            "CCL_CC12_CC26",
             "CCL_CC12_CC32",
-            "CCL_CC1_CC29",
-            "CCL_CC1_CC32",
+            "CCL_CC12_CC33",
+            "CCL_CC1_CC23",
+            "CCL_CC23_CC33",
             "CCL_CC26_CC32",
+            "CCL_CC26_CC33",
             "CCL_CC29_CC32",
             "CCL_CC32_CC32",
             "CCL_CC32_CC33",
             "CCL_CC4_CC12",
             "CCL_CC4_CC23",
             "CCL_CC4_CC26",
-            "CCL_CC4_CC29",
-            "CCL_CC4_CC32",
+            "CCL_CC4_CC33",
             "CCL_CC4_CC4",
+            "CCL_CC4_CC6",
             "CCL_CC4_CC7",
-            "CCL_CC4_CC9",
-            "CCL_CC6_CC9",
             "CCL_CC7_CC32",
             "CCL_CC9_CC32"
           ],
@@ -21998,8 +22356,8 @@
           "match_method": "station_code",
           "name": "Fort Canning",
           "route_ids": [
-            "DTL_DT19_DT35",
-            "DTL_DT1_DT35"
+            "DTL_DT19_DT37",
+            "DTL_DT1_DT37"
           ],
           "route_names": [
             "DT"
@@ -22070,7 +22428,9 @@
             "B1"
           ],
           "concourse_match_basis": "line_token",
-          "heading_verbatim": "B Platform ➔ DT35 Expo",
+          "gtfs_stop_id": "DT20_B",
+          "heading_source": "platform_heading_reviews",
+          "heading_verbatim": "Provisional: Towards DT37 Sungei Bedok",
           "label": "B",
           "level": "B2",
           "line_keys": [
@@ -22078,6 +22438,8 @@
           ],
           "line_or_area": "DTL Platform",
           "line_or_area_source": "caption",
+          "provisional": true,
+          "sgwiki_heading_verbatim": "B Platform ➔ DT35 Expo",
           "source_group_label": null,
           "source_row": 3
         }
@@ -22290,18 +22652,18 @@
           "match_method": "station_code",
           "name": "Gardens by the Bay",
           "route_ids": [
-            "TEL_TE14_TE29",
-            "TEL_TE17_TE29",
+            "TEL_TE14_TE31",
+            "TEL_TE17_TE31",
             "TEL_TE1_TE22",
             "TEL_TE1_TE26",
             "TEL_TE1_TE27",
-            "TEL_TE1_TE29",
-            "TEL_TE22_TE29",
-            "TEL_TE3_TE26",
-            "TEL_TE3_TE29",
-            "TEL_TE9_TE29"
+            "TEL_TE1_TE31",
+            "TEL_TE22_TE31",
+            "TEL_TE3_TE31",
+            "TEL_TE9_TE31"
           ],
           "route_names": [
+            "TEL",
             "TE"
           ],
           "stop_code": "TE22",
@@ -22343,7 +22705,9 @@
             "B1"
           ],
           "concourse_match_basis": "line_token",
-          "heading_verbatim": "A Platform ➔ TE29 Bayshore",
+          "gtfs_stop_id": "TE22_A",
+          "heading_source": "platform_heading_reviews",
+          "heading_verbatim": "Provisional: Towards TE31 Sungei Bedok",
           "label": "A",
           "level": "B2",
           "line_keys": [
@@ -22351,6 +22715,8 @@
           ],
           "line_or_area": "TEL Platform",
           "line_or_area_source": "caption",
+          "provisional": true,
+          "sgwiki_heading_verbatim": "A Platform ➔ TE29 Bayshore",
           "source_group_label": null,
           "source_row": 3
         },
@@ -22700,8 +23066,8 @@
           "match_method": "station_code",
           "name": "Geylang Bahru",
           "route_ids": [
-            "DTL_DT19_DT35",
-            "DTL_DT1_DT35"
+            "DTL_DT19_DT37",
+            "DTL_DT1_DT37"
           ],
           "route_names": [
             "DT"
@@ -22772,7 +23138,9 @@
             "B2"
           ],
           "concourse_match_basis": "line_token",
-          "heading_verbatim": "B Platform ➔ DT35 Expo",
+          "gtfs_stop_id": "DT24_B",
+          "heading_source": "platform_heading_reviews",
+          "heading_verbatim": "Provisional: Towards DT37 Sungei Bedok",
           "label": "B",
           "level": "B3",
           "line_keys": [
@@ -22780,6 +23148,8 @@
           ],
           "line_or_area": "DTL Platform",
           "line_or_area_source": "caption",
+          "provisional": true,
+          "sgwiki_heading_verbatim": "B Platform ➔ DT35 Expo",
           "source_group_label": null,
           "source_row": 4
         }
@@ -23146,17 +23516,17 @@
           "match_method": "station_code",
           "name": "Great World",
           "route_ids": [
-            "TEL_TE14_TE29",
+            "TEL_TE14_TE31",
             "TEL_TE1_TE17",
             "TEL_TE1_TE22",
             "TEL_TE1_TE26",
             "TEL_TE1_TE27",
-            "TEL_TE1_TE29",
-            "TEL_TE3_TE26",
-            "TEL_TE3_TE29",
-            "TEL_TE9_TE29"
+            "TEL_TE1_TE31",
+            "TEL_TE3_TE31",
+            "TEL_TE9_TE31"
           ],
           "route_names": [
+            "TEL",
             "TE"
           ],
           "stop_code": "TE15",
@@ -23198,7 +23568,9 @@
             "B2"
           ],
           "concourse_match_basis": "line_token",
-          "heading_verbatim": "A Platform ➔ TE29 Bayshore",
+          "gtfs_stop_id": "TE15_A",
+          "heading_source": "platform_heading_reviews",
+          "heading_verbatim": "Provisional: Towards TE31 Sungei Bedok",
           "label": "A",
           "level": "B3",
           "line_keys": [
@@ -23206,6 +23578,8 @@
           ],
           "line_or_area": "TEL Platform",
           "line_or_area_source": "caption",
+          "provisional": true,
+          "sgwiki_heading_verbatim": "A Platform ➔ TE29 Bayshore",
           "source_group_label": null,
           "source_row": 4
         },
@@ -23422,8 +23796,7 @@
           "route_ids": [
             "EWL_EW1_EW33",
             "EWL_EW24_EW33",
-            "EWL_EW33_EW1",
-            "EWL_EW4_EW33"
+            "EWL_EW33_EW1"
           ],
           "route_names": [
             "EW"
@@ -23940,21 +24313,17 @@
           "match_method": "station_code",
           "name": "HarbourFront",
           "route_ids": [
-            "CCL_CC11_CC32",
             "CCL_CC12_CC32",
-            "CCL_CC1_CC29",
-            "CCL_CC1_CC32",
+            "CCL_CC12_CC33",
             "CCL_CC29_CC32",
             "CCL_CC32_CC32",
             "CCL_CC32_CC33",
             "CCL_CC4_CC12",
             "CCL_CC4_CC24",
-            "CCL_CC4_CC29",
-            "CCL_CC4_CC32",
+            "CCL_CC4_CC33",
             "CCL_CC4_CC4",
+            "CCL_CC4_CC6",
             "CCL_CC4_CC7",
-            "CCL_CC4_CC9",
-            "CCL_CC6_CC9",
             "CCL_CC7_CC32",
             "CCL_CC9_CC32",
             "NEL_NE1_NE18"
@@ -24460,17 +24829,17 @@
           "match_method": "station_code",
           "name": "Havelock",
           "route_ids": [
-            "TEL_TE14_TE29",
+            "TEL_TE14_TE31",
             "TEL_TE1_TE17",
             "TEL_TE1_TE22",
             "TEL_TE1_TE26",
             "TEL_TE1_TE27",
-            "TEL_TE1_TE29",
-            "TEL_TE3_TE26",
-            "TEL_TE3_TE29",
-            "TEL_TE9_TE29"
+            "TEL_TE1_TE31",
+            "TEL_TE3_TE31",
+            "TEL_TE9_TE31"
           ],
           "route_names": [
+            "TEL",
             "TE"
           ],
           "stop_code": "TE16",
@@ -24512,7 +24881,9 @@
             "B2"
           ],
           "concourse_match_basis": "line_token",
-          "heading_verbatim": "A Platform ➔ TE29 Bayshore",
+          "gtfs_stop_id": "TE16_A",
+          "heading_source": "platform_heading_reviews",
+          "heading_verbatim": "Provisional: Towards TE31 Sungei Bedok",
           "label": "A",
           "level": "B3",
           "line_keys": [
@@ -24520,6 +24891,8 @@
           ],
           "line_or_area": "TEL Platform",
           "line_or_area_source": "caption",
+          "provisional": true,
+          "sgwiki_heading_verbatim": "A Platform ➔ TE29 Bayshore",
           "source_group_label": null,
           "source_row": 4
         },
@@ -24736,24 +25109,20 @@
           "match_method": "station_code",
           "name": "Haw Par Villa",
           "route_ids": [
-            "CCL_CC11_CC32",
-            "CCL_CC12_CC26",
             "CCL_CC12_CC32",
-            "CCL_CC1_CC29",
-            "CCL_CC1_CC32",
+            "CCL_CC12_CC33",
             "CCL_CC26_CC32",
+            "CCL_CC26_CC33",
             "CCL_CC29_CC32",
             "CCL_CC32_CC32",
             "CCL_CC32_CC33",
             "CCL_CC4_CC12",
             "CCL_CC4_CC24",
             "CCL_CC4_CC26",
-            "CCL_CC4_CC29",
-            "CCL_CC4_CC32",
+            "CCL_CC4_CC33",
             "CCL_CC4_CC4",
+            "CCL_CC4_CC6",
             "CCL_CC4_CC7",
-            "CCL_CC4_CC9",
-            "CCL_CC6_CC9",
             "CCL_CC7_CC32",
             "CCL_CC9_CC32"
           ],
@@ -25094,7 +25463,7 @@
           "route_ids": [
             "DTL_DT1_DT11",
             "DTL_DT1_DT14",
-            "DTL_DT1_DT35"
+            "DTL_DT1_DT37"
           ],
           "route_names": [
             "DT"
@@ -25170,7 +25539,9 @@
             "B2"
           ],
           "concourse_match_basis": "line_token",
-          "heading_verbatim": "B Platform ➔ DT35 Expo",
+          "gtfs_stop_id": "DT3_B",
+          "heading_source": "platform_heading_reviews",
+          "heading_verbatim": "Provisional: Towards DT37 Sungei Bedok",
           "label": "B",
           "level": "B3",
           "line_keys": [
@@ -25178,6 +25549,8 @@
           ],
           "line_or_area": "DTL Platform",
           "line_or_area_source": "caption",
+          "provisional": true,
+          "sgwiki_heading_verbatim": "B Platform ➔ DT35 Expo",
           "source_group_label": null,
           "source_row": 4
         }
@@ -25439,24 +25812,22 @@
           "match_method": "station_code",
           "name": "Holland Village",
           "route_ids": [
-            "CCL_CC11_CC32",
-            "CCL_CC12_CC26",
             "CCL_CC12_CC32",
-            "CCL_CC1_CC29",
-            "CCL_CC1_CC32",
+            "CCL_CC12_CC33",
+            "CCL_CC1_CC23",
+            "CCL_CC23_CC33",
             "CCL_CC26_CC32",
+            "CCL_CC26_CC33",
             "CCL_CC29_CC32",
             "CCL_CC32_CC32",
             "CCL_CC32_CC33",
             "CCL_CC4_CC12",
             "CCL_CC4_CC23",
             "CCL_CC4_CC26",
-            "CCL_CC4_CC29",
-            "CCL_CC4_CC32",
+            "CCL_CC4_CC33",
             "CCL_CC4_CC4",
+            "CCL_CC4_CC6",
             "CCL_CC4_CC7",
-            "CCL_CC4_CC9",
-            "CCL_CC6_CC9",
             "CCL_CC7_CC32",
             "CCL_CC9_CC32"
           ],
@@ -26130,7 +26501,7 @@
           "route_ids": [
             "DTL_DT1_DT11",
             "DTL_DT1_DT14",
-            "DTL_DT1_DT35"
+            "DTL_DT1_DT37"
           ],
           "route_names": [
             "DT"
@@ -26206,7 +26577,9 @@
             "B1"
           ],
           "concourse_match_basis": "line_token",
-          "heading_verbatim": "B Platform ➔ DT35 Expo",
+          "gtfs_stop_id": "DT4_B",
+          "heading_source": "platform_heading_reviews",
+          "heading_verbatim": "Provisional: Towards DT37 Sungei Bedok",
           "label": "B",
           "level": "B2",
           "line_keys": [
@@ -26214,6 +26587,8 @@
           ],
           "line_or_area": "DTL Platform",
           "line_or_area_source": "caption",
+          "provisional": true,
+          "sgwiki_heading_verbatim": "B Platform ➔ DT35 Expo",
           "source_group_label": null,
           "source_row": 3
         }
@@ -26390,8 +26765,8 @@
           "match_method": "station_code",
           "name": "Jalan Besar",
           "route_ids": [
-            "DTL_DT19_DT35",
-            "DTL_DT1_DT35"
+            "DTL_DT19_DT37",
+            "DTL_DT1_DT37"
           ],
           "route_names": [
             "DT"
@@ -26462,7 +26837,9 @@
             "B2"
           ],
           "concourse_match_basis": "line_token",
-          "heading_verbatim": "B Platform ➔ DT35 Expo",
+          "gtfs_stop_id": "DT22_B",
+          "heading_source": "platform_heading_reviews",
+          "heading_verbatim": "Provisional: Towards DT37 Sungei Bedok",
           "label": "B",
           "level": "B4",
           "line_keys": [
@@ -26470,6 +26847,8 @@
           ],
           "line_or_area": "DTL Platform",
           "line_or_area_source": "caption",
+          "provisional": true,
+          "sgwiki_heading_verbatim": "B Platform ➔ DT35 Expo",
           "source_group_label": null,
           "source_row": 5
         }
@@ -26952,9 +27331,7 @@
             "EWL_EW1_EW33",
             "EWL_EW24_EW33",
             "EWL_EW29_EW1",
-            "EWL_EW33_EW1",
-            "EWL_EW4_EW29",
-            "EWL_EW4_EW33"
+            "EWL_EW33_EW1"
           ],
           "route_names": [
             "EW"
@@ -27414,15 +27791,11 @@
             "EWL_EW24_EW33",
             "EWL_EW29_EW1",
             "EWL_EW33_EW1",
-            "EWL_EW4_EW29",
-            "EWL_EW4_EW33",
             "NSL_NS16_NS1",
-            "NSL_NS17_NS1",
             "NSL_NS1_NS16",
             "NSL_NS1_NS19",
             "NSL_NS1_NS28",
             "NSL_NS1_NS5",
-            "NSL_NS21_NS1",
             "NSL_NS27_NS1",
             "NSL_NS28_NS1",
             "NSL_NS5_NS1"
@@ -28123,8 +28496,8 @@
           "match_method": "station_code",
           "name": "Kaki Bukit",
           "route_ids": [
-            "DTL_DT19_DT35",
-            "DTL_DT1_DT35"
+            "DTL_DT19_DT37",
+            "DTL_DT1_DT37"
           ],
           "route_names": [
             "DT"
@@ -28195,7 +28568,9 @@
             "B2"
           ],
           "concourse_match_basis": "line_token",
-          "heading_verbatim": "B Platform ➔ DT35 Expo",
+          "gtfs_stop_id": "DT28_B",
+          "heading_source": "platform_heading_reviews",
+          "heading_verbatim": "Provisional: Towards DT37 Sungei Bedok",
           "label": "B",
           "level": "B3",
           "line_keys": [
@@ -28203,6 +28578,8 @@
           ],
           "line_or_area": "DTL Platform",
           "line_or_area_source": "caption",
+          "provisional": true,
+          "sgwiki_heading_verbatim": "B Platform ➔ DT35 Expo",
           "source_group_label": null,
           "source_row": 4
         }
@@ -28448,9 +28825,7 @@
             "EWL_EW1_EW33",
             "EWL_EW23_EW1",
             "EWL_EW29_EW1",
-            "EWL_EW33_EW1",
-            "EWL_EW4_EW29",
-            "EWL_EW4_EW33"
+            "EWL_EW33_EW1"
           ],
           "route_names": [
             "EW"
@@ -28993,17 +29368,17 @@
           "match_method": "station_code",
           "name": "Katong Park",
           "route_ids": [
-            "TEL_TE14_TE29",
-            "TEL_TE17_TE29",
+            "TEL_TE14_TE31",
+            "TEL_TE17_TE31",
             "TEL_TE1_TE26",
             "TEL_TE1_TE27",
-            "TEL_TE1_TE29",
-            "TEL_TE22_TE29",
-            "TEL_TE3_TE26",
-            "TEL_TE3_TE29",
-            "TEL_TE9_TE29"
+            "TEL_TE1_TE31",
+            "TEL_TE22_TE31",
+            "TEL_TE3_TE31",
+            "TEL_TE9_TE31"
           ],
           "route_names": [
+            "TEL",
             "TE"
           ],
           "stop_code": "TE24",
@@ -29045,7 +29420,9 @@
             "B1"
           ],
           "concourse_match_basis": "line_token",
-          "heading_verbatim": "A Platform ➔ TE29 Bayshore",
+          "gtfs_stop_id": "TE24_A",
+          "heading_source": "platform_heading_reviews",
+          "heading_verbatim": "Provisional: Towards TE31 Sungei Bedok",
           "label": "A",
           "level": "B1",
           "line_keys": [
@@ -29053,6 +29430,8 @@
           ],
           "line_or_area": "TEL Upper Platform",
           "line_or_area_source": "caption",
+          "provisional": true,
+          "sgwiki_heading_verbatim": "A Platform ➔ TE29 Bayshore",
           "source_group_label": null,
           "source_row": 4
         },
@@ -29523,9 +29902,7 @@
             "EWL_EW1_EW33",
             "EWL_EW23_EW1",
             "EWL_EW29_EW1",
-            "EWL_EW33_EW1",
-            "EWL_EW4_EW29",
-            "EWL_EW4_EW33"
+            "EWL_EW33_EW1"
           ],
           "route_names": [
             "EW"
@@ -29946,24 +30323,20 @@
           "match_method": "station_code",
           "name": "Kent Ridge",
           "route_ids": [
-            "CCL_CC11_CC32",
-            "CCL_CC12_CC26",
             "CCL_CC12_CC32",
-            "CCL_CC1_CC29",
-            "CCL_CC1_CC32",
+            "CCL_CC12_CC33",
             "CCL_CC26_CC32",
+            "CCL_CC26_CC33",
             "CCL_CC29_CC32",
             "CCL_CC32_CC32",
             "CCL_CC32_CC33",
             "CCL_CC4_CC12",
             "CCL_CC4_CC24",
             "CCL_CC4_CC26",
-            "CCL_CC4_CC29",
-            "CCL_CC4_CC32",
+            "CCL_CC4_CC33",
             "CCL_CC4_CC4",
+            "CCL_CC4_CC6",
             "CCL_CC4_CC7",
-            "CCL_CC4_CC9",
-            "CCL_CC6_CC9",
             "CCL_CC7_CC32",
             "CCL_CC9_CC32"
           ],
@@ -30261,18 +30634,16 @@
           "match_method": "station_code",
           "name": "Keppel",
           "route_ids": [
-            "CCL_CC11_CC32",
             "CCL_CC12_CC32",
-            "CCL_CC1_CC32",
+            "CCL_CC12_CC33",
             "CCL_CC32_CC32",
             "CCL_CC32_CC33",
             "CCL_CC4_CC12",
             "CCL_CC4_CC24",
-            "CCL_CC4_CC32",
+            "CCL_CC4_CC33",
             "CCL_CC4_CC4",
+            "CCL_CC4_CC6",
             "CCL_CC4_CC7",
-            "CCL_CC4_CC9",
-            "CCL_CC6_CC9",
             "CCL_CC7_CC32",
             "CCL_CC9_CC32"
           ],
@@ -30646,11 +31017,9 @@
             "NSL_NS13_NS28",
             "NSL_NS16_NS1",
             "NSL_NS16_NS13",
-            "NSL_NS17_NS1",
             "NSL_NS1_NS16",
             "NSL_NS1_NS19",
             "NSL_NS1_NS28",
-            "NSL_NS21_NS1",
             "NSL_NS27_NS1",
             "NSL_NS28_NS1",
             "NSL_NS28_NS13",
@@ -30929,7 +31298,7 @@
           "route_ids": [
             "DTL_DT1_DT11",
             "DTL_DT1_DT14",
-            "DTL_DT1_DT35"
+            "DTL_DT1_DT37"
           ],
           "route_names": [
             "DT"
@@ -31005,7 +31374,9 @@
             "B2"
           ],
           "concourse_match_basis": "line_token",
-          "heading_verbatim": "B Platform ➔ DT35 Expo",
+          "gtfs_stop_id": "DT6_B",
+          "heading_source": "platform_heading_reviews",
+          "heading_verbatim": "Provisional: Towards DT37 Sungei Bedok",
           "label": "B",
           "level": "B3",
           "line_keys": [
@@ -31013,6 +31384,8 @@
           ],
           "line_or_area": "DTL Platform",
           "line_or_area_source": "caption",
+          "provisional": true,
+          "sgwiki_heading_verbatim": "B Platform ➔ DT35 Expo",
           "source_group_label": null,
           "source_row": 4
         }
@@ -31551,11 +31924,9 @@
           "name": "Kranji",
           "route_ids": [
             "NSL_NS16_NS1",
-            "NSL_NS17_NS1",
             "NSL_NS1_NS16",
             "NSL_NS1_NS19",
             "NSL_NS1_NS28",
-            "NSL_NS21_NS1",
             "NSL_NS27_NS1",
             "NSL_NS28_NS1",
             "NSL_NS28_NS7",
@@ -32078,21 +32449,17 @@
           "match_method": "station_code",
           "name": "Labrador Park",
           "route_ids": [
-            "CCL_CC11_CC32",
             "CCL_CC12_CC32",
-            "CCL_CC1_CC29",
-            "CCL_CC1_CC32",
+            "CCL_CC12_CC33",
             "CCL_CC29_CC32",
             "CCL_CC32_CC32",
             "CCL_CC32_CC33",
             "CCL_CC4_CC12",
             "CCL_CC4_CC24",
-            "CCL_CC4_CC29",
-            "CCL_CC4_CC32",
+            "CCL_CC4_CC33",
             "CCL_CC4_CC4",
+            "CCL_CC4_CC6",
             "CCL_CC4_CC7",
-            "CCL_CC4_CC9",
-            "CCL_CC6_CC9",
             "CCL_CC7_CC32",
             "CCL_CC9_CC32"
           ],
@@ -32384,9 +32751,7 @@
             "EWL_EW1_EW33",
             "EWL_EW24_EW33",
             "EWL_EW29_EW1",
-            "EWL_EW33_EW1",
-            "EWL_EW4_EW29",
-            "EWL_EW4_EW33"
+            "EWL_EW33_EW1"
           ],
           "route_names": [
             "EW"
@@ -32656,9 +33021,7 @@
             "EWL_EW1_EW33",
             "EWL_EW23_EW1",
             "EWL_EW29_EW1",
-            "EWL_EW33_EW1",
-            "EWL_EW4_EW29",
-            "EWL_EW4_EW33"
+            "EWL_EW33_EW1"
           ],
           "route_names": [
             "EW"
@@ -33375,13 +33738,14 @@
             "TEL_TE1_TE22",
             "TEL_TE1_TE26",
             "TEL_TE1_TE27",
-            "TEL_TE1_TE29",
+            "TEL_TE1_TE31",
             "TEL_TE1_TE9",
-            "TEL_TE3_TE26",
-            "TEL_TE3_TE29"
+            "TEL_TE3_TE31",
+            "TEL_TE3_TE9"
           ],
           "route_names": [
-            "TE"
+            "TE",
+            "TEL"
           ],
           "stop_code": "TE5",
           "stop_id": "TE5"
@@ -33422,7 +33786,9 @@
             "B1"
           ],
           "concourse_match_basis": "line_token",
-          "heading_verbatim": "A Platform ➔ TE29 Bayshore",
+          "gtfs_stop_id": "TE5_A",
+          "heading_source": "platform_heading_reviews",
+          "heading_verbatim": "Provisional: Towards TE31 Sungei Bedok",
           "label": "A",
           "level": "B2",
           "line_keys": [
@@ -33430,6 +33796,8 @@
           ],
           "line_or_area": "TEL Platform",
           "line_or_area_source": "caption",
+          "provisional": true,
+          "sgwiki_heading_verbatim": "A Platform ➔ TE29 Bayshore",
           "source_group_label": null,
           "source_row": 3
         },
@@ -33807,7 +34175,7 @@
           "name": "Little India",
           "route_ids": [
             "DTL_DT1_DT14",
-            "DTL_DT1_DT35",
+            "DTL_DT1_DT37",
             "NEL_NE1_NE18",
             "NEL_NE3_NE18"
           ],
@@ -33944,7 +34312,9 @@
             "B2"
           ],
           "concourse_match_basis": "line_token",
-          "heading_verbatim": "B Platform ➔ DT35 Expo",
+          "gtfs_stop_id": "DT12_B",
+          "heading_source": "platform_heading_reviews",
+          "heading_verbatim": "Provisional: Towards DT37 Sungei Bedok",
           "label": "B",
           "level": "B3",
           "line_keys": [
@@ -33952,6 +34322,8 @@
           ],
           "line_or_area": "DTL Platform",
           "line_or_area_source": "caption",
+          "provisional": true,
+          "sgwiki_heading_verbatim": "B Platform ➔ DT35 Expo",
           "source_group_label": null,
           "source_row": 6
         }
@@ -34181,13 +34553,15 @@
           "match_method": "station_code",
           "name": "Lorong Chuan",
           "route_ids": [
-            "CCL_CC11_CC32",
-            "CCL_CC12_CC26",
             "CCL_CC12_CC32",
+            "CCL_CC12_CC33",
             "CCL_CC17_CC32",
-            "CCL_CC1_CC29",
-            "CCL_CC1_CC32",
+            "CCL_CC17_CC33",
+            "CCL_CC1_CC17",
+            "CCL_CC1_CC23",
+            "CCL_CC23_CC33",
             "CCL_CC26_CC32",
+            "CCL_CC26_CC33",
             "CCL_CC29_CC32",
             "CCL_CC32_CC32",
             "CCL_CC32_CC33",
@@ -34195,13 +34569,12 @@
             "CCL_CC4_CC17",
             "CCL_CC4_CC23",
             "CCL_CC4_CC26",
-            "CCL_CC4_CC29",
-            "CCL_CC4_CC32",
+            "CCL_CC4_CC33",
             "CCL_CC4_CC4",
+            "CCL_CC4_CC6",
             "CCL_CC4_CC7",
-            "CCL_CC4_CC9",
-            "CCL_CC6_CC9",
             "CCL_CC7_CC32",
+            "CCL_CC9_CC17",
             "CCL_CC9_CC32"
           ],
           "route_names": [
@@ -34691,11 +35064,15 @@
           "name": "MacPherson",
           "route_ids": [
             "CCL_CC11_CC32",
+            "CCL_CC11_CC33",
             "CCL_CC17_CC32",
+            "CCL_CC17_CC33",
             "CCL_CC1_CC11",
-            "CCL_CC1_CC29",
-            "CCL_CC1_CC32",
+            "CCL_CC1_CC17",
+            "CCL_CC1_CC23",
+            "CCL_CC23_CC33",
             "CCL_CC26_CC32",
+            "CCL_CC26_CC33",
             "CCL_CC29_CC32",
             "CCL_CC32_CC32",
             "CCL_CC32_CC33",
@@ -34703,16 +35080,15 @@
             "CCL_CC4_CC17",
             "CCL_CC4_CC23",
             "CCL_CC4_CC26",
-            "CCL_CC4_CC29",
-            "CCL_CC4_CC32",
+            "CCL_CC4_CC33",
             "CCL_CC4_CC4",
+            "CCL_CC4_CC6",
             "CCL_CC4_CC7",
-            "CCL_CC4_CC9",
-            "CCL_CC6_CC9",
             "CCL_CC7_CC32",
+            "CCL_CC9_CC17",
             "CCL_CC9_CC32",
-            "DTL_DT19_DT35",
-            "DTL_DT1_DT35"
+            "DTL_DT19_DT37",
+            "DTL_DT1_DT37"
           ],
           "route_names": [
             "CC",
@@ -34847,7 +35223,9 @@
             "B2"
           ],
           "concourse_match_basis": "line_token",
-          "heading_verbatim": "D Platform ➔ DT35 Expo",
+          "gtfs_stop_id": "DT26_B",
+          "heading_source": "platform_heading_reviews",
+          "heading_verbatim": "Provisional: Towards DT37 Sungei Bedok",
           "label": "D",
           "level": "B4",
           "line_keys": [
@@ -34855,6 +35233,8 @@
           ],
           "line_or_area": "DTL Platform",
           "line_or_area_source": "caption",
+          "provisional": true,
+          "sgwiki_heading_verbatim": "D Platform ➔ DT35 Expo",
           "source_group_label": null,
           "source_row": 6
         }
@@ -35205,20 +35585,24 @@
           "name": "Marina Bay",
           "route_ids": [
             "CCL_CC11_CC32",
+            "CCL_CC11_CC33",
+            "CCL_CC12_CC33",
             "CCL_CC17_CC32",
+            "CCL_CC17_CC33",
+            "CCL_CC23_CC33",
             "CCL_CC26_CC32",
+            "CCL_CC26_CC33",
             "CCL_CC29_CC32",
             "CCL_CC32_CC32",
             "CCL_CC32_CC33",
             "CCL_CC4_CC12",
             "CCL_CC4_CC24",
             "CCL_CC4_CC31",
+            "CCL_CC4_CC33",
             "CCL_CC4_CC4",
+            "CCL_CC4_CC6",
             "CCL_CC4_CC7",
-            "CCL_CC4_CC9",
-            "CCL_CC6_CC9",
             "NSL_NS13_NS28",
-            "NSL_NS16_NS28",
             "NSL_NS17_NS28",
             "NSL_NS1_NS28",
             "NSL_NS27_NS1",
@@ -35227,19 +35611,19 @@
             "NSL_NS28_NS16",
             "NSL_NS28_NS7",
             "NSL_NS7_NS28",
-            "TEL_TE14_TE29",
-            "TEL_TE17_TE29",
+            "TEL_TE14_TE31",
+            "TEL_TE17_TE31",
             "TEL_TE1_TE22",
             "TEL_TE1_TE26",
             "TEL_TE1_TE27",
-            "TEL_TE1_TE29",
-            "TEL_TE3_TE26",
-            "TEL_TE3_TE29",
-            "TEL_TE9_TE29"
+            "TEL_TE1_TE31",
+            "TEL_TE3_TE31",
+            "TEL_TE9_TE31"
           ],
           "route_names": [
             "CC",
             "NS",
+            "TEL",
             "TE"
           ],
           "stop_code": "CC33",
@@ -35402,7 +35786,9 @@
             "B1"
           ],
           "concourse_match_basis": "line_token",
-          "heading_verbatim": "E Platform ➔ TE29 Bayshore",
+          "gtfs_stop_id": "TE20_A",
+          "heading_source": "platform_heading_reviews",
+          "heading_verbatim": "Provisional: Towards TE31 Sungei Bedok",
           "label": "E",
           "level": "B4",
           "line_keys": [
@@ -35410,6 +35796,8 @@
           ],
           "line_or_area": "TEL Upper Platform",
           "line_or_area_source": "caption",
+          "provisional": true,
+          "sgwiki_heading_verbatim": "E Platform ➔ TE29 Bayshore",
           "source_group_label": null,
           "source_row": 10
         },
@@ -35626,7 +36014,6 @@
           "name": "Marina South Pier",
           "route_ids": [
             "NSL_NS13_NS28",
-            "NSL_NS16_NS28",
             "NSL_NS17_NS28",
             "NSL_NS1_NS28",
             "NSL_NS28_NS1",
@@ -36099,17 +36486,18 @@
           "match_method": "station_code",
           "name": "Marine Parade",
           "route_ids": [
-            "TEL_TE14_TE29",
-            "TEL_TE17_TE29",
+            "TEL_TE14_TE31",
+            "TEL_TE17_TE31",
             "TEL_TE1_TE26",
             "TEL_TE1_TE27",
-            "TEL_TE1_TE29",
-            "TEL_TE22_TE29",
-            "TEL_TE3_TE26",
-            "TEL_TE3_TE29",
-            "TEL_TE9_TE29"
+            "TEL_TE1_TE31",
+            "TEL_TE22_TE31",
+            "TEL_TE26_TE31",
+            "TEL_TE3_TE31",
+            "TEL_TE9_TE31"
           ],
           "route_names": [
+            "TEL",
             "TE"
           ],
           "stop_code": "TE26",
@@ -36151,7 +36539,9 @@
             "B1"
           ],
           "concourse_match_basis": "line_token",
-          "heading_verbatim": "A Platform ➔ TE29 Bayshore",
+          "gtfs_stop_id": "TE26_A",
+          "heading_source": "platform_heading_reviews",
+          "heading_verbatim": "Provisional: Towards TE31 Sungei Bedok",
           "label": "A",
           "level": "B2",
           "line_keys": [
@@ -36159,6 +36549,8 @@
           ],
           "line_or_area": "TEL Platform",
           "line_or_area_source": "caption",
+          "provisional": true,
+          "sgwiki_heading_verbatim": "A Platform ➔ TE29 Bayshore",
           "source_group_label": null,
           "source_row": 3
         },
@@ -36642,16 +37034,18 @@
           "match_method": "station_code",
           "name": "Marine Terrace",
           "route_ids": [
-            "TEL_TE14_TE29",
-            "TEL_TE17_TE29",
+            "TEL_TE14_TE31",
+            "TEL_TE17_TE31",
             "TEL_TE1_TE27",
-            "TEL_TE1_TE29",
-            "TEL_TE22_TE29",
-            "TEL_TE27_TE29",
-            "TEL_TE3_TE29",
-            "TEL_TE9_TE29"
+            "TEL_TE1_TE31",
+            "TEL_TE22_TE31",
+            "TEL_TE26_TE31",
+            "TEL_TE27_TE31",
+            "TEL_TE3_TE31",
+            "TEL_TE9_TE31"
           ],
           "route_names": [
+            "TEL",
             "TE"
           ],
           "stop_code": "TE27",
@@ -36693,7 +37087,9 @@
             "B1"
           ],
           "concourse_match_basis": "line_token",
-          "heading_verbatim": "A Platform ➔ TE29 Bayshore",
+          "gtfs_stop_id": "TE27_A",
+          "heading_source": "platform_heading_reviews",
+          "heading_verbatim": "Provisional: Towards TE31 Sungei Bedok",
           "label": "A",
           "level": "B2",
           "line_keys": [
@@ -36701,6 +37097,8 @@
           ],
           "line_or_area": "TEL Platform",
           "line_or_area_source": "caption",
+          "provisional": true,
+          "sgwiki_heading_verbatim": "A Platform ➔ TE29 Bayshore",
           "source_group_label": null,
           "source_row": 3
         },
@@ -36971,11 +37369,9 @@
           "name": "Marsiling",
           "route_ids": [
             "NSL_NS16_NS1",
-            "NSL_NS17_NS1",
             "NSL_NS1_NS16",
             "NSL_NS1_NS19",
             "NSL_NS1_NS28",
-            "NSL_NS21_NS1",
             "NSL_NS27_NS1",
             "NSL_NS28_NS1",
             "NSL_NS28_NS7",
@@ -37288,13 +37684,15 @@
           "match_method": "station_code",
           "name": "Marymount",
           "route_ids": [
-            "CCL_CC11_CC32",
-            "CCL_CC12_CC26",
             "CCL_CC12_CC32",
+            "CCL_CC12_CC33",
             "CCL_CC17_CC32",
-            "CCL_CC1_CC29",
-            "CCL_CC1_CC32",
+            "CCL_CC17_CC33",
+            "CCL_CC1_CC17",
+            "CCL_CC1_CC23",
+            "CCL_CC23_CC33",
             "CCL_CC26_CC32",
+            "CCL_CC26_CC33",
             "CCL_CC29_CC32",
             "CCL_CC32_CC32",
             "CCL_CC32_CC33",
@@ -37302,13 +37700,12 @@
             "CCL_CC4_CC17",
             "CCL_CC4_CC23",
             "CCL_CC4_CC26",
-            "CCL_CC4_CC29",
-            "CCL_CC4_CC32",
+            "CCL_CC4_CC33",
             "CCL_CC4_CC4",
+            "CCL_CC4_CC6",
             "CCL_CC4_CC7",
-            "CCL_CC4_CC9",
-            "CCL_CC6_CC9",
             "CCL_CC7_CC32",
+            "CCL_CC9_CC17",
             "CCL_CC9_CC32"
           ],
           "route_names": [
@@ -37588,8 +37985,8 @@
           "match_method": "station_code",
           "name": "Mattar",
           "route_ids": [
-            "DTL_DT19_DT35",
-            "DTL_DT1_DT35"
+            "DTL_DT19_DT37",
+            "DTL_DT1_DT37"
           ],
           "route_names": [
             "DT"
@@ -37660,7 +38057,9 @@
             "B2"
           ],
           "concourse_match_basis": "line_token",
-          "heading_verbatim": "B Platform ➔ DT35 Expo",
+          "gtfs_stop_id": "DT25_B",
+          "heading_source": "platform_heading_reviews",
+          "heading_verbatim": "Provisional: Towards DT37 Sungei Bedok",
           "label": "B",
           "level": "B4",
           "line_keys": [
@@ -37668,6 +38067,8 @@
           ],
           "line_or_area": "DTL Platform",
           "line_or_area_source": "caption",
+          "provisional": true,
+          "sgwiki_heading_verbatim": "B Platform ➔ DT35 Expo",
           "source_group_label": null,
           "source_row": 5
         }
@@ -37941,17 +38342,17 @@
           "match_method": "station_code",
           "name": "Maxwell",
           "route_ids": [
-            "TEL_TE14_TE29",
-            "TEL_TE17_TE29",
+            "TEL_TE14_TE31",
+            "TEL_TE17_TE31",
             "TEL_TE1_TE22",
             "TEL_TE1_TE26",
             "TEL_TE1_TE27",
-            "TEL_TE1_TE29",
-            "TEL_TE3_TE26",
-            "TEL_TE3_TE29",
-            "TEL_TE9_TE29"
+            "TEL_TE1_TE31",
+            "TEL_TE3_TE31",
+            "TEL_TE9_TE31"
           ],
           "route_names": [
+            "TEL",
             "TE"
           ],
           "stop_code": "TE18",
@@ -37993,7 +38394,9 @@
             "B1"
           ],
           "concourse_match_basis": "line_token",
-          "heading_verbatim": "A Platform ➔ TE29 Bayshore",
+          "gtfs_stop_id": "TE18_A",
+          "heading_source": "platform_heading_reviews",
+          "heading_verbatim": "Provisional: Towards TE31 Sungei Bedok",
           "label": "A",
           "level": "B2",
           "line_keys": [
@@ -38001,6 +38404,8 @@
           ],
           "line_or_area": "TEL Upper Platform",
           "line_or_area_source": "caption",
+          "provisional": true,
+          "sgwiki_heading_verbatim": "A Platform ➔ TE29 Bayshore",
           "source_group_label": null,
           "source_row": 4
         },
@@ -38443,13 +38848,14 @@
             "TEL_TE1_TE22",
             "TEL_TE1_TE26",
             "TEL_TE1_TE27",
-            "TEL_TE1_TE29",
+            "TEL_TE1_TE31",
             "TEL_TE1_TE9",
-            "TEL_TE3_TE26",
-            "TEL_TE3_TE29"
+            "TEL_TE3_TE31",
+            "TEL_TE3_TE9"
           ],
           "route_names": [
-            "TE"
+            "TE",
+            "TEL"
           ],
           "stop_code": "TE6",
           "stop_id": "TE6"
@@ -38490,7 +38896,9 @@
             "B2"
           ],
           "concourse_match_basis": "line_token",
-          "heading_verbatim": "A Platform ➔ TE29 Bayshore",
+          "gtfs_stop_id": "TE6_A",
+          "heading_source": "platform_heading_reviews",
+          "heading_verbatim": "Provisional: Towards TE31 Sungei Bedok",
           "label": "A",
           "level": "B4",
           "line_keys": [
@@ -38498,6 +38906,8 @@
           ],
           "line_or_area": "TEL Platform",
           "line_or_area_source": "caption",
+          "provisional": true,
+          "sgwiki_heading_verbatim": "A Platform ➔ TE29 Bayshore",
           "source_group_label": null,
           "source_row": 5
         },
@@ -39064,11 +39474,16 @@
           "name": "Mountbatten",
           "route_ids": [
             "CCL_CC11_CC32",
+            "CCL_CC11_CC33",
             "CCL_CC17_CC32",
+            "CCL_CC17_CC33",
             "CCL_CC1_CC11",
-            "CCL_CC1_CC29",
-            "CCL_CC1_CC32",
+            "CCL_CC1_CC17",
+            "CCL_CC1_CC23",
+            "CCL_CC1_CC7",
+            "CCL_CC23_CC33",
             "CCL_CC26_CC32",
+            "CCL_CC26_CC33",
             "CCL_CC29_CC32",
             "CCL_CC32_CC32",
             "CCL_CC32_CC33",
@@ -39076,9 +39491,9 @@
             "CCL_CC4_CC17",
             "CCL_CC4_CC23",
             "CCL_CC4_CC26",
-            "CCL_CC4_CC29",
-            "CCL_CC4_CC32",
+            "CCL_CC4_CC33",
             "CCL_CC4_CC4",
+            "CCL_CC4_CC6",
             "CCL_CC4_CC7",
             "CCL_CC7_CC32"
           ],
@@ -39362,13 +39777,13 @@
             "TEL_TE1_TE22",
             "TEL_TE1_TE26",
             "TEL_TE1_TE27",
-            "TEL_TE1_TE29",
-            "TEL_TE3_TE26",
-            "TEL_TE3_TE29",
-            "TEL_TE9_TE29"
+            "TEL_TE1_TE31",
+            "TEL_TE3_TE31",
+            "TEL_TE9_TE31"
           ],
           "route_names": [
-            "TE"
+            "TE",
+            "TEL"
           ],
           "stop_code": "TE12",
           "stop_id": "TE12"
@@ -39409,7 +39824,9 @@
             "B1"
           ],
           "concourse_match_basis": "line_token",
-          "heading_verbatim": "A Platform ➔ TE29 Bayshore",
+          "gtfs_stop_id": "TE12_A",
+          "heading_source": "platform_heading_reviews",
+          "heading_verbatim": "Provisional: Towards TE31 Sungei Bedok",
           "label": "A",
           "level": "B1",
           "line_keys": [
@@ -39417,6 +39834,8 @@
           ],
           "line_or_area": "TEL Upper Platform",
           "line_or_area_source": "caption",
+          "provisional": true,
+          "sgwiki_heading_verbatim": "A Platform ➔ TE29 Bayshore",
           "source_group_label": null,
           "source_row": 3
         },
@@ -39746,13 +40165,11 @@
           "route_ids": [
             "DTL_DT1_DT11",
             "DTL_DT1_DT14",
-            "DTL_DT1_DT35",
+            "DTL_DT1_DT37",
             "NSL_NS13_NS26",
             "NSL_NS13_NS28",
-            "NSL_NS16_NS28",
             "NSL_NS17_NS28",
             "NSL_NS1_NS28",
-            "NSL_NS21_NS1",
             "NSL_NS27_NS1",
             "NSL_NS28_NS1",
             "NSL_NS28_NS13",
@@ -39893,7 +40310,9 @@
             "B2"
           ],
           "concourse_match_basis": "line_token",
-          "heading_verbatim": "B Platform ➔ DT35 Expo",
+          "gtfs_stop_id": "DT11_B",
+          "heading_source": "platform_heading_reviews",
+          "heading_verbatim": "Provisional: Towards DT37 Sungei Bedok",
           "label": "B",
           "level": "B4",
           "line_keys": [
@@ -39901,6 +40320,8 @@
           ],
           "line_or_area": "DTL Platform",
           "line_or_area_source": "caption",
+          "provisional": true,
+          "sgwiki_heading_verbatim": "B Platform ➔ DT35 Expo",
           "source_group_label": null,
           "source_row": 7
         }
@@ -40350,12 +40771,17 @@
           "name": "Nicoll Highway",
           "route_ids": [
             "CCL_CC11_CC32",
+            "CCL_CC11_CC33",
             "CCL_CC17_CC32",
+            "CCL_CC17_CC33",
             "CCL_CC1_CC11",
-            "CCL_CC1_CC29",
-            "CCL_CC1_CC32",
+            "CCL_CC1_CC17",
+            "CCL_CC1_CC23",
             "CCL_CC1_CC6",
+            "CCL_CC1_CC7",
+            "CCL_CC23_CC33",
             "CCL_CC26_CC32",
+            "CCL_CC26_CC33",
             "CCL_CC29_CC32",
             "CCL_CC32_CC32",
             "CCL_CC32_CC33",
@@ -40363,11 +40789,8 @@
             "CCL_CC4_CC17",
             "CCL_CC4_CC23",
             "CCL_CC4_CC26",
-            "CCL_CC4_CC29",
-            "CCL_CC4_CC32",
-            "CCL_CC4_CC4",
-            "CCL_CC4_CC6",
-            "CCL_CC6_CC9"
+            "CCL_CC4_CC33",
+            "CCL_CC4_CC4"
           ],
           "route_names": [
             "CC"
@@ -40675,10 +41098,8 @@
           "route_ids": [
             "NSL_NS13_NS26",
             "NSL_NS13_NS28",
-            "NSL_NS16_NS28",
             "NSL_NS17_NS28",
             "NSL_NS1_NS28",
-            "NSL_NS21_NS1",
             "NSL_NS27_NS1",
             "NSL_NS28_NS1",
             "NSL_NS28_NS13",
@@ -41341,24 +41762,22 @@
           "match_method": "station_code",
           "name": "one-north",
           "route_ids": [
-            "CCL_CC11_CC32",
-            "CCL_CC12_CC26",
             "CCL_CC12_CC32",
-            "CCL_CC1_CC29",
-            "CCL_CC1_CC32",
+            "CCL_CC12_CC33",
+            "CCL_CC1_CC23",
+            "CCL_CC23_CC33",
             "CCL_CC26_CC32",
+            "CCL_CC26_CC33",
             "CCL_CC29_CC32",
             "CCL_CC32_CC32",
             "CCL_CC32_CC33",
             "CCL_CC4_CC12",
             "CCL_CC4_CC23",
             "CCL_CC4_CC26",
-            "CCL_CC4_CC29",
-            "CCL_CC4_CC32",
+            "CCL_CC4_CC33",
             "CCL_CC4_CC4",
+            "CCL_CC4_CC6",
             "CCL_CC4_CC7",
-            "CCL_CC4_CC9",
-            "CCL_CC6_CC9",
             "CCL_CC7_CC32",
             "CCL_CC9_CC32"
           ],
@@ -42161,7 +42580,6 @@
           "route_ids": [
             "NSL_NS13_NS26",
             "NSL_NS13_NS28",
-            "NSL_NS16_NS28",
             "NSL_NS17_NS28",
             "NSL_NS1_NS28",
             "NSL_NS27_NS1",
@@ -42170,19 +42588,19 @@
             "NSL_NS28_NS16",
             "NSL_NS28_NS7",
             "NSL_NS7_NS28",
-            "TEL_TE14_TE29",
+            "TEL_TE14_TE31",
             "TEL_TE1_TE14",
             "TEL_TE1_TE17",
             "TEL_TE1_TE22",
             "TEL_TE1_TE26",
             "TEL_TE1_TE27",
-            "TEL_TE1_TE29",
-            "TEL_TE3_TE26",
-            "TEL_TE3_TE29",
-            "TEL_TE9_TE29"
+            "TEL_TE1_TE31",
+            "TEL_TE3_TE31",
+            "TEL_TE9_TE31"
           ],
           "route_names": [
             "NS",
+            "TEL",
             "TE"
           ],
           "stop_code": "NS22",
@@ -42278,7 +42696,9 @@
             "B2"
           ],
           "concourse_match_basis": "line_token",
-          "heading_verbatim": "C Platform ➔ TE29 Bayshore",
+          "gtfs_stop_id": "TE14_A",
+          "heading_source": "platform_heading_reviews",
+          "heading_verbatim": "Provisional: Towards TE31 Sungei Bedok",
           "label": "C",
           "level": "B3",
           "line_keys": [
@@ -42286,6 +42706,8 @@
           ],
           "line_or_area": "TEL Platform",
           "line_or_area_source": "caption",
+          "provisional": true,
+          "sgwiki_heading_verbatim": "C Platform ➔ TE29 Bayshore",
           "source_group_label": null,
           "source_row": 6
         },
@@ -42587,13 +43009,13 @@
             "TEL_TE1_TE22",
             "TEL_TE1_TE26",
             "TEL_TE1_TE27",
-            "TEL_TE1_TE29",
-            "TEL_TE3_TE26",
-            "TEL_TE3_TE29",
-            "TEL_TE9_TE29"
+            "TEL_TE1_TE31",
+            "TEL_TE3_TE31",
+            "TEL_TE9_TE31"
           ],
           "route_names": [
-            "TE"
+            "TE",
+            "TEL"
           ],
           "stop_code": "TE13",
           "stop_id": "TE13"
@@ -42634,7 +43056,9 @@
             "B2"
           ],
           "concourse_match_basis": "line_token",
-          "heading_verbatim": "A Platform ➔ TE29 Bayshore",
+          "gtfs_stop_id": "TE13_A",
+          "heading_source": "platform_heading_reviews",
+          "heading_verbatim": "Provisional: Towards TE31 Sungei Bedok",
           "label": "A",
           "level": "B3",
           "line_keys": [
@@ -42642,6 +43066,8 @@
           ],
           "line_or_area": "TEL Platform",
           "line_or_area_source": "caption",
+          "provisional": true,
+          "sgwiki_heading_verbatim": "A Platform ➔ TE29 Bayshore",
           "source_group_label": null,
           "source_row": 4
         },
@@ -43217,24 +43643,22 @@
             "EWL_EW23_EW1",
             "EWL_EW29_EW1",
             "EWL_EW33_EW1",
-            "EWL_EW4_EW29",
-            "EWL_EW4_EW33",
             "NEL_NE1_NE18",
             "NEL_NE3_NE18",
-            "TEL_TE14_TE29",
-            "TEL_TE17_TE29",
+            "TEL_TE14_TE31",
+            "TEL_TE17_TE31",
             "TEL_TE1_TE17",
             "TEL_TE1_TE22",
             "TEL_TE1_TE26",
             "TEL_TE1_TE27",
-            "TEL_TE1_TE29",
-            "TEL_TE3_TE26",
-            "TEL_TE3_TE29",
-            "TEL_TE9_TE29"
+            "TEL_TE1_TE31",
+            "TEL_TE3_TE31",
+            "TEL_TE9_TE31"
           ],
           "route_names": [
             "EW",
             "NE",
+            "TEL",
             "TE"
           ],
           "stop_code": "EW16",
@@ -43343,7 +43767,9 @@
             "B1"
           ],
           "concourse_match_basis": "line_token",
-          "heading_verbatim": "E Platform ➔ TE29 Bayshore",
+          "gtfs_stop_id": "TE17_A",
+          "heading_source": "platform_heading_reviews",
+          "heading_verbatim": "Provisional: Towards TE31 Sungei Bedok",
           "label": "E",
           "level": "B2",
           "line_keys": [
@@ -43351,6 +43777,8 @@
           ],
           "line_or_area": "TEL Platform",
           "line_or_area_source": "caption",
+          "provisional": true,
+          "sgwiki_heading_verbatim": "E Platform ➔ TE29 Bayshore",
           "source_group_label": null,
           "source_row": 5
         },
@@ -43638,24 +44066,20 @@
           "match_method": "station_code",
           "name": "Pasir Panjang",
           "route_ids": [
-            "CCL_CC11_CC32",
-            "CCL_CC12_CC26",
             "CCL_CC12_CC32",
-            "CCL_CC1_CC29",
-            "CCL_CC1_CC32",
+            "CCL_CC12_CC33",
             "CCL_CC26_CC32",
+            "CCL_CC26_CC33",
             "CCL_CC29_CC32",
             "CCL_CC32_CC32",
             "CCL_CC32_CC33",
             "CCL_CC4_CC12",
             "CCL_CC4_CC24",
             "CCL_CC4_CC26",
-            "CCL_CC4_CC29",
-            "CCL_CC4_CC32",
+            "CCL_CC4_CC33",
             "CCL_CC4_CC4",
+            "CCL_CC4_CC6",
             "CCL_CC4_CC7",
-            "CCL_CC4_CC9",
-            "CCL_CC6_CC9",
             "CCL_CC7_CC32",
             "CCL_CC9_CC32"
           ],
@@ -44506,11 +44930,15 @@
           "name": "Paya Lebar",
           "route_ids": [
             "CCL_CC11_CC32",
+            "CCL_CC11_CC33",
             "CCL_CC17_CC32",
+            "CCL_CC17_CC33",
             "CCL_CC1_CC11",
-            "CCL_CC1_CC29",
-            "CCL_CC1_CC32",
+            "CCL_CC1_CC17",
+            "CCL_CC1_CC23",
+            "CCL_CC23_CC33",
             "CCL_CC26_CC32",
+            "CCL_CC26_CC33",
             "CCL_CC29_CC32",
             "CCL_CC32_CC32",
             "CCL_CC32_CC33",
@@ -44518,21 +44946,18 @@
             "CCL_CC4_CC17",
             "CCL_CC4_CC23",
             "CCL_CC4_CC26",
-            "CCL_CC4_CC29",
-            "CCL_CC4_CC32",
+            "CCL_CC4_CC33",
             "CCL_CC4_CC4",
+            "CCL_CC4_CC6",
             "CCL_CC4_CC7",
-            "CCL_CC4_CC9",
-            "CCL_CC6_CC9",
             "CCL_CC7_CC32",
+            "CCL_CC9_CC17",
             "CCL_CC9_CC32",
             "EWL_EW1_EW29",
             "EWL_EW1_EW33",
             "EWL_EW23_EW1",
             "EWL_EW29_EW1",
-            "EWL_EW33_EW1",
-            "EWL_EW4_EW29",
-            "EWL_EW4_EW33"
+            "EWL_EW33_EW1"
           ],
           "route_names": [
             "CC",
@@ -45591,9 +46016,7 @@
             "EWL_EW1_EW33",
             "EWL_EW24_EW33",
             "EWL_EW29_EW1",
-            "EWL_EW33_EW1",
-            "EWL_EW4_EW29",
-            "EWL_EW4_EW33"
+            "EWL_EW33_EW1"
           ],
           "route_names": [
             "EW"
@@ -46274,8 +46697,8 @@
           "route_ids": [
             "CCL_CC11_CC32",
             "CCL_CC12_CC32",
+            "CCL_CC12_CC33",
             "CCL_CC17_CC32",
-            "CCL_CC1_CC32",
             "CCL_CC26_CC32",
             "CCL_CC29_CC32",
             "CCL_CC32_CC32",
@@ -46283,11 +46706,10 @@
             "CCL_CC4_CC12",
             "CCL_CC4_CC24",
             "CCL_CC4_CC31",
-            "CCL_CC4_CC32",
+            "CCL_CC4_CC33",
             "CCL_CC4_CC4",
+            "CCL_CC4_CC6",
             "CCL_CC4_CC7",
-            "CCL_CC4_CC9",
-            "CCL_CC6_CC9",
             "CCL_CC7_CC32",
             "CCL_CC9_CC32"
           ],
@@ -46689,13 +47111,17 @@
           "name": "Promenade",
           "route_ids": [
             "CCL_CC11_CC32",
+            "CCL_CC11_CC33",
             "CCL_CC17_CC32",
+            "CCL_CC17_CC33",
             "CCL_CC1_CC11",
-            "CCL_CC1_CC29",
-            "CCL_CC1_CC32",
-            "CCL_CC1_CC4",
+            "CCL_CC1_CC17",
+            "CCL_CC1_CC23",
             "CCL_CC1_CC6",
+            "CCL_CC1_CC7",
+            "CCL_CC23_CC33",
             "CCL_CC26_CC32",
+            "CCL_CC26_CC33",
             "CCL_CC29_CC32",
             "CCL_CC32_CC32",
             "CCL_CC32_CC33",
@@ -46705,15 +47131,12 @@
             "CCL_CC4_CC23",
             "CCL_CC4_CC24",
             "CCL_CC4_CC26",
-            "CCL_CC4_CC29",
             "CCL_CC4_CC31",
-            "CCL_CC4_CC32",
+            "CCL_CC4_CC33",
             "CCL_CC4_CC4",
             "CCL_CC4_CC6",
             "CCL_CC4_CC7",
-            "CCL_CC4_CC9",
-            "CCL_CC6_CC9",
-            "DTL_DT1_DT35"
+            "DTL_DT1_DT37"
           ],
           "route_names": [
             "CC",
@@ -46817,7 +47240,9 @@
             "B4"
           ],
           "concourse_match_basis": "line_token",
-          "heading_verbatim": "D Platform ➔ DT35 Expo",
+          "gtfs_stop_id": "DT15_B",
+          "heading_source": "platform_heading_reviews",
+          "heading_verbatim": "Provisional: Towards DT37 Sungei Bedok",
           "label": "D",
           "level": "B6",
           "line_keys": [
@@ -46825,6 +47250,8 @@
           ],
           "line_or_area": "DTL Upper Platform",
           "line_or_area_source": "caption",
+          "provisional": true,
+          "sgwiki_heading_verbatim": "D Platform ➔ DT35 Expo",
           "source_group_label": null,
           "source_row": 9
         },
@@ -48167,9 +48594,7 @@
             "EWL_EW1_EW33",
             "EWL_EW23_EW1",
             "EWL_EW29_EW1",
-            "EWL_EW33_EW1",
-            "EWL_EW4_EW29",
-            "EWL_EW4_EW33"
+            "EWL_EW33_EW1"
           ],
           "route_names": [
             "EW"
@@ -48891,11 +49316,8 @@
             "EWL_EW23_EW1",
             "EWL_EW29_EW1",
             "EWL_EW33_EW1",
-            "EWL_EW4_EW29",
-            "EWL_EW4_EW33",
             "NSL_NS13_NS26",
             "NSL_NS13_NS28",
-            "NSL_NS16_NS28",
             "NSL_NS17_NS28",
             "NSL_NS1_NS28",
             "NSL_NS27_NS1",
@@ -49508,9 +49930,7 @@
             "EWL_EW1_EW33",
             "EWL_EW23_EW1",
             "EWL_EW29_EW1",
-            "EWL_EW33_EW1",
-            "EWL_EW4_EW29",
-            "EWL_EW4_EW33"
+            "EWL_EW33_EW1"
           ],
           "route_names": [
             "EW"
@@ -50308,7 +50728,7 @@
           "name": "Rochor",
           "route_ids": [
             "DTL_DT1_DT14",
-            "DTL_DT1_DT35"
+            "DTL_DT1_DT37"
           ],
           "route_names": [
             "DT"
@@ -50384,7 +50804,9 @@
             "B2"
           ],
           "concourse_match_basis": "line_token",
-          "heading_verbatim": "B Platform ➔ DT35 Expo",
+          "gtfs_stop_id": "DT13_B",
+          "heading_source": "platform_heading_reviews",
+          "heading_verbatim": "Provisional: Towards DT37 Sungei Bedok",
           "label": "B",
           "level": "B3",
           "line_keys": [
@@ -50392,6 +50814,8 @@
           ],
           "line_or_area": "DTL Platform",
           "line_or_area_source": "caption",
+          "provisional": true,
+          "sgwiki_heading_verbatim": "B Platform ➔ DT35 Expo",
           "source_group_label": null,
           "source_row": 4
         }
@@ -51799,11 +52223,9 @@
           "name": "Sembawang",
           "route_ids": [
             "NSL_NS16_NS1",
-            "NSL_NS17_NS1",
             "NSL_NS1_NS16",
             "NSL_NS1_NS19",
             "NSL_NS1_NS28",
-            "NSL_NS21_NS1",
             "NSL_NS27_NS1",
             "NSL_NS28_NS1",
             "NSL_NS28_NS7",
@@ -53090,13 +53512,15 @@
           "match_method": "station_code",
           "name": "Serangoon",
           "route_ids": [
-            "CCL_CC11_CC32",
-            "CCL_CC12_CC26",
             "CCL_CC12_CC32",
+            "CCL_CC12_CC33",
             "CCL_CC17_CC32",
-            "CCL_CC1_CC29",
-            "CCL_CC1_CC32",
+            "CCL_CC17_CC33",
+            "CCL_CC1_CC17",
+            "CCL_CC1_CC23",
+            "CCL_CC23_CC33",
             "CCL_CC26_CC32",
+            "CCL_CC26_CC33",
             "CCL_CC29_CC32",
             "CCL_CC32_CC32",
             "CCL_CC32_CC33",
@@ -53104,13 +53528,12 @@
             "CCL_CC4_CC17",
             "CCL_CC4_CC23",
             "CCL_CC4_CC26",
-            "CCL_CC4_CC29",
-            "CCL_CC4_CC32",
+            "CCL_CC4_CC33",
             "CCL_CC4_CC4",
+            "CCL_CC4_CC6",
             "CCL_CC4_CC7",
-            "CCL_CC4_CC9",
-            "CCL_CC6_CC9",
             "CCL_CC7_CC32",
+            "CCL_CC9_CC17",
             "CCL_CC9_CC32",
             "NEL_NE1_NE18",
             "NEL_NE3_NE18"
@@ -53597,17 +54020,17 @@
           "match_method": "station_code",
           "name": "Shenton Way",
           "route_ids": [
-            "TEL_TE14_TE29",
-            "TEL_TE17_TE29",
+            "TEL_TE14_TE31",
+            "TEL_TE17_TE31",
             "TEL_TE1_TE22",
             "TEL_TE1_TE26",
             "TEL_TE1_TE27",
-            "TEL_TE1_TE29",
-            "TEL_TE3_TE26",
-            "TEL_TE3_TE29",
-            "TEL_TE9_TE29"
+            "TEL_TE1_TE31",
+            "TEL_TE3_TE31",
+            "TEL_TE9_TE31"
           ],
           "route_names": [
+            "TEL",
             "TE"
           ],
           "stop_code": "TE19",
@@ -53649,7 +54072,9 @@
             "B2"
           ],
           "concourse_match_basis": "line_token",
-          "heading_verbatim": "A Platform ➔ TE29 Bayshore",
+          "gtfs_stop_id": "TE19_A",
+          "heading_source": "platform_heading_reviews",
+          "heading_verbatim": "Provisional: Towards TE31 Sungei Bedok",
           "label": "A",
           "level": "B4",
           "line_keys": [
@@ -53657,6 +54082,8 @@
           ],
           "line_or_area": "TEL Upper Platform",
           "line_or_area_source": "caption",
+          "provisional": true,
+          "sgwiki_heading_verbatim": "A Platform ➔ TE29 Bayshore",
           "source_group_label": null,
           "source_row": 5
         },
@@ -53965,16 +54392,17 @@
           "match_method": "station_code",
           "name": "Siglap",
           "route_ids": [
-            "TEL_TE14_TE29",
-            "TEL_TE17_TE29",
-            "TEL_TE1_TE29",
-            "TEL_TE22_TE29",
-            "TEL_TE27_TE29",
-            "TEL_TE3_TE29",
-            "TEL_TE9_TE29"
+            "TEL_TE14_TE31",
+            "TEL_TE17_TE31",
+            "TEL_TE1_TE31",
+            "TEL_TE22_TE31",
+            "TEL_TE26_TE31",
+            "TEL_TE27_TE31",
+            "TEL_TE3_TE31",
+            "TEL_TE9_TE31"
           ],
           "route_names": [
-            "TE"
+            "TEL"
           ],
           "stop_code": "TE28",
           "stop_id": "TE28"
@@ -54015,7 +54443,9 @@
             "B1"
           ],
           "concourse_match_basis": "line_token",
-          "heading_verbatim": "A Platform ➔ TE29 Bayshore",
+          "gtfs_stop_id": "TE28_A",
+          "heading_source": "platform_heading_reviews",
+          "heading_verbatim": "Provisional: Towards TE31 Sungei Bedok",
           "label": "A",
           "level": "B2",
           "line_keys": [
@@ -54023,6 +54453,8 @@
           ],
           "line_or_area": "TEL Platform",
           "line_or_area_source": "caption",
+          "provisional": true,
+          "sgwiki_heading_verbatim": "A Platform ➔ TE29 Bayshore",
           "source_group_label": null,
           "source_row": 3
         },
@@ -54516,7 +54948,7 @@
           "route_ids": [
             "DTL_DT1_DT11",
             "DTL_DT1_DT14",
-            "DTL_DT1_DT35"
+            "DTL_DT1_DT37"
           ],
           "route_names": [
             "DT"
@@ -54592,7 +55024,9 @@
             "B2"
           ],
           "concourse_match_basis": "line_token",
-          "heading_verbatim": "B Platform ➔ DT35 Expo",
+          "gtfs_stop_id": "DT7_B",
+          "heading_source": "platform_heading_reviews",
+          "heading_verbatim": "Provisional: Towards DT37 Sungei Bedok",
           "label": "B",
           "level": "B3",
           "line_keys": [
@@ -54600,6 +55034,8 @@
           ],
           "line_or_area": "DTL Platform",
           "line_or_area_source": "caption",
+          "provisional": true,
+          "sgwiki_heading_verbatim": "B Platform ➔ DT35 Expo",
           "source_group_label": null,
           "source_row": 4
         }
@@ -54869,7 +55305,6 @@
           "route_ids": [
             "NSL_NS13_NS26",
             "NSL_NS13_NS28",
-            "NSL_NS16_NS28",
             "NSL_NS17_NS28",
             "NSL_NS1_NS28",
             "NSL_NS27_NS1",
@@ -55611,13 +56046,14 @@
             "TEL_TE1_TE22",
             "TEL_TE1_TE26",
             "TEL_TE1_TE27",
-            "TEL_TE1_TE29",
+            "TEL_TE1_TE31",
             "TEL_TE1_TE9",
-            "TEL_TE3_TE26",
-            "TEL_TE3_TE29"
+            "TEL_TE3_TE31",
+            "TEL_TE3_TE9"
           ],
           "route_names": [
-            "TE"
+            "TE",
+            "TEL"
           ],
           "stop_code": "TE4",
           "stop_id": "TE4"
@@ -55658,7 +56094,9 @@
             "B1"
           ],
           "concourse_match_basis": "line_token",
-          "heading_verbatim": "A Platform ➔ TE29 Bayshore",
+          "gtfs_stop_id": "TE4_A",
+          "heading_source": "platform_heading_reviews",
+          "heading_verbatim": "Provisional: Towards TE31 Sungei Bedok",
           "label": "A",
           "level": "B2",
           "line_keys": [
@@ -55666,6 +56104,8 @@
           ],
           "line_or_area": "TEL Platform",
           "line_or_area_source": "caption",
+          "provisional": true,
+          "sgwiki_heading_verbatim": "A Platform ➔ TE29 Bayshore",
           "source_group_label": null,
           "source_row": 3
         },
@@ -55880,12 +56320,17 @@
           "name": "Stadium",
           "route_ids": [
             "CCL_CC11_CC32",
+            "CCL_CC11_CC33",
             "CCL_CC17_CC32",
+            "CCL_CC17_CC33",
             "CCL_CC1_CC11",
-            "CCL_CC1_CC29",
-            "CCL_CC1_CC32",
+            "CCL_CC1_CC17",
+            "CCL_CC1_CC23",
             "CCL_CC1_CC6",
+            "CCL_CC1_CC7",
+            "CCL_CC23_CC33",
             "CCL_CC26_CC32",
+            "CCL_CC26_CC33",
             "CCL_CC29_CC32",
             "CCL_CC32_CC32",
             "CCL_CC32_CC33",
@@ -55893,11 +56338,9 @@
             "CCL_CC4_CC17",
             "CCL_CC4_CC23",
             "CCL_CC4_CC26",
-            "CCL_CC4_CC29",
-            "CCL_CC4_CC32",
+            "CCL_CC4_CC33",
             "CCL_CC4_CC4",
-            "CCL_CC4_CC6",
-            "CCL_CC6_CC9"
+            "CCL_CC4_CC6"
           ],
           "route_names": [
             "CC"
@@ -56439,20 +56882,20 @@
           "route_ids": [
             "DTL_DT1_DT11",
             "DTL_DT1_DT14",
-            "DTL_DT1_DT35",
+            "DTL_DT1_DT37",
             "TEL_TE1_TE14",
             "TEL_TE1_TE17",
             "TEL_TE1_TE22",
             "TEL_TE1_TE26",
             "TEL_TE1_TE27",
-            "TEL_TE1_TE29",
-            "TEL_TE3_TE26",
-            "TEL_TE3_TE29",
-            "TEL_TE9_TE29"
+            "TEL_TE1_TE31",
+            "TEL_TE3_TE31",
+            "TEL_TE9_TE31"
           ],
           "route_names": [
             "DT",
-            "TE"
+            "TE",
+            "TEL"
           ],
           "stop_code": "DT10",
           "stop_id": "DT10"
@@ -56502,7 +56945,9 @@
             "B2"
           ],
           "concourse_match_basis": "line_and_vertical_qualifier",
-          "heading_verbatim": "B Platform ➔ DT35 Expo",
+          "gtfs_stop_id": "DT10_B",
+          "heading_source": "platform_heading_reviews",
+          "heading_verbatim": "Provisional: Towards DT37 Sungei Bedok",
           "label": "B",
           "level": "B2",
           "line_keys": [
@@ -56510,6 +56955,8 @@
           ],
           "line_or_area": "DTL Upper Platform",
           "line_or_area_source": "caption",
+          "provisional": true,
+          "sgwiki_heading_verbatim": "B Platform ➔ DT35 Expo",
           "source_group_label": null,
           "source_row": 7
         },
@@ -56529,7 +56976,9 @@
             "B1"
           ],
           "concourse_match_basis": "line_token",
-          "heading_verbatim": "C Platform ➔ TE29 Bayshore",
+          "gtfs_stop_id": "TE11_A",
+          "heading_source": "platform_heading_reviews",
+          "heading_verbatim": "Provisional: Towards TE31 Sungei Bedok",
           "label": "C",
           "level": "B3",
           "line_keys": [
@@ -56537,6 +56986,8 @@
           ],
           "line_or_area": "TEL Platform",
           "line_or_area_source": "caption",
+          "provisional": true,
+          "sgwiki_heading_verbatim": "C Platform ➔ TE29 Bayshore",
           "source_group_label": null,
           "source_row": 10
         },
@@ -56606,6 +57057,353 @@
         "revision_url": "https://sgwiki.miraheze.org/index.php?oldid=42039",
         "title": "Stevens station",
         "url": "https://sgwiki.miraheze.org/wiki/Stevens_station"
+      },
+      "station_connections": []
+    },
+    {
+      "areas": [
+        {
+          "area_verbatim": "Street Level (provisional)",
+          "kinds": [
+            "street_level"
+          ],
+          "level": "L1",
+          "provisional": true,
+          "source_row": 1
+        },
+        {
+          "area_verbatim": "Concourse (provisional)",
+          "kinds": [
+            "concourse"
+          ],
+          "level": "B1",
+          "provisional": true,
+          "source_row": 2
+        },
+        {
+          "area_verbatim": "TEL platforms (provisional)",
+          "kinds": [
+            "other"
+          ],
+          "level": "B2",
+          "provisional": true,
+          "source_row": 3
+        },
+        {
+          "area_verbatim": "DTL platforms (provisional)",
+          "kinds": [
+            "other"
+          ],
+          "level": "B3",
+          "provisional": true,
+          "source_row": 4
+        }
+      ],
+      "bus_links": [],
+      "catalog_status": "provisional_opening",
+      "codes": [
+        "DT37",
+        "TE31"
+      ],
+      "excluded_bus_links": [],
+      "exit_inventory_status": "complete",
+      "exits": [
+        {
+          "accessibility": {
+            "evidence": [],
+            "status": "not_classified",
+            "uninterpreted_source_icon": false
+          },
+          "alternative_exits": [],
+          "bus_stop_codes": [],
+          "destinations": [
+            "Bedok Camp"
+          ],
+          "id": "MRT:1",
+          "inventory_evidence": "lta_opening_exits",
+          "label": "1",
+          "nearby_landmarks": [],
+          "operating_hours": [],
+          "operating_status": "not_stated",
+          "scopes": [
+            "MRT"
+          ],
+          "source_rows": [],
+          "status_notes": []
+        },
+        {
+          "accessibility": {
+            "evidence": [],
+            "status": "not_classified",
+            "uninterpreted_source_icon": false
+          },
+          "alternative_exits": [],
+          "bus_stop_codes": [],
+          "destinations": [
+            "Bedok Food Centre"
+          ],
+          "id": "MRT:2",
+          "inventory_evidence": "lta_opening_exits",
+          "label": "2",
+          "nearby_landmarks": [],
+          "operating_hours": [],
+          "operating_status": "not_stated",
+          "scopes": [
+            "MRT"
+          ],
+          "source_rows": [],
+          "status_notes": []
+        },
+        {
+          "accessibility": {
+            "evidence": [],
+            "status": "not_classified",
+            "uninterpreted_source_icon": false
+          },
+          "alternative_exits": [],
+          "bus_stop_codes": [],
+          "destinations": [
+            "Laguna Golf Green"
+          ],
+          "id": "MRT:3",
+          "inventory_evidence": "lta_opening_exits",
+          "label": "3",
+          "nearby_landmarks": [],
+          "operating_hours": [],
+          "operating_status": "not_stated",
+          "scopes": [
+            "MRT"
+          ],
+          "source_rows": [],
+          "status_notes": []
+        }
+      ],
+      "gtfs_matches": [
+        {
+          "child_stop_ids": [
+            "DT37_A",
+            "DT37_B",
+            "TE31_A",
+            "TE31_B"
+          ],
+          "codes": [
+            "DT37",
+            "TE31"
+          ],
+          "match_method": "station_code",
+          "name": "Sungei Bedok",
+          "route_ids": [
+            "DTL_DT19_DT37",
+            "DTL_DT1_DT37",
+            "TEL_TE14_TE31",
+            "TEL_TE17_TE31",
+            "TEL_TE1_TE31",
+            "TEL_TE22_TE31",
+            "TEL_TE26_TE31",
+            "TEL_TE27_TE31",
+            "TEL_TE3_TE31",
+            "TEL_TE9_TE31"
+          ],
+          "route_names": [
+            "DT",
+            "TEL"
+          ],
+          "stop_code": "DT37",
+          "stop_id": "DT37"
+        }
+      ],
+      "id": "sungei-bedok",
+      "layout_coverage": {
+        "all_platforms_have_levels": true,
+        "concourse_count": 1,
+        "explicit_exit_to_level_relationships": 0,
+        "grouped_source_platform_record_count": 0,
+        "has_concourse": true,
+        "has_street_level": true,
+        "level_row_count": 4,
+        "platform_count": 4,
+        "platforms_with_ambiguous_concourse_level": 0,
+        "platforms_with_unique_concourse_level": 4,
+        "platforms_without_concourse_candidate": 0,
+        "provisional": true,
+        "source_platform_record_count": 4
+      },
+      "layout_supplements": [],
+      "name": "Sungei Bedok",
+      "operational_status": "active",
+      "platforms": [
+        {
+          "concourse_candidates": [
+            {
+              "area_verbatim": "Concourse (provisional)",
+              "kinds": [
+                "concourse"
+              ],
+              "level": "B1",
+              "provisional": true,
+              "source_row": 2
+            }
+          ],
+          "concourse_level_is_unique": true,
+          "concourse_levels": [
+            "B1"
+          ],
+          "concourse_match_basis": "sole_concourse_record",
+          "gtfs_stop_id": "TE31_A",
+          "heading_verbatim": "Provisional: Arrivals in the timetable. Check displays for boarding.",
+          "label": "C",
+          "level": "B2",
+          "line_keys": [
+            "TEL"
+          ],
+          "line_or_area": "TEL Platform",
+          "line_or_area_source": "station_code",
+          "provisional": true,
+          "source_group_label": null,
+          "source_row": 3
+        },
+        {
+          "concourse_candidates": [
+            {
+              "area_verbatim": "Concourse (provisional)",
+              "kinds": [
+                "concourse"
+              ],
+              "level": "B1",
+              "provisional": true,
+              "source_row": 2
+            }
+          ],
+          "concourse_level_is_unique": true,
+          "concourse_levels": [
+            "B1"
+          ],
+          "concourse_match_basis": "sole_concourse_record",
+          "gtfs_stop_id": "TE31_B",
+          "heading_verbatim": "Provisional: Towards Woodlands North via Bedok South",
+          "label": "D",
+          "level": "B2",
+          "line_keys": [
+            "TEL"
+          ],
+          "line_or_area": "TEL Platform",
+          "line_or_area_source": "station_code",
+          "provisional": true,
+          "source_group_label": null,
+          "source_row": 3
+        },
+        {
+          "concourse_candidates": [
+            {
+              "area_verbatim": "Concourse (provisional)",
+              "kinds": [
+                "concourse"
+              ],
+              "level": "B1",
+              "provisional": true,
+              "source_row": 2
+            }
+          ],
+          "concourse_level_is_unique": true,
+          "concourse_levels": [
+            "B1"
+          ],
+          "concourse_match_basis": "sole_concourse_record",
+          "gtfs_stop_id": "DT37_A",
+          "heading_verbatim": "Provisional: Towards Bukit Panjang via Xilin",
+          "label": "A",
+          "level": "B3",
+          "line_keys": [
+            "DTL"
+          ],
+          "line_or_area": "DTL Platform",
+          "line_or_area_source": "station_code",
+          "provisional": true,
+          "source_group_label": null,
+          "source_row": 4
+        },
+        {
+          "concourse_candidates": [
+            {
+              "area_verbatim": "Concourse (provisional)",
+              "kinds": [
+                "concourse"
+              ],
+              "level": "B1",
+              "provisional": true,
+              "source_row": 2
+            }
+          ],
+          "concourse_level_is_unique": true,
+          "concourse_levels": [
+            "B1"
+          ],
+          "concourse_match_basis": "sole_concourse_record",
+          "gtfs_stop_id": "DT37_B",
+          "heading_verbatim": "Provisional: Arrivals in the timetable. Check displays for boarding.",
+          "label": "B",
+          "level": "B3",
+          "line_keys": [
+            "DTL"
+          ],
+          "line_or_area": "DTL Platform",
+          "line_or_area_source": "station_code",
+          "provisional": true,
+          "source_group_label": null,
+          "source_row": 4
+        }
+      ],
+      "reviews": [],
+      "source": {
+        "api_url": "https://sgwiki.miraheze.org/w/api.php?action=parse&page=Sungei+Bedok+station&prop=text%7Crevid&format=json&formatversion=2&redirects=1",
+        "contracts_applied": [
+          {
+            "effective_from": "2026-12-26",
+            "entrances": [
+              {
+                "gtfs_id": "DT37_E1",
+                "label": "1",
+                "object_id": 28351
+              },
+              {
+                "gtfs_id": "DT37_E2",
+                "label": "2",
+                "object_id": 28350
+              },
+              {
+                "gtfs_id": "DT37_E3",
+                "label": "3",
+                "object_id": 28349
+              }
+            ],
+            "exit_sha256": "d40ce16fc6998669b5e94f1be11f6acabf4109df9246ca2be051bb4aae8c62fa",
+            "exit_source": "https://data.gov.sg/datasets/d_b39d3a0871985372d7e1637193335da5/view",
+            "guide_column": "Exits / Location",
+            "guide_sha256": "b70b8a3c4d9465966b2f8e384f66d5a0b15ae0acc7d28ef168b367a48643284e",
+            "guide_url": "https://landtransportguru.net/sungei-bedok-station/",
+            "kind": "lta_opening_exits",
+            "network_fingerprint": "rail-network-v1:a68af7b2f488390d14b303f913c1a542975aab0ed5082a711106a8e923e6bddd",
+            "sgwiki_layout": "unavailable",
+            "source_updated_at": "20261216144738"
+          },
+          {
+            "effective_from": "2026-12-26",
+            "kind": "provisional_opening_layout",
+            "level_sha256": "b70b8a3c4d9465966b2f8e384f66d5a0b15ae0acc7d28ef168b367a48643284e",
+            "level_url": "https://landtransportguru.net/sungei-bedok-station/",
+            "platform_basis": "GTFS platform_code and scheduled stop order; not observed signage",
+            "row_sha256": "b0764e05fb8b0878551ba7442c7037bd06451497bbbe13da89a1e9bc1501c4e9",
+            "row_source": "config/stations.json:provisional_layout",
+            "schedule_sha256": "4597ddbe23e7c661df533f5c2c8974dc9c06ede1da0b1c1f9e07225c97bfdef0"
+          }
+        ],
+        "kind": "sgwiki_station_page",
+        "page_id": 324,
+        "redirects": [],
+        "revision_id": 40680,
+        "revision_url": "https://sgwiki.miraheze.org/index.php?oldid=40680",
+        "title": "Sungei Bedok station",
+        "url": "https://sgwiki.miraheze.org/wiki/Sungei_Bedok_station"
       },
       "station_connections": []
     },
@@ -57060,11 +57858,15 @@
           "name": "Tai Seng",
           "route_ids": [
             "CCL_CC11_CC32",
+            "CCL_CC11_CC33",
             "CCL_CC17_CC32",
+            "CCL_CC17_CC33",
             "CCL_CC1_CC11",
-            "CCL_CC1_CC29",
-            "CCL_CC1_CC32",
+            "CCL_CC1_CC17",
+            "CCL_CC1_CC23",
+            "CCL_CC23_CC33",
             "CCL_CC26_CC32",
+            "CCL_CC26_CC33",
             "CCL_CC29_CC32",
             "CCL_CC32_CC32",
             "CCL_CC32_CC33",
@@ -57072,13 +57874,12 @@
             "CCL_CC4_CC17",
             "CCL_CC4_CC23",
             "CCL_CC4_CC26",
-            "CCL_CC4_CC29",
-            "CCL_CC4_CC32",
+            "CCL_CC4_CC33",
             "CCL_CC4_CC4",
+            "CCL_CC4_CC6",
             "CCL_CC4_CC7",
-            "CCL_CC4_CC9",
-            "CCL_CC6_CC9",
             "CCL_CC7_CC32",
+            "CCL_CC9_CC17",
             "CCL_CC9_CC32"
           ],
           "route_names": [
@@ -57665,8 +58466,8 @@
           "match_method": "station_code",
           "name": "Tampines",
           "route_ids": [
-            "DTL_DT19_DT35",
-            "DTL_DT1_DT35",
+            "DTL_DT19_DT37",
+            "DTL_DT1_DT37",
             "EWL_EW1_EW29",
             "EWL_EW1_EW33",
             "EWL_EW23_EW1",
@@ -57808,7 +58609,9 @@
             "B2"
           ],
           "concourse_match_basis": "line_token",
-          "heading_verbatim": "B Platform ➔ DT35 Expo",
+          "gtfs_stop_id": "DT32_B",
+          "heading_source": "platform_heading_reviews",
+          "heading_verbatim": "Provisional: Towards DT37 Sungei Bedok",
           "label": "B",
           "level": "B3",
           "line_keys": [
@@ -57816,6 +58619,8 @@
           ],
           "line_or_area": "DTL Platform",
           "line_or_area_source": "caption",
+          "provisional": true,
+          "sgwiki_heading_verbatim": "B Platform ➔ DT35 Expo",
           "source_group_label": null,
           "source_row": 6
         }
@@ -58163,8 +58968,8 @@
           "match_method": "station_code",
           "name": "Tampines East",
           "route_ids": [
-            "DTL_DT19_DT35",
-            "DTL_DT1_DT35"
+            "DTL_DT19_DT37",
+            "DTL_DT1_DT37"
           ],
           "route_names": [
             "DT"
@@ -58235,7 +59040,9 @@
             "B1"
           ],
           "concourse_match_basis": "line_token",
-          "heading_verbatim": "B Platform ➔ DT35 Expo",
+          "gtfs_stop_id": "DT33_B",
+          "heading_source": "platform_heading_reviews",
+          "heading_verbatim": "Provisional: Towards DT37 Sungei Bedok",
           "label": "B",
           "level": "B3",
           "line_keys": [
@@ -58243,6 +59050,8 @@
           ],
           "line_or_area": "DTL Platform",
           "line_or_area_source": "caption",
+          "provisional": true,
+          "sgwiki_heading_verbatim": "B Platform ➔ DT35 Expo",
           "source_group_label": null,
           "source_row": 4
         }
@@ -58477,8 +59286,8 @@
           "match_method": "station_code",
           "name": "Tampines West",
           "route_ids": [
-            "DTL_DT19_DT35",
-            "DTL_DT1_DT35"
+            "DTL_DT19_DT37",
+            "DTL_DT1_DT37"
           ],
           "route_names": [
             "DT"
@@ -58549,7 +59358,9 @@
             "B1"
           ],
           "concourse_match_basis": "line_token",
-          "heading_verbatim": "B Platform ➔ DT35 Expo",
+          "gtfs_stop_id": "DT31_B",
+          "heading_source": "platform_heading_reviews",
+          "heading_verbatim": "Provisional: Towards DT37 Sungei Bedok",
           "label": "B",
           "level": "B3",
           "line_keys": [
@@ -58557,6 +59368,8 @@
           ],
           "line_or_area": "DTL Platform",
           "line_or_area_source": "caption",
+          "provisional": true,
+          "sgwiki_heading_verbatim": "B Platform ➔ DT35 Expo",
           "source_group_label": null,
           "source_row": 4
         }
@@ -58744,7 +59557,7 @@
           "route_ids": [
             "DTL_DT1_DT11",
             "DTL_DT1_DT14",
-            "DTL_DT1_DT35"
+            "DTL_DT1_DT37"
           ],
           "route_names": [
             "DT"
@@ -58820,7 +59633,9 @@
             "B2"
           ],
           "concourse_match_basis": "line_token",
-          "heading_verbatim": "B Platform ➔ DT35 Expo",
+          "gtfs_stop_id": "DT8_B",
+          "heading_source": "platform_heading_reviews",
+          "heading_verbatim": "Provisional: Towards DT37 Sungei Bedok",
           "label": "B",
           "level": "B3",
           "line_keys": [
@@ -58828,6 +59643,8 @@
           ],
           "line_or_area": "DTL Platform",
           "line_or_area_source": "caption",
+          "provisional": true,
+          "sgwiki_heading_verbatim": "B Platform ➔ DT35 Expo",
           "source_group_label": null,
           "source_row": 4
         }
@@ -59020,9 +59837,7 @@
             "EWL_EW23_EW1",
             "EWL_EW29_EW1",
             "EWL_EW33_EW1",
-            "EWL_EW4_EW1",
-            "EWL_EW4_EW29",
-            "EWL_EW4_EW33"
+            "EWL_EW4_EW1"
           ],
           "route_names": [
             "CG",
@@ -59455,17 +60270,17 @@
           "match_method": "station_code",
           "name": "Tanjong Katong",
           "route_ids": [
-            "TEL_TE14_TE29",
-            "TEL_TE17_TE29",
+            "TEL_TE14_TE31",
+            "TEL_TE17_TE31",
             "TEL_TE1_TE26",
             "TEL_TE1_TE27",
-            "TEL_TE1_TE29",
-            "TEL_TE22_TE29",
-            "TEL_TE3_TE26",
-            "TEL_TE3_TE29",
-            "TEL_TE9_TE29"
+            "TEL_TE1_TE31",
+            "TEL_TE22_TE31",
+            "TEL_TE3_TE31",
+            "TEL_TE9_TE31"
           ],
           "route_names": [
+            "TEL",
             "TE"
           ],
           "stop_code": "TE25",
@@ -59507,7 +60322,9 @@
             "B1"
           ],
           "concourse_match_basis": "line_token",
-          "heading_verbatim": "A Platform ➔ TE29 Bayshore",
+          "gtfs_stop_id": "TE25_A",
+          "heading_source": "platform_heading_reviews",
+          "heading_verbatim": "Provisional: Towards TE31 Sungei Bedok",
           "label": "A",
           "level": "B2",
           "line_keys": [
@@ -59515,6 +60332,8 @@
           ],
           "line_or_area": "TEL Upper Platform",
           "line_or_area_source": "caption",
+          "provisional": true,
+          "sgwiki_heading_verbatim": "A Platform ➔ TE29 Bayshore",
           "source_group_label": null,
           "source_row": 4
         },
@@ -60122,9 +60941,7 @@
             "EWL_EW1_EW33",
             "EWL_EW23_EW1",
             "EWL_EW29_EW1",
-            "EWL_EW33_EW1",
-            "EWL_EW4_EW29",
-            "EWL_EW4_EW33"
+            "EWL_EW33_EW1"
           ],
           "route_names": [
             "EW"
@@ -60404,17 +61221,17 @@
           "match_method": "station_code",
           "name": "Tanjong Rhu",
           "route_ids": [
-            "TEL_TE14_TE29",
-            "TEL_TE17_TE29",
+            "TEL_TE14_TE31",
+            "TEL_TE17_TE31",
             "TEL_TE1_TE26",
             "TEL_TE1_TE27",
-            "TEL_TE1_TE29",
-            "TEL_TE22_TE29",
-            "TEL_TE3_TE26",
-            "TEL_TE3_TE29",
-            "TEL_TE9_TE29"
+            "TEL_TE1_TE31",
+            "TEL_TE22_TE31",
+            "TEL_TE3_TE31",
+            "TEL_TE9_TE31"
           ],
           "route_names": [
+            "TEL",
             "TE"
           ],
           "stop_code": "TE23",
@@ -60456,7 +61273,9 @@
             "B1"
           ],
           "concourse_match_basis": "line_token",
-          "heading_verbatim": "A Platform ➔ TE29 Bayshore",
+          "gtfs_stop_id": "TE23_A",
+          "heading_source": "platform_heading_reviews",
+          "heading_verbatim": "Provisional: Towards TE31 Sungei Bedok",
           "label": "A",
           "level": "B2",
           "line_keys": [
@@ -60464,6 +61283,8 @@
           ],
           "line_or_area": "TEL Platform",
           "line_or_area_source": "caption",
+          "provisional": true,
+          "sgwiki_heading_verbatim": "A Platform ➔ TE29 Bayshore",
           "source_group_label": null,
           "source_row": 3
         },
@@ -61284,7 +62105,7 @@
           "match_method": "station_code",
           "name": "Telok Ayer",
           "route_ids": [
-            "DTL_DT1_DT35"
+            "DTL_DT1_DT37"
           ],
           "route_names": [
             "DT"
@@ -61355,7 +62176,9 @@
             "B1"
           ],
           "concourse_match_basis": "line_token",
-          "heading_verbatim": "B Platform ➔ DT35 Expo",
+          "gtfs_stop_id": "DT18_B",
+          "heading_source": "platform_heading_reviews",
+          "heading_verbatim": "Provisional: Towards DT37 Sungei Bedok",
           "label": "B",
           "level": "B2",
           "line_keys": [
@@ -61363,6 +62186,8 @@
           ],
           "line_or_area": "DTL Platform",
           "line_or_area_source": "caption",
+          "provisional": true,
+          "sgwiki_heading_verbatim": "B Platform ➔ DT35 Expo",
           "source_group_label": null,
           "source_row": 3
         }
@@ -61506,21 +62331,17 @@
           "match_method": "station_code",
           "name": "Telok Blangah",
           "route_ids": [
-            "CCL_CC11_CC32",
             "CCL_CC12_CC32",
-            "CCL_CC1_CC29",
-            "CCL_CC1_CC32",
+            "CCL_CC12_CC33",
             "CCL_CC29_CC32",
             "CCL_CC32_CC32",
             "CCL_CC32_CC33",
             "CCL_CC4_CC12",
             "CCL_CC4_CC24",
-            "CCL_CC4_CC29",
-            "CCL_CC4_CC32",
+            "CCL_CC4_CC33",
             "CCL_CC4_CC4",
+            "CCL_CC4_CC6",
             "CCL_CC4_CC7",
-            "CCL_CC4_CC9",
-            "CCL_CC6_CC9",
             "CCL_CC7_CC32",
             "CCL_CC9_CC32"
           ],
@@ -62070,9 +62891,7 @@
             "EWL_EW1_EW33",
             "EWL_EW23_EW1",
             "EWL_EW29_EW1",
-            "EWL_EW33_EW1",
-            "EWL_EW4_EW29",
-            "EWL_EW4_EW33"
+            "EWL_EW33_EW1"
           ],
           "route_names": [
             "EW"
@@ -62433,11 +63252,9 @@
           "route_ids": [
             "NSL_NS13_NS26",
             "NSL_NS13_NS28",
-            "NSL_NS16_NS28",
             "NSL_NS17_NS28",
             "NSL_NS1_NS19",
             "NSL_NS1_NS28",
-            "NSL_NS21_NS1",
             "NSL_NS27_NS1",
             "NSL_NS28_NS1",
             "NSL_NS28_NS13",
@@ -62973,8 +63790,7 @@
           "route_ids": [
             "EWL_EW1_EW33",
             "EWL_EW24_EW33",
-            "EWL_EW33_EW1",
-            "EWL_EW4_EW33"
+            "EWL_EW33_EW1"
           ],
           "route_names": [
             "EW"
@@ -63243,8 +64059,7 @@
           "route_ids": [
             "EWL_EW1_EW33",
             "EWL_EW24_EW33",
-            "EWL_EW33_EW1",
-            "EWL_EW4_EW33"
+            "EWL_EW33_EW1"
           ],
           "route_names": [
             "EW"
@@ -63557,8 +64372,7 @@
           "route_ids": [
             "EWL_EW1_EW33",
             "EWL_EW24_EW33",
-            "EWL_EW33_EW1",
-            "EWL_EW4_EW33"
+            "EWL_EW33_EW1"
           ],
           "route_names": [
             "EW"
@@ -63832,8 +64646,8 @@
           "match_method": "station_code",
           "name": "Ubi",
           "route_ids": [
-            "DTL_DT19_DT35",
-            "DTL_DT1_DT35"
+            "DTL_DT19_DT37",
+            "DTL_DT1_DT37"
           ],
           "route_names": [
             "DT"
@@ -63904,7 +64718,9 @@
             "B2"
           ],
           "concourse_match_basis": "line_token",
-          "heading_verbatim": "B Platform ➔ DT35 Expo",
+          "gtfs_stop_id": "DT27_B",
+          "heading_source": "platform_heading_reviews",
+          "heading_verbatim": "Provisional: Towards DT37 Sungei Bedok",
           "label": "B",
           "level": "B3",
           "line_keys": [
@@ -63912,6 +64728,8 @@
           ],
           "line_or_area": "DTL Platform",
           "line_or_area_source": "caption",
+          "provisional": true,
+          "sgwiki_heading_verbatim": "B Platform ➔ DT35 Expo",
           "source_group_label": null,
           "source_row": 4
         }
@@ -64209,8 +65027,8 @@
           "match_method": "station_code",
           "name": "Upper Changi",
           "route_ids": [
-            "DTL_DT19_DT35",
-            "DTL_DT1_DT35"
+            "DTL_DT19_DT37",
+            "DTL_DT1_DT37"
           ],
           "route_names": [
             "DT"
@@ -64281,7 +65099,9 @@
             "B3"
           ],
           "concourse_match_basis": "line_token",
-          "heading_verbatim": "B Platform ➔ DT35 Expo",
+          "gtfs_stop_id": "DT34_B",
+          "heading_source": "platform_heading_reviews",
+          "heading_verbatim": "Provisional: Towards DT37 Sungei Bedok",
           "label": "B",
           "level": "B4",
           "line_keys": [
@@ -64289,6 +65109,8 @@
           ],
           "line_or_area": "DTL Platform",
           "line_or_area_source": "caption",
+          "provisional": true,
+          "sgwiki_heading_verbatim": "B Platform ➔ DT35 Expo",
           "source_group_label": null,
           "source_row": 5
         }
@@ -64620,13 +65442,14 @@
             "TEL_TE1_TE22",
             "TEL_TE1_TE26",
             "TEL_TE1_TE27",
-            "TEL_TE1_TE29",
+            "TEL_TE1_TE31",
             "TEL_TE1_TE9",
-            "TEL_TE3_TE26",
-            "TEL_TE3_TE29"
+            "TEL_TE3_TE31",
+            "TEL_TE3_TE9"
           ],
           "route_names": [
-            "TE"
+            "TE",
+            "TEL"
           ],
           "stop_code": "TE8",
           "stop_id": "TE8"
@@ -64667,7 +65490,9 @@
             "B1"
           ],
           "concourse_match_basis": "line_token",
-          "heading_verbatim": "A Platform ➔ TE29 Bayshore",
+          "gtfs_stop_id": "TE8_A",
+          "heading_source": "platform_heading_reviews",
+          "heading_verbatim": "Provisional: Towards TE31 Sungei Bedok",
           "label": "A",
           "level": "B2",
           "line_keys": [
@@ -64675,6 +65500,8 @@
           ],
           "line_or_area": "TEL Platform",
           "line_or_area_source": "caption",
+          "provisional": true,
+          "sgwiki_heading_verbatim": "A Platform ➔ TE29 Bayshore",
           "source_group_label": null,
           "source_row": 3
         },
@@ -65260,11 +66087,9 @@
           "name": "Woodlands",
           "route_ids": [
             "NSL_NS16_NS1",
-            "NSL_NS17_NS1",
             "NSL_NS1_NS16",
             "NSL_NS1_NS19",
             "NSL_NS1_NS28",
-            "NSL_NS21_NS1",
             "NSL_NS27_NS1",
             "NSL_NS28_NS1",
             "NSL_NS28_NS7",
@@ -65274,13 +66099,14 @@
             "TEL_TE1_TE22",
             "TEL_TE1_TE26",
             "TEL_TE1_TE27",
-            "TEL_TE1_TE29",
             "TEL_TE1_TE3",
+            "TEL_TE1_TE31",
             "TEL_TE1_TE9"
           ],
           "route_names": [
             "NS",
-            "TE"
+            "TE",
+            "TEL"
           ],
           "stop_code": "NS9",
           "stop_id": "NS9"
@@ -65384,7 +66210,9 @@
             "B1"
           ],
           "concourse_match_basis": "line_token",
-          "heading_verbatim": "C Platform ➔ TE29 Bayshore",
+          "gtfs_stop_id": "TE2_A",
+          "heading_source": "platform_heading_reviews",
+          "heading_verbatim": "Provisional: Towards TE31 Sungei Bedok",
           "label": "C",
           "level": "B3",
           "line_keys": [
@@ -65392,6 +66220,8 @@
           ],
           "line_or_area": "TEL Platform",
           "line_or_area_source": "caption",
+          "provisional": true,
+          "sgwiki_heading_verbatim": "C Platform ➔ TE29 Bayshore",
           "source_group_label": null,
           "source_row": 7
         },
@@ -65613,12 +66443,13 @@
             "TEL_TE1_TE22",
             "TEL_TE1_TE26",
             "TEL_TE1_TE27",
-            "TEL_TE1_TE29",
             "TEL_TE1_TE3",
+            "TEL_TE1_TE31",
             "TEL_TE1_TE9"
           ],
           "route_names": [
-            "TE"
+            "TE",
+            "TEL"
           ],
           "stop_code": "TE1",
           "stop_id": "TE1"
@@ -65664,7 +66495,9 @@
             "B1"
           ],
           "concourse_match_basis": "line_token",
-          "heading_verbatim": "A Platform ➔ TE29 Bayshore",
+          "gtfs_stop_id": "TE1_A",
+          "heading_source": "platform_heading_reviews",
+          "heading_verbatim": "Provisional: Towards TE31 Sungei Bedok",
           "label": "A",
           "level": "B2",
           "line_keys": [
@@ -65672,6 +66505,8 @@
           ],
           "line_or_area": "TEL Platform",
           "line_or_area_source": "caption",
+          "provisional": true,
+          "sgwiki_heading_verbatim": "A Platform ➔ TE29 Bayshore",
           "source_group_label": null,
           "source_row": 3
         },
@@ -65691,7 +66526,9 @@
             "B1"
           ],
           "concourse_match_basis": "line_token",
-          "heading_verbatim": "B Platform ➔ TE29 Bayshore",
+          "gtfs_stop_id": "TE1_B",
+          "heading_source": "platform_heading_reviews",
+          "heading_verbatim": "Provisional: Arrivals in the timetable. Check displays for boarding.",
           "label": "B",
           "level": "B2",
           "line_keys": [
@@ -65699,6 +66536,8 @@
           ],
           "line_or_area": "TEL Platform",
           "line_or_area_source": "caption",
+          "provisional": true,
+          "sgwiki_heading_verbatim": "B Platform ➔ TE29 Bayshore",
           "source_group_label": null,
           "source_row": 3
         }
@@ -66055,14 +66894,15 @@
             "TEL_TE1_TE22",
             "TEL_TE1_TE26",
             "TEL_TE1_TE27",
-            "TEL_TE1_TE29",
             "TEL_TE1_TE3",
+            "TEL_TE1_TE31",
             "TEL_TE1_TE9",
-            "TEL_TE3_TE26",
-            "TEL_TE3_TE29"
+            "TEL_TE3_TE31",
+            "TEL_TE3_TE9"
           ],
           "route_names": [
-            "TE"
+            "TE",
+            "TEL"
           ],
           "stop_code": "TE3",
           "stop_id": "TE3"
@@ -66103,7 +66943,9 @@
             "B1"
           ],
           "concourse_match_basis": "line_token",
-          "heading_verbatim": "A Platform ➔ TE29 Bayshore",
+          "gtfs_stop_id": "TE3_A",
+          "heading_source": "platform_heading_reviews",
+          "heading_verbatim": "Provisional: Towards TE31 Sungei Bedok",
           "label": "A",
           "level": "B2",
           "line_keys": [
@@ -66111,6 +66953,8 @@
           ],
           "line_or_area": "TEL Platform",
           "line_or_area_source": "caption",
+          "provisional": true,
+          "sgwiki_heading_verbatim": "A Platform ➔ TE29 Bayshore",
           "source_group_label": null,
           "source_row": 3
         },
@@ -66518,6 +67362,280 @@
     {
       "areas": [
         {
+          "area_verbatim": "Street Level (provisional)",
+          "kinds": [
+            "street_level"
+          ],
+          "level": "L1",
+          "provisional": true,
+          "source_row": 1
+        },
+        {
+          "area_verbatim": "Underpass (provisional)",
+          "kinds": [
+            "underpass"
+          ],
+          "level": "B1",
+          "provisional": true,
+          "source_row": 2
+        },
+        {
+          "area_verbatim": "Concourse (provisional)",
+          "kinds": [
+            "concourse"
+          ],
+          "level": "B2",
+          "provisional": true,
+          "source_row": 3
+        },
+        {
+          "area_verbatim": "DTL platforms (provisional)",
+          "kinds": [
+            "other"
+          ],
+          "level": "B3",
+          "provisional": true,
+          "source_row": 4
+        }
+      ],
+      "bus_links": [],
+      "catalog_status": "provisional_opening",
+      "codes": [
+        "DT36"
+      ],
+      "excluded_bus_links": [],
+      "exit_inventory_status": "complete",
+      "exits": [
+        {
+          "accessibility": {
+            "evidence": [],
+            "status": "not_classified",
+            "uninterpreted_source_icon": false
+          },
+          "alternative_exits": [],
+          "bus_stop_codes": [],
+          "destinations": [
+            "Laguna Golf Green"
+          ],
+          "id": "MRT:1",
+          "inventory_evidence": "lta_opening_exits",
+          "label": "1",
+          "nearby_landmarks": [],
+          "operating_hours": [],
+          "operating_status": "not_stated",
+          "scopes": [
+            "MRT"
+          ],
+          "source_rows": [],
+          "status_notes": []
+        },
+        {
+          "accessibility": {
+            "evidence": [],
+            "status": "not_classified",
+            "uninterpreted_source_icon": false
+          },
+          "alternative_exits": [],
+          "bus_stop_codes": [],
+          "destinations": [
+            "Changi South Avenue 3"
+          ],
+          "id": "MRT:2",
+          "inventory_evidence": "lta_opening_exits",
+          "label": "2",
+          "nearby_landmarks": [],
+          "operating_hours": [],
+          "operating_status": "not_stated",
+          "scopes": [
+            "MRT"
+          ],
+          "source_rows": [],
+          "status_notes": []
+        },
+        {
+          "accessibility": {
+            "evidence": [],
+            "status": "not_classified",
+            "uninterpreted_source_icon": false
+          },
+          "alternative_exits": [],
+          "bus_stop_codes": [],
+          "destinations": [
+            "Xilin Avenue"
+          ],
+          "id": "MRT:3",
+          "inventory_evidence": "lta_opening_exits",
+          "label": "3",
+          "nearby_landmarks": [],
+          "operating_hours": [],
+          "operating_status": "not_stated",
+          "scopes": [
+            "MRT"
+          ],
+          "source_rows": [],
+          "status_notes": []
+        }
+      ],
+      "gtfs_matches": [
+        {
+          "child_stop_ids": [
+            "DT36_A",
+            "DT36_B"
+          ],
+          "codes": [
+            "DT36"
+          ],
+          "match_method": "station_code",
+          "name": "Xilin",
+          "route_ids": [
+            "DTL_DT19_DT37",
+            "DTL_DT1_DT37"
+          ],
+          "route_names": [
+            "DT"
+          ],
+          "stop_code": "DT36",
+          "stop_id": "DT36"
+        }
+      ],
+      "id": "xilin",
+      "layout_coverage": {
+        "all_platforms_have_levels": true,
+        "concourse_count": 1,
+        "explicit_exit_to_level_relationships": 0,
+        "grouped_source_platform_record_count": 0,
+        "has_concourse": true,
+        "has_street_level": true,
+        "level_row_count": 4,
+        "platform_count": 2,
+        "platforms_with_ambiguous_concourse_level": 0,
+        "platforms_with_unique_concourse_level": 2,
+        "platforms_without_concourse_candidate": 0,
+        "provisional": true,
+        "source_platform_record_count": 2
+      },
+      "layout_supplements": [],
+      "name": "Xilin",
+      "operational_status": "active",
+      "platforms": [
+        {
+          "concourse_candidates": [
+            {
+              "area_verbatim": "Concourse (provisional)",
+              "kinds": [
+                "concourse"
+              ],
+              "level": "B2",
+              "provisional": true,
+              "source_row": 3
+            }
+          ],
+          "concourse_level_is_unique": true,
+          "concourse_levels": [
+            "B2"
+          ],
+          "concourse_match_basis": "sole_concourse_record",
+          "gtfs_stop_id": "DT36_A",
+          "heading_verbatim": "Provisional: Towards Bukit Panjang via Expo",
+          "label": "A",
+          "level": "B3",
+          "line_keys": [
+            "DTL"
+          ],
+          "line_or_area": "DTL Platform",
+          "line_or_area_source": "station_code",
+          "provisional": true,
+          "source_group_label": null,
+          "source_row": 4
+        },
+        {
+          "concourse_candidates": [
+            {
+              "area_verbatim": "Concourse (provisional)",
+              "kinds": [
+                "concourse"
+              ],
+              "level": "B2",
+              "provisional": true,
+              "source_row": 3
+            }
+          ],
+          "concourse_level_is_unique": true,
+          "concourse_levels": [
+            "B2"
+          ],
+          "concourse_match_basis": "sole_concourse_record",
+          "gtfs_stop_id": "DT36_B",
+          "heading_verbatim": "Provisional: Towards Sungei Bedok",
+          "label": "B",
+          "level": "B3",
+          "line_keys": [
+            "DTL"
+          ],
+          "line_or_area": "DTL Platform",
+          "line_or_area_source": "station_code",
+          "provisional": true,
+          "source_group_label": null,
+          "source_row": 4
+        }
+      ],
+      "reviews": [],
+      "source": {
+        "api_url": "https://sgwiki.miraheze.org/w/api.php?action=parse&page=Xilin+station&prop=text%7Crevid&format=json&formatversion=2&redirects=1",
+        "contracts_applied": [
+          {
+            "effective_from": "2026-12-26",
+            "entrances": [
+              {
+                "gtfs_id": "DT36_E1",
+                "label": "1",
+                "object_id": 28352
+              },
+              {
+                "gtfs_id": "DT36_E2",
+                "label": "2",
+                "object_id": 28353
+              },
+              {
+                "gtfs_id": "DT36_E3",
+                "label": "3",
+                "object_id": 28354
+              }
+            ],
+            "exit_sha256": "d40ce16fc6998669b5e94f1be11f6acabf4109df9246ca2be051bb4aae8c62fa",
+            "exit_source": "https://data.gov.sg/datasets/d_b39d3a0871985372d7e1637193335da5/view",
+            "guide_column": "Exits / Location",
+            "guide_sha256": "9f74bebaae184cbb8bcc1048e2201b93c7860aa94a8c85324abb15142fd2e1b9",
+            "guide_url": "https://landtransportguru.net/xilin-station/",
+            "kind": "lta_opening_exits",
+            "network_fingerprint": "rail-network-v1:a68af7b2f488390d14b303f913c1a542975aab0ed5082a711106a8e923e6bddd",
+            "sgwiki_layout": "unavailable",
+            "source_updated_at": "20261216144738"
+          },
+          {
+            "effective_from": "2026-12-26",
+            "kind": "provisional_opening_layout",
+            "level_sha256": "a0bc76f2759f4b2d9ec77a961193d7d28c3ea25341cd28ffa563bf096d7085e7",
+            "level_url": "https://downtown-line.blogspot.com/p/dt36-xilin-t313.html",
+            "platform_basis": "GTFS platform_code and scheduled stop order; not observed signage",
+            "row_sha256": "cdc3b8c57cd63516963e23b853f5bac59e4eef0ab4b5fd5fdd85f47082064215",
+            "row_source": "config/stations.json:provisional_layout",
+            "schedule_sha256": "4597ddbe23e7c661df533f5c2c8974dc9c06ede1da0b1c1f9e07225c97bfdef0"
+          }
+        ],
+        "kind": "sgwiki_station_page",
+        "page_id": 330,
+        "redirects": [],
+        "revision_id": 40681,
+        "revision_url": "https://sgwiki.miraheze.org/index.php?oldid=40681",
+        "title": "Xilin station",
+        "url": "https://sgwiki.miraheze.org/wiki/Xilin_station"
+      },
+      "station_connections": []
+    },
+    {
+      "areas": [
+        {
           "area_verbatim": "",
           "kinds": [],
           "level": "L2",
@@ -66739,12 +67857,10 @@
           "name": "Yew Tee",
           "route_ids": [
             "NSL_NS16_NS1",
-            "NSL_NS17_NS1",
             "NSL_NS1_NS16",
             "NSL_NS1_NS19",
             "NSL_NS1_NS28",
             "NSL_NS1_NS5",
-            "NSL_NS21_NS1",
             "NSL_NS27_NS1",
             "NSL_NS28_NS1",
             "NSL_NS5_NS1"
@@ -67106,11 +68222,9 @@
             "NSL_NS13_NS28",
             "NSL_NS16_NS1",
             "NSL_NS16_NS13",
-            "NSL_NS17_NS1",
             "NSL_NS1_NS16",
             "NSL_NS1_NS19",
             "NSL_NS1_NS28",
-            "NSL_NS21_NS1",
             "NSL_NS27_NS1",
             "NSL_NS28_NS1",
             "NSL_NS28_NS13",
@@ -67603,11 +68717,9 @@
             "NSL_NS13_NS28",
             "NSL_NS16_NS1",
             "NSL_NS16_NS13",
-            "NSL_NS17_NS1",
             "NSL_NS1_NS16",
             "NSL_NS1_NS19",
             "NSL_NS1_NS28",
-            "NSL_NS21_NS1",
             "NSL_NS27_NS1",
             "NSL_NS28_NS1",
             "NSL_NS28_NS13",
@@ -67717,26 +68829,26 @@
   ],
   "status": "complete",
   "summary": {
-    "active_station_count": 184,
-    "area_record_count": 706,
+    "active_station_count": 187,
+    "area_record_count": 717,
     "bus_link_count": 606,
     "closed_exit_identity_count": 3,
-    "complete_exit_inventory_count": 184,
+    "complete_exit_inventory_count": 187,
     "empty_layout_formatting_table_count": 7,
     "excluded_bus_link_count": 2,
-    "exit_identity_count": 614,
+    "exit_identity_count": 625,
     "inactive_station_count": 0,
     "normalization_count": 1,
     "not_accessible_exit_identity_count": 87,
     "partial_exit_inventory_count": 0,
-    "platform_record_count": 446,
+    "platform_record_count": 454,
     "rail_service_diagram_count": 138,
     "required_lta_bus_stop_count": 600,
     "review_group_count": 0,
     "review_item_count": 0,
     "shared_exit_identity_count": 9,
     "station_connection_count": 1,
-    "station_count": 184,
+    "station_count": 187,
     "station_review_count": 0,
     "unresolved_station_connection_count": 0
   }

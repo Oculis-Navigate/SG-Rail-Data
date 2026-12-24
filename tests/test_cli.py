@@ -20,7 +20,7 @@ class CliTests(unittest.TestCase):
         result = json.loads(output.getvalue())
         self.assertEqual(result["status"], "valid")
         self.assertEqual(result["project"], "sg-rail-station-data")
-        self.assertEqual(result["expected_station_count"], 184)
+        self.assertEqual(result["expected_station_count"], 187)
 
     def test_pipeline_command_and_duplicate_failure(self):
         with TemporaryDirectory() as temporary:

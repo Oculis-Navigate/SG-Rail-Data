@@ -779,11 +779,49 @@ class Stage2Tests(unittest.TestCase):
             trusted,
         )
         self.assertEqual(
-            result.dataset["summary"]["trusted_onemap_baseline_exit_count"], 215
+            result.dataset["summary"]["trusted_onemap_baseline_exit_count"], 208
         )
         self.assertEqual(result.dataset["summary"]["reviewed_gap_fill_exit_count"], 27)
         self.assertEqual(result.dataset["summary"]["reviewed_override_exit_count"], 6)
-        self.assertEqual(result.dataset["summary"]["resolved_exit_count"], 248)
+        self.assertEqual(result.dataset["summary"]["resolved_exit_count"], 241)
+
+    def test_dhoby_uses_only_the_seven_selected_markers_with_no_stale_fallback(self):
+        root = Path(__file__).resolve().parents[1]
+        def load(path):
+            return json.loads((root / path).read_bytes())
+
+        wiki = load('audit/evidence/2026-12-18-dhoby-all.json')['source']
+        doc = load('audit/decisions/D-056.json')['targets'][0]['after']
+        station, = [s for s in doc['stations'] if s['id'] == 'dhoby-ghaut']
+        station['source'].update(revision_id=wiki['revision_id'], revision_url=wiki['revisions'][-1])
+        markers = [{'exit_id': 'MRT:' + m['label'], 'label': m['label'],
+                    'coordinates': m['coordinates'], 'source_feature_index': m['feature_index']}
+                   for m in wiki['markers']]
+        overlay = {'station_id': station['id'], 'page_id': 119, 'revision_id': 42909,
+                   'source_url': wiki['url'], 'markers': markers}
+        maps = load('changesets/2026.12.17.1/sources/sgwiki-mapdata/snapshot.json')
+        prepared = prepare_kartographer_exits(doc, maps)
+        prepared['overlays'].append(overlay)
+        ledger, reviewed = load('audit/decisions/D-059.json')['targets']
+        one, supplemental = load('audit/decisions/D-066.json')['targets']
+
+        def resolve():
+            return build_stage2(doc, prepared, reviewed['after'], ledger['after'],
+                                one['after'], supplemental['after'])
+
+        result = resolve()
+        self.assertEqual(result.reviews['finding_count'], 0)
+        self.assertEqual(result.dataset['summary']['resolved_exit_count'], 614)
+        dhoby, = [s for s in result.dataset['stations'] if s['id'] == 'dhoby-ghaut']
+        for index, letter, row in zip(range(14, 21), 'ABCDEFG', dhoby['exits'], strict=True):
+            self.assertEqual(row['id'], f'MRT:{letter}')
+            self.assertEqual(row['coordinates'], markers[index - 14]['coordinates'])
+            self.assertEqual(row['coordinate_source'], {
+                'kind': 'sgwiki_kartographer', 'page_id': 119, 'revision_id': 42909,
+                'url': wiki['url'], 'source_feature_index': index,
+            })
+        markers.pop()
+        self.assertEqual(resolve().dataset['summary']['unresolved_exit_count'], 1)
 
     def test_reviewed_identity_absent_from_stage1_is_retained_as_error(self):
         reviewed, ledger = review_inputs(("MRT:B", "gap_fill", [103.81, 1.31]))

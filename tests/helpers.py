@@ -206,7 +206,7 @@ def write_test_project(root: Path):
     config_dir = root / "config"
     config_dir.mkdir(parents=True)
     source_toml = DEFAULT_CONFIG_PATH.read_text(encoding="utf-8")
-    source_toml = source_toml.replace("expected_station_count = 184", "expected_station_count = 1")
+    source_toml = source_toml.replace("expected_station_count = 187", "expected_station_count = 1")
     (config_dir / "pipeline.toml").write_text(source_toml, encoding="utf-8")
     (config_dir / "stations.json").write_text(json.dumps({
         "schema_version": 1,

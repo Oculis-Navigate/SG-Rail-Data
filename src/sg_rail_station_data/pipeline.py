@@ -10,6 +10,7 @@ from typing import Callable
 
 from . import __version__
 from .config import PipelineConfig
+from .opening_exits import opening_contract, opening_features, opening_inventory
 from .progress import ProgressCallback
 from .run import RunContext, RunStatus
 from .sources.lta_bus_stops import (
@@ -17,7 +18,7 @@ from .sources.lta_bus_stops import (
     collect_lta_bus_stops,
     load_lta_bus_stops_snapshot,
 )
-from .sources.lta_gtfs import GtfsCollectionResult, collect_lta_gtfs
+from .sources.lta_gtfs import GtfsCollectionResult, collect_lta_gtfs, match_catalog_stations
 from .sources.sgwiki import SgWikiCollectionResult, collect_sgwiki
 from .sources.sgwiki_mapdata import (
     SgWikiMapDataCollectionResult,
@@ -204,7 +205,7 @@ def run_pipeline(
                 catalog = load_station_catalog(
                     config.paths.station_catalog,
                     expected_count=config.inventory.expected_station_count,
-                )
+                ).for_service_date(selected_date)
                 decisions = load_reviewed_decisions(config.paths.stage1_reviewed_decisions)
 
                 if replay_sources is None:
@@ -325,6 +326,21 @@ def run_pipeline(
                 if progress is not None:
                     progress("Stage 1", 0, 1, "building station semantics")
                 run.set_stage("stage1", "running", "Building deterministic Stage 1 semantics.")
+                # Independent review exhibit, never an input to Stage 2. Retain
+                # it even if an unrelated station's pinned acceptance is stale.
+                opening = opening_features(catalog)
+                if opening:
+                    matches, _ = match_catalog_stations(catalog, gtfs_inventory)
+                    for station, row in zip(catalog.stations, sgwiki_snapshot["stations"], strict=True):
+                        if station.opening_exits:
+                            opening_inventory(station, row["source"])
+                            opening_contract(station, matches.get(station.name, []), gtfs_inventory)
+                    atomic_write_json(run.path / "stage1/opening-exits.geojson", {
+                        "type": "FeatureCollection", "metadata": {
+                            "publication_allowed": False, "service_date": selected_date.isoformat(),
+                            "feature_count": len(opening),
+                        }, "features": opening,
+                    })
                 build = build_full_stage1(
                     sgwiki_snapshot=sgwiki_snapshot,
                     gtfs_inventory=gtfs_inventory,
@@ -437,6 +453,7 @@ def run_pipeline(
                     reviewed_ledger,
                     trusted_onemap,
                     read_json(supplemental_path),
+                    opening_catalog=catalog,
                 )
                 stage2_baseline_document = (
                     read_json(selected_stage2_baseline)

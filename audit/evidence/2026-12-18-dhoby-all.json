@@ -1,0 +1,590 @@
+{
+  "authorization": "for dhoby lets accept sgwiki for all not just f and g. three new what integration pending? physical track geometry you can handle all by yourself right?",
+  "scope": "Dhoby Ghaut MRT:A–G coordinates at SgWiki 42909, including the prior D-064 selection. Use the new source revision with the existing unchanged exit-table interpretation. Remove the seven competing OneMap records. No change of sign text, accessibility, other stations, comparison baselines or release authority.",
+  "decision_date": "2026-12-18",
+  "proposed_release_effective_from": "2026-12-26",
+  "physical_change_date": null,
+  "collection": "20261218T060621Z-tel5-dtl3e",
+  "station_id": "dhoby-ghaut",
+  "source": {
+    "publisher": "SgWiki",
+    "title": "Dhoby Ghaut station",
+    "retrieved": "2026-12-18",
+    "page_id": 119,
+    "revision_id": 42909,
+    "previous_revision_id": 42690,
+    "revisions": [
+      "https://sgwiki.miraheze.org/index.php?oldid=42690",
+      "https://sgwiki.miraheze.org/index.php?oldid=42909"
+    ],
+    "url": "https://sgwiki.miraheze.org/w/api.php?action=query&prop=mapdata&revids=42909&mpdgroups=_da951178478a15bcd3696a14ab55e376a7f8440f&mpdparser=legacy&format=json&formatversion=2",
+    "response_sha256": "95459f0bd5d700a5b4d3874af90d36d995763e3cd3652da7fcec7cf71e425b21",
+    "overlay": "_da951178478a15bcd3696a14ab55e376a7f8440f",
+    "feature_index_basis": "zero-based",
+    "markers": [
+      {
+        "coordinates": [
+          103.84674,
+          1.29851
+        ],
+        "destination_verbatim": "Dhoby Ghaut Green",
+        "feature_index": 14,
+        "label": "A",
+        "title": "[Exit-A]Exit A"
+      },
+      {
+        "coordinates": [
+          103.84548,
+          1.29892
+        ],
+        "destination_verbatim": "Dhoby Ghaut Green",
+        "feature_index": 15,
+        "label": "B",
+        "title": "[Exit-B]Exit B"
+      },
+      {
+        "coordinates": [
+          103.84483,
+          1.2996
+        ],
+        "destination_verbatim": "Plaza Singapura",
+        "feature_index": 16,
+        "label": "C",
+        "title": "[Exit-C]Exit C"
+      },
+      {
+        "coordinates": [
+          103.84507,
+          1.30006
+        ],
+        "destination_verbatim": "Plaza Singapura",
+        "feature_index": 17,
+        "label": "D",
+        "title": "[Exit-D]Exit D"
+      },
+      {
+        "coordinates": [
+          103.84512,
+          1.2995
+        ],
+        "destination_verbatim": "The Atrium@Orchard",
+        "feature_index": 18,
+        "label": "E",
+        "title": "[Exit-E]Exit E"
+      },
+      {
+        "coordinates": [
+          103.8456,
+          1.29931
+        ],
+        "destination_verbatim": "The Atrium@Orchard",
+        "feature_index": 19,
+        "label": "F",
+        "title": "[Exit-F]Exit F"
+      },
+      {
+        "coordinates": [
+          103.84571,
+          1.29947
+        ],
+        "destination_verbatim": "The Atrium@Orchard",
+        "feature_index": 20,
+        "label": "G",
+        "title": "[Exit-G]Exit G"
+      }
+    ]
+  },
+  "stage1": {
+    "baseline": "D-056",
+    "comparison": "The normalized snapshots for the station are identical apart from revision_id and revision_url. Keep the three existing finding counts, the same seven exits and both source rows for G. Landmark evidence remains pinned to the originally reviewed cells.",
+    "unchanged_station_sha256_excluding_revision_fields": "c535e05aa4905c9a02a4283209e5317f353296086628bcb59f2a3ac3b22467b7",
+    "original_findings": [
+      {
+        "detail_reason": "line_scope_rowspan_overruns_table",
+        "finding_count": 1,
+        "findings": [
+          {
+            "detail": {
+              "extra_rows": 2,
+              "reason": "line_scope_rowspan_overruns_table",
+              "scope_verbatim": "NEL"
+            },
+            "station_id": "dhoby-ghaut",
+            "station_name": "Dhoby Ghaut"
+          }
+        ],
+        "id": "sgwiki_source_review:line_scope_rowspan_overruns_table",
+        "reason": "sgwiki_source_review",
+        "severity": "WARNING",
+        "station_count": 1,
+        "station_ids": [
+          "dhoby-ghaut"
+        ],
+        "station_names": [
+          "Dhoby Ghaut"
+        ]
+      },
+      {
+        "detail_reason": "repeated_exit_identity_in_source_table",
+        "finding_count": 1,
+        "findings": [
+          {
+            "detail": {
+              "identity": [
+                "MRT",
+                "G"
+              ],
+              "reason": "repeated_exit_identity_in_source_table",
+              "row": 7,
+              "table": 1
+            },
+            "station_id": "dhoby-ghaut",
+            "station_name": "Dhoby Ghaut"
+          }
+        ],
+        "id": "sgwiki_source_review:repeated_exit_identity_in_source_table",
+        "reason": "sgwiki_source_review",
+        "severity": "WARNING",
+        "station_count": 1,
+        "station_ids": [
+          "dhoby-ghaut"
+        ],
+        "station_names": [
+          "Dhoby Ghaut"
+        ]
+      },
+      {
+        "detail_reason": "repeated_exit_evidence_merged",
+        "finding_count": 1,
+        "findings": [
+          {
+            "detail": {
+              "kind": "repeated_exit_evidence_merged",
+              "label": "G",
+              "scopes": [
+                "MRT"
+              ],
+              "source_row": 7,
+              "source_table": 1,
+              "station": "Dhoby Ghaut"
+            },
+            "station_id": "dhoby-ghaut",
+            "station_name": "Dhoby Ghaut"
+          }
+        ],
+        "id": "normalization_applied:repeated_exit_evidence_merged",
+        "reason": "normalization_applied",
+        "severity": "WARNING",
+        "station_count": 1,
+        "station_ids": [
+          "dhoby-ghaut"
+        ],
+        "station_names": [
+          "Dhoby Ghaut"
+        ]
+      }
+    ]
+  },
+  "stage2": {
+    "baseline": "D-061",
+    "alternative": "The OneMap inputs match LTA for A–F within 1.3 m. Neither LTA data source lists G. SgWiki A–F are within 5.87 m of OSM entrances; the sources may be related. G remains provisional. See the F/G evidence for the operator and video checks and OSM locators. No physical relocation inferred.",
+    "prior_selection": "D-064",
+    "original_findings": {
+      "finding_count": 7,
+      "group_count": 1,
+      "groups": [
+        {
+          "count": 7,
+          "items": [
+            {
+              "actual_page_id": 119,
+              "actual_revision_id": 42909,
+              "actual_station_codes": [
+                "NS24",
+                "NE6",
+                "CC1"
+              ],
+              "actual_station_name": "Dhoby Ghaut",
+              "candidate_id": "MRT:0",
+              "exit_id": "MRT:A",
+              "expected_page_id": 119,
+              "expected_revision_id": 42690,
+              "expected_station_codes": [
+                "NS24",
+                "NE6",
+                "CC1"
+              ],
+              "expected_station_name": "Dhoby Ghaut",
+              "original_exit_id": "MRT:A",
+              "reason": "trusted_onemap_source_guard_changed",
+              "severity": "ERROR",
+              "station_id": "dhoby-ghaut"
+            },
+            {
+              "actual_page_id": 119,
+              "actual_revision_id": 42909,
+              "actual_station_codes": [
+                "NS24",
+                "NE6",
+                "CC1"
+              ],
+              "actual_station_name": "Dhoby Ghaut",
+              "candidate_id": "MRT:1",
+              "exit_id": "MRT:B",
+              "expected_page_id": 119,
+              "expected_revision_id": 42690,
+              "expected_station_codes": [
+                "NS24",
+                "NE6",
+                "CC1"
+              ],
+              "expected_station_name": "Dhoby Ghaut",
+              "original_exit_id": "MRT:B",
+              "reason": "trusted_onemap_source_guard_changed",
+              "severity": "ERROR",
+              "station_id": "dhoby-ghaut"
+            },
+            {
+              "actual_page_id": 119,
+              "actual_revision_id": 42909,
+              "actual_station_codes": [
+                "NS24",
+                "NE6",
+                "CC1"
+              ],
+              "actual_station_name": "Dhoby Ghaut",
+              "candidate_id": "MRT:2",
+              "exit_id": "MRT:C",
+              "expected_page_id": 119,
+              "expected_revision_id": 42690,
+              "expected_station_codes": [
+                "NS24",
+                "NE6",
+                "CC1"
+              ],
+              "expected_station_name": "Dhoby Ghaut",
+              "original_exit_id": "MRT:C",
+              "reason": "trusted_onemap_source_guard_changed",
+              "severity": "ERROR",
+              "station_id": "dhoby-ghaut"
+            },
+            {
+              "actual_page_id": 119,
+              "actual_revision_id": 42909,
+              "actual_station_codes": [
+                "NS24",
+                "NE6",
+                "CC1"
+              ],
+              "actual_station_name": "Dhoby Ghaut",
+              "candidate_id": "MRT:3",
+              "exit_id": "MRT:D",
+              "expected_page_id": 119,
+              "expected_revision_id": 42690,
+              "expected_station_codes": [
+                "NS24",
+                "NE6",
+                "CC1"
+              ],
+              "expected_station_name": "Dhoby Ghaut",
+              "original_exit_id": "MRT:D",
+              "reason": "trusted_onemap_source_guard_changed",
+              "severity": "ERROR",
+              "station_id": "dhoby-ghaut"
+            },
+            {
+              "actual_page_id": 119,
+              "actual_revision_id": 42909,
+              "actual_station_codes": [
+                "NS24",
+                "NE6",
+                "CC1"
+              ],
+              "actual_station_name": "Dhoby Ghaut",
+              "candidate_id": "MRT:4",
+              "exit_id": "MRT:E",
+              "expected_page_id": 119,
+              "expected_revision_id": 42690,
+              "expected_station_codes": [
+                "NS24",
+                "NE6",
+                "CC1"
+              ],
+              "expected_station_name": "Dhoby Ghaut",
+              "original_exit_id": "MRT:E",
+              "reason": "trusted_onemap_source_guard_changed",
+              "severity": "ERROR",
+              "station_id": "dhoby-ghaut"
+            },
+            {
+              "actual_page_id": 119,
+              "actual_revision_id": 42909,
+              "actual_station_codes": [
+                "NS24",
+                "NE6",
+                "CC1"
+              ],
+              "actual_station_name": "Dhoby Ghaut",
+              "candidate_id": "MRT:5",
+              "exit_id": "MRT:F",
+              "expected_page_id": 119,
+              "expected_revision_id": 42690,
+              "expected_station_codes": [
+                "NS24",
+                "NE6",
+                "CC1"
+              ],
+              "expected_station_name": "Dhoby Ghaut",
+              "original_exit_id": "MRT:F",
+              "reason": "trusted_onemap_source_guard_changed",
+              "severity": "ERROR",
+              "station_id": "dhoby-ghaut"
+            },
+            {
+              "actual_page_id": 119,
+              "actual_revision_id": 42909,
+              "actual_station_codes": [
+                "NS24",
+                "NE6",
+                "CC1"
+              ],
+              "actual_station_name": "Dhoby Ghaut",
+              "candidate_id": "MRT:6",
+              "exit_id": "MRT:G",
+              "expected_page_id": 119,
+              "expected_revision_id": 42690,
+              "expected_station_codes": [
+                "NS24",
+                "NE6",
+                "CC1"
+              ],
+              "expected_station_name": "Dhoby Ghaut",
+              "original_exit_id": "MRT:G",
+              "reason": "trusted_onemap_source_guard_changed",
+              "severity": "ERROR",
+              "station_id": "dhoby-ghaut"
+            }
+          ],
+          "reason": "trusted_onemap_source_guard_changed",
+          "severity": "ERROR"
+        }
+      ],
+      "highest_severity": "ERROR",
+      "kind": "stage2_coordinate_reviews",
+      "schema_version": 1,
+      "status": "failed"
+    },
+    "changes": {
+      "schema_version": 1,
+      "kind": "stage2_coordinate_changes",
+      "status": "review_required",
+      "highest_severity": "WARNING",
+      "count": 14,
+      "items": [
+        {
+          "severity": "WARNING",
+          "reason": "coordinate_moved",
+          "station_id": "dhoby-ghaut",
+          "exit_id": "MRT:B",
+          "from_coordinates": [
+            103.8452256250463,
+            1.299064430235275
+          ],
+          "to_coordinates": [
+            103.84548,
+            1.29892
+          ],
+          "distance_metres": 32.52,
+          "review_threshold_metres": 25.0
+        },
+        {
+          "severity": "WARNING",
+          "reason": "coordinate_moved",
+          "station_id": "dhoby-ghaut",
+          "exit_id": "MRT:E",
+          "from_coordinates": [
+            103.8453722940039,
+            1.299748470750606
+          ],
+          "to_coordinates": [
+            103.84512,
+            1.2995
+          ],
+          "distance_metres": 39.37,
+          "review_threshold_metres": 25.0
+        },
+        {
+          "severity": "WARNING",
+          "reason": "coordinate_moved",
+          "station_id": "dhoby-ghaut",
+          "exit_id": "MRT:F",
+          "from_coordinates": [
+            103.8458423177257,
+            1.299634891709077
+          ],
+          "to_coordinates": [
+            103.8456,
+            1.29931
+          ],
+          "distance_metres": 45.064,
+          "review_threshold_metres": 25.0
+        },
+        {
+          "severity": "WARNING",
+          "reason": "coordinate_moved",
+          "station_id": "dhoby-ghaut",
+          "exit_id": "MRT:G",
+          "from_coordinates": [
+            103.845889867433,
+            1.299936384813703
+          ],
+          "to_coordinates": [
+            103.84571,
+            1.29947
+          ],
+          "distance_metres": 55.581,
+          "review_threshold_metres": 25.0
+        },
+        {
+          "severity": "WARNING",
+          "reason": "kartographer_source_page_revision_changed",
+          "station_id": "dhoby-ghaut",
+          "exit_id": "MRT:A",
+          "previous_revision_id": 42690,
+          "current_revision_id": 42909
+        },
+        {
+          "severity": "WARNING",
+          "reason": "kartographer_source_page_revision_changed",
+          "station_id": "dhoby-ghaut",
+          "exit_id": "MRT:B",
+          "previous_revision_id": 42690,
+          "current_revision_id": 42909
+        },
+        {
+          "severity": "WARNING",
+          "reason": "kartographer_source_page_revision_changed",
+          "station_id": "dhoby-ghaut",
+          "exit_id": "MRT:C",
+          "previous_revision_id": 42690,
+          "current_revision_id": 42909
+        },
+        {
+          "severity": "WARNING",
+          "reason": "kartographer_source_page_revision_changed",
+          "station_id": "dhoby-ghaut",
+          "exit_id": "MRT:D",
+          "previous_revision_id": 42690,
+          "current_revision_id": 42909
+        },
+        {
+          "severity": "WARNING",
+          "reason": "kartographer_source_page_revision_changed",
+          "station_id": "dhoby-ghaut",
+          "exit_id": "MRT:E",
+          "previous_revision_id": 42690,
+          "current_revision_id": 42909
+        },
+        {
+          "severity": "WARNING",
+          "reason": "kartographer_source_page_revision_changed",
+          "station_id": "dhoby-ghaut",
+          "exit_id": "MRT:F",
+          "previous_revision_id": 42690,
+          "current_revision_id": 42909
+        },
+        {
+          "severity": "WARNING",
+          "reason": "kartographer_source_page_revision_changed",
+          "station_id": "dhoby-ghaut",
+          "exit_id": "MRT:G",
+          "previous_revision_id": 42690,
+          "current_revision_id": 42909
+        },
+        {
+          "severity": "INFO",
+          "reason": "coordinate_moved",
+          "station_id": "dhoby-ghaut",
+          "exit_id": "MRT:A",
+          "from_coordinates": [
+            103.8467792535331,
+            1.298452146580756
+          ],
+          "to_coordinates": [
+            103.84674,
+            1.29851
+          ],
+          "distance_metres": 7.773,
+          "review_threshold_metres": 25.0
+        },
+        {
+          "severity": "INFO",
+          "reason": "coordinate_moved",
+          "station_id": "dhoby-ghaut",
+          "exit_id": "MRT:C",
+          "from_coordinates": [
+            103.8447478574997,
+            1.299649242449701
+          ],
+          "to_coordinates": [
+            103.84483,
+            1.2996
+          ],
+          "distance_metres": 10.647,
+          "review_threshold_metres": 25.0
+        },
+        {
+          "severity": "INFO",
+          "reason": "coordinate_moved",
+          "station_id": "dhoby-ghaut",
+          "exit_id": "MRT:D",
+          "from_coordinates": [
+            103.8450301319431,
+            1.299930665759226
+          ],
+          "to_coordinates": [
+            103.84507,
+            1.30006
+          ],
+          "distance_metres": 15.049,
+          "review_threshold_metres": 25.0
+        }
+      ]
+    },
+    "trial": "D-056 identity fixture, substituting only Dhoby Ghaut source metadata from the isolated 42909 trial and the renewed evidence text. Original map snapshot. This is not the opening pipeline replay.",
+    "resolved_in_trial": 614,
+    "trial_findings": 0,
+    "removed_fallbacks": [
+      "dhoby-ghaut:MRT:A",
+      "dhoby-ghaut:MRT:B",
+      "dhoby-ghaut:MRT:C",
+      "dhoby-ghaut:MRT:D",
+      "dhoby-ghaut:MRT:E",
+      "dhoby-ghaut:MRT:F",
+      "dhoby-ghaut:MRT:G"
+    ]
+  },
+  "evidence_sha256": {
+    "runs/20261218T060621Z-tel5-dtl3e/manifest.json": "4fb7c41a1913e38d3d09a6757e9162d9d07016451170592d090e8190dfc7e44e",
+    "changesets/2026.12.17.1/sources/sgwiki/snapshot.json": "e4f22b003f66b04a423797b431c7aab839a15ec85a7b08acb0c158031c750077",
+    "runs/20261218T060621Z-tel5-dtl3e/sources/sgwiki/snapshot.json": "3652d0a47ca28b71aec4e1fcf0bd9b153fdf18c50c847b50a4c52a5221469e13",
+    "runs/20261218T060621Z-tel5-dtl3e/sources/sgwiki-mapdata/snapshot.json": "81f3ca036930cc35277968d6f02ee41097e4c1e866ee68d445e52254a0536607",
+    "runs/20261218T060621Z-tel5-dtl3e/sources/sgwiki-mapdata/responses/046-dhoby-ghaut.json": "95459f0bd5d700a5b4d3874af90d36d995763e3cd3652da7fcec7cf71e425b21",
+    "config/stage1-approved-baseline.json": "ca06728e7c28ebf03d8d949fd87d751654896c78ba675d913ac4b044784c6a7e",
+    "config/stage2-approved-baseline.json": "12c8ae43ba3550ff05f542e086fd994b997a66a127fdf6e1ad763c17aa82c5be",
+    "runs/20261218-opening-exit-diagnostic/review.json": "34870b1f9e3c3a7c11638e7a0fb4252061f13f5eb048459114b0bd3acc6070bf",
+    "runs/20261218-opening-exit-diagnostic/dhoby-ghaut.json": "021d1828aadc74f24d980292d11d04485d928aeb9d52ffc0a0fdf78e161e8111",
+    "runs/20261218-opening-dhoby-fg/isolated-before.json": "3c8d1cf3f51cd7a93d3ca754673fe330e8b967b6cbef8aa30523c9fc2fdeea4a",
+    "audit/evidence/2026-12-18-dhoby-fg.json": "8d066cdf6a95c56ebad500263c2a5a7344369ed44873d804990209a005d14e5b"
+  },
+  "previous_files_sha256": {
+    "config/stage1-reviewed-decisions.json": "e35e7309c5315b39e55deac4b30acf01bff211c7c1e1bc5e784d3d0f8c7f71d6",
+    "config/stage2-trusted-onemap-baseline.geojson": "384871a9b46498349606f4f24434e53ebf182f7fc0dfd3b6e7b5caec15eb7a05",
+    "config/stage2-trusted-supplemental-baseline.geojson": "b67ab89d1645b3b109c718c83ce12f35d90d967c810f66a022710d8a843b65a2"
+  },
+  "target_files_sha256": {
+    "config/stage1-reviewed-decisions.json": "06a0a0cd8348525950011e4ba33ba91a5ad93f2a2554aae74827f4b2826f98fb",
+    "config/stage2-trusted-onemap-baseline.geojson": "c3bec4c19dbb96223aeecab823ca6af6474c32d42fb1096303944308881b8cc2",
+    "config/stage2-trusted-supplemental-baseline.geojson": "b67ab89d1645b3b109c718c83ce12f35d90d967c810f66a022710d8a843b65a2"
+  }
+}

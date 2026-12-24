@@ -72,6 +72,37 @@ class DatasetReleaseTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, 'inventory/service date'):
             dataset.approved_geometry(Path('.'), '2000-01-01', {'effective_states': {'approved': [release['decision_id']]}})
 
+    def test_partial_opening_map_reuses_physical_ways_not_release_authority(self):
+        from hashlib import sha256
+        # Replay the original coverage even after the complete map replaces it.
+        baseline = dataset.load('audit/decisions/D-062.json')['targets'][0]['after']
+        prior = dataset.load('audit/evidence/2026-12-17-stage3-release.json')['approved_manifest']
+        partial = dataset.load('reports/2026-12-24-D-071.draft.json')['targets'][0]['after']
+        raw = dataset.geometry_bytes(baseline, partial)
+        self.assertEqual(sha256(raw).hexdigest(), partial['asset_sha256'])
+        old, new = json.loads(dataset.geometry_bytes(baseline, prior)), json.loads(raw)
+        self.assertEqual(new['features'], old['features'])
+        self.assertEqual(len(new['features']), 283)
+        for key in ('attribution', 'license', 'osm_snapshot_timestamp', 'baseline_sha256'):
+            self.assertEqual(old['metadata'][key], new['metadata'][key])
+        self.assertEqual(new['metadata']['coverage']['omitted_station_ids'], ['bedok-south', 'sungei-bedok', 'xilin'])
+        self.assertIn(dataset.EAST_MAP_NOTICE, new['metadata']['scope'])
+        # A proposal cannot pass the production verifier with existing decisions.
+        with patch.object(dataset, 'load', return_value=partial), self.assertRaisesRegex(ValueError, 'exact-artifact approval'):
+            dataset.approved_geometry(Path('.'), '2026-12-26', {'effective_states': {'approved': ['D-062', 'D-063']}})
+
+    def test_partial_opening_map_cannot_hide_gaps_or_apply_to_other_dates(self):
+        baseline = dataset.load('audit/decisions/D-062.json')['targets'][0]['after']
+        prior = dataset.load('audit/evidence/2026-12-17-stage3-release.json')['approved_manifest']
+        partial = {**prior, 'service_date': '2026-12-26', 'decision_id': 'D-071', 'coverage': dataset.EAST_MAP_GAP}
+        for change in ({'decision_id': 'D-063'}, {'service_date': '2026-12-27'}, {'coverage': None},
+                       {'coverage': {**dataset.EAST_MAP_GAP, 'omitted_station_ids': ['xilin']}},
+                       {'coverage': {**dataset.EAST_MAP_GAP, 'unmapped_corridors_both_directions': {}}}):
+            with self.subTest(change=change), self.assertRaisesRegex(ValueError, 'partial geometry'):
+                dataset.geometry_bytes(baseline, {**partial, **change})
+        with self.assertRaisesRegex(ValueError, 'relabel'):
+            dataset.geometry_bytes(baseline, {**prior, 'service_date': '2026-12-26'})
+
     def test_stage3_release_also_requires_a_current_baseline_decision(self):
         release = dataset.load(dataset.GEOMETRY_RELEASE)
         status = {"effective_states": {"approved": [release["decision_id"]]}}
@@ -160,6 +191,15 @@ class DatasetReleaseTests(unittest.TestCase):
                 "Stage 2 stations/admiralty/A: coordinates", dataset.notes(root, m)
             )
             self.assertNotIn("Effective from:", dataset.notes(root, m))
+            dataset.write(Path(dataset.GEOMETRY_RELEASE), {"coverage": dataset.EAST_MAP_GAP})
+            geometry_key = dataset.changes(base)[-1]
+            r['explanations'][geometry_key] = 'Same physical ways. S-001'
+            dataset.write(root / 'review.json', r)
+            with self.assertRaisesRegex(ValueError, 'Disclose the missing lines'):
+                dataset.notes(root, m)
+            r['summary'] += ' ' + dataset.EAST_MAP_NOTICE
+            dataset.write(root / 'review.json', r)
+            self.assertIn(dataset.EAST_MAP_NOTICE, dataset.notes(root, m))
             m["effective_from"] = m["service_date"]
             self.assertIn("Effective from: 2026-11-01 (Asia/Singapore).", dataset.notes(root, m))
             dataset.write(root / "candidate.json", m)

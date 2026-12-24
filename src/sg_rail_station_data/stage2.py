@@ -1,14 +1,15 @@
 """Pure Stage 2 exit-coordinate resolution.
 
 Stage 2 is deliberately conservative.  It resolves only exit identities that
-already exist in the approved Stage 1 document, and it has four
+already exist in the approved Stage 1 document, and it has five
 authoritative coordinate sources:
 
 * an exact marker from an SgWiki Kartographer overlay collected for the same
   page revision as Stage 1; or
 * a checked-in, human-reviewed coordinate backed by the review ledger; or
 * an explicitly trusted, frozen OneMap baseline with original provenance; or
-* an owner-authorized supplemental baseline of saved LTA, OSM and OneMap points.
+* an owner-authorized supplemental baseline of saved LTA, OSM and OneMap points; or
+* exact, date-scoped LTA opening pins for the corresponding exit inventory.
 
 New OneMap, LTA, OSM and operator candidates remain evidence for a reviewer.
 The frozen baselines are never refreshed automatically.
@@ -27,7 +28,9 @@ from typing import Any
 from urllib.parse import quote_plus, urlsplit
 
 from .contracts import ContractError, exact_bool, exact_int, exact_str, fail, require_fields
+from .opening_exits import NETWORK, opening_features, validate_opening_pin
 from .sources.sgwiki_mapdata import exit_marker_title_matches
+from .station_catalog import StationCatalog
 
 
 SINGAPORE_LONGITUDE = (103.58, 104.12)
@@ -1415,6 +1418,7 @@ def build_stage2(
     reviewed_ledger_document: object,
     trusted_onemap_document: object | None = None,
     trusted_supplemental_document: object | None = None,
+    *, opening_catalog: StationCatalog | None = None,
 ) -> Stage2BuildResult:
     """Resolve exits from reviewed, Kartographer, then trusted OneMap evidence."""
 
@@ -1431,6 +1435,21 @@ def build_stage2(
     reviewed = _reviewed_coordinates(reviewed_coordinates_document, reviewed_ledger_document)
     trusted_onemap = _trusted_onemap_coordinates(trusted_onemap_document)
     supplemental = _supplemental_coordinates(trusted_supplemental_document)
+    if opening_catalog is not None:
+        for feature in opening_features(opening_catalog):
+            props = feature["properties"]
+            key = props["station_id"], props["exit_id"]
+            pin = props["coordinate_source"]
+            if key in supplemental or key in reviewed or key in trusted_onemap:
+                fail(feature["id"], "conflicting opening coordinate evidence")
+            if (stage1_document["gtfs"].get("service_date", "") < pin["effective_from"]
+                    or stage1_document["gtfs"].get("network_fingerprint") != NETWORK):
+                fail(feature["id"], "opening coordinate outside its reviewed service window or network")
+            supplemental[key] = {
+                "station_name": props["station_name"], "station_codes": props["station_codes"],
+                "page_id": pin["page_id"], "revision_id": pin["revision_id"],
+                "coordinates": feature["geometry"]["coordinates"], "provenance": pin,
+            }
     if set(supplemental) & set(trusted_onemap):
         fail("supplemental baseline", "overlaps trusted OneMap baseline; resolve conflicting configuration")
     review_items: list[dict[str, object]] = []
@@ -1630,7 +1649,7 @@ def build_stage2(
             elif supplemental_valid and reviewed_entry is None:
                 coordinates = list(supplemental_entry["coordinates"])
                 provenance = supplemental_entry["provenance"]
-                source_counts["trusted_supplemental_baseline"] += 1
+                source_counts[provenance["kind"]] = source_counts.get(provenance["kind"], 0) + 1
 
             if coordinates is None:
                 unresolved_count += 1
@@ -1708,6 +1727,8 @@ def build_stage2(
         "reviewed_gap_fill_exit_count": source_counts["human_reviewed_gap_fill"],
         "trusted_onemap_baseline_exit_count": source_counts["trusted_onemap_baseline"],
         "trusted_supplemental_baseline_exit_count": source_counts["trusted_supplemental_baseline"],
+        **({"reviewed_lta_opening_exit_count": source_counts["reviewed_lta_opening"]}
+           if "reviewed_lta_opening" in source_counts else {}),
         "review_finding_count": reviews["finding_count"],
     }
     dataset = {
@@ -1777,6 +1798,8 @@ def _validate_stage2_comparison_document(
         and set(root["summary"]) == summary_fields - {"trusted_supplemental_baseline_exit_count"}
     )
     expected_summary = summary_fields
+    if type(root["summary"]) is dict and "reviewed_lta_opening_exit_count" in root["summary"]:
+        expected_summary = summary_fields | {"reviewed_lta_opening_exit_count"}
     if legacy_summary:
         expected_summary = summary_fields - {"trusted_onemap_baseline_exit_count", "trusted_supplemental_baseline_exit_count"}
     elif onemap_summary:
@@ -1918,6 +1941,10 @@ def _validate_stage2_comparison_document(
                         source_row["original_entry_hash"],
                         f"{exit_context}.coordinate_source.original_entry_hash",
                     )
+                elif source_kind == "reviewed_lta_opening":
+                    if not summary.get("reviewed_lta_opening_exit_count"):
+                        fail(exit_context, "opening coordinate without coverage")
+                    validate_opening_pin(coordinate_source, station, exit_row, exit_context)
                 elif source_kind == "trusted_supplemental_baseline":
                     if legacy_summary or onemap_summary:
                         fail(exit_context, "older summary cannot contain supplemental coordinates")
@@ -2006,6 +2033,10 @@ def _validate_stage2_comparison_document(
                 "station": station,
                 "exit": exit_row,
             }
+    opening_count = sum((row["exit"]["coordinate_source"] or {}).get("kind") == "reviewed_lta_opening"
+                        for row in identities.values())
+    if opening_count != summary.get("reviewed_lta_opening_exit_count", 0):
+        fail(context, "opening coordinate count mismatch")
     return identities
 
 

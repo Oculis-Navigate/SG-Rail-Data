@@ -1,0 +1,28 @@
+{
+  "decision_date": "2026-12-18",
+  "service_date": "2026-12-26",
+  "context": "The preceding request was to approve the three drafts together: D-068 (all 64 provisional platform headings), D-069 (updated 187-station comparison baseline) and D-070 (updated 625-exit coordinate baseline).",
+  "authorization": "sure approved",
+  "scope": "The three dependent drafts only. The headings and new station layouts remain provisional. This does not authorize a track baseline or asset, first passenger times, GitHub review, release or deployment.",
+  "collection": "20261218T060621Z-tel5-dtl3e",
+  "comparisons": ["20261218T074239Z-heading-proposal", "20261218T074302Z-heading-stage2-trial"],
+  "evidence_sha256": {
+    "audit/evidence/2026-12-18-heading-proposal.json": "c37f2681416730e02d222cd40b4f838912846eb68e5191d6a958ef6ba181cdca",
+    "audit/evidence/2026-12-18-opening-comparison.json": "5f8f282b35910c2d51de2787a7db028aa9ea74bd1f2005cb2ce071f35444be3f"
+  },
+  "draft_sha256": {
+    "D-068": "c869f41592cc91d073de46f48957057ef6887a27bb76852ac39ca832a9b66429",
+    "D-069": "2d237f21a670dda3e12e0216bf64e3970c75cb55a5c82d25544f8ca8580a44c2",
+    "D-070": "65631e83f34abb451b285b64946476ba4ffb43cab3ce41bf965bc9c858318af3"
+  },
+  "previous_files_sha256": {
+    "config/stage1-reviewed-decisions.json": "06a0a0cd8348525950011e4ba33ba91a5ad93f2a2554aae74827f4b2826f98fb",
+    "config/stage1-approved-baseline.json": "ca06728e7c28ebf03d8d949fd87d751654896c78ba675d913ac4b044784c6a7e",
+    "config/stage2-approved-baseline.json": "12c8ae43ba3550ff05f542e086fd994b997a66a127fdf6e1ad763c17aa82c5be"
+  },
+  "approved_targets": {
+    "D-068": {"config/stage1-reviewed-decisions.json": "9b66e62579f316e5e8c44b2616e0c394e2aa226e3aeb0c2e7da406abcb4f1452"},
+    "D-069": {"config/stage1-approved-baseline.json": "8a05a97f57a566ed069b45337e8b7b189c6a4003425199e2503ca7e58aefa038"},
+    "D-070": {"config/stage2-approved-baseline.json": "22f058fab48d7e3ac0fd1e4fc6a1924b38756aba3162b0037d650a94cb4752d3"}
+  }
+}

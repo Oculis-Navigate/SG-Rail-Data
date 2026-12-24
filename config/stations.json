@@ -105,6 +105,36 @@
       "sgwiki_title": "Bedok Reservoir station"
     },
     {
+      "catalog_status": "provisional_opening",
+      "codes": ["TE30"],
+      "name": "Bedok South",
+      "provisional_layout": [
+        {"level": "L1", "area": "Street Level (provisional)"},
+        {"level": "B1", "area": "Concourse (provisional)"},
+        {"level": "B2", "area": "TEL platforms (provisional)", "platforms": [
+          {"stop_id": "TE30_A", "label": "A", "heading": "Provisional: Towards Sungei Bedok"},
+          {"stop_id": "TE30_B", "label": "B", "heading": "Provisional: Towards Woodlands North via Bayshore"}
+        ]}
+      ],
+      "sgwiki_title": "Bedok South station",
+      "effective_from": "2026-12-26",
+      "opening_exits": {
+        "page_id": 389,
+        "revision_id": 40679,
+        "rendered_sha256": "fde3e6597f9e1e525cb01e414f1da64b8ec080fb0ba3a6a44cf40ff8479eefd3",
+        "guide_url": "https://landtransportguru.net/bedok-south-station/",
+        "guide_sha256": "ea2dc1ccd4055763f77e1230f2892464abc2834d0f7b0475806df5b48bad63b3",
+        "lta_station": "TE30",
+        "exits": [
+          {"label": "1", "location": "Upper East Coast Road", "gtfs_id": "TE30_E1", "index": 573, "object_id": 28344, "crc": "2C397C88081BB5AF", "coordinates": [103.94996609370985, 1.3179778069511978]},
+          {"label": "2", "location": "Bayshore Drive", "gtfs_id": "TE30_E2", "index": 574, "object_id": 28345, "crc": "76C03F233BAC6BAA", "coordinates": [103.95007281187715, 1.3153922965183704]},
+          {"label": "3", "location": "Bayshore Drive", "gtfs_id": "TE30_E3", "index": 575, "object_id": 28346, "crc": "1AB4E6375240616C", "coordinates": [103.9487189875054, 1.3149028047566889]},
+          {"label": "4", "location": "Upper East Coast Road", "gtfs_id": "TE30_E4", "index": 576, "object_id": 28347, "crc": "58536ED6B3DB2665", "coordinates": [103.94800309755725, 1.3170432586592955]},
+          {"label": "5", "location": "Upper East Coast Road / Bedok South Rd", "gtfs_id": "TE30_E5", "index": 577, "object_id": 28348, "crc": "6003EC704DAF8918", "coordinates": [103.94765513291686, 1.317465266737584]}
+        ]
+      }
+    },
+    {
       "catalog_status": "v1_baseline",
       "codes": [
         "DT21"
@@ -1265,6 +1295,38 @@
       "sgwiki_title": "Stevens station"
     },
     {
+      "catalog_status": "provisional_opening",
+      "codes": ["DT37", "TE31"],
+      "name": "Sungei Bedok",
+      "provisional_layout": [
+        {"level": "L1", "area": "Street Level (provisional)"},
+        {"level": "B1", "area": "Concourse (provisional)"},
+        {"level": "B2", "area": "TEL platforms (provisional)", "platforms": [
+          {"stop_id": "TE31_A", "label": "C", "heading": "Provisional: Arrivals in the timetable. Check displays for boarding."},
+          {"stop_id": "TE31_B", "label": "D", "heading": "Provisional: Towards Woodlands North via Bedok South"}
+        ]},
+        {"level": "B3", "area": "DTL platforms (provisional)", "platforms": [
+          {"stop_id": "DT37_A", "label": "A", "heading": "Provisional: Towards Bukit Panjang via Xilin"},
+          {"stop_id": "DT37_B", "label": "B", "heading": "Provisional: Arrivals in the timetable. Check displays for boarding."}
+        ]}
+      ],
+      "sgwiki_title": "Sungei Bedok station",
+      "effective_from": "2026-12-26",
+      "opening_exits": {
+        "page_id": 324,
+        "revision_id": 40680,
+        "rendered_sha256": "a893a2bd52807a2786dd404918cee4e013431ad456934b5a123f58098d11fac4",
+        "guide_url": "https://landtransportguru.net/sungei-bedok-station/",
+        "guide_sha256": "b70b8a3c4d9465966b2f8e384f66d5a0b15ae0acc7d28ef168b367a48643284e",
+        "lta_station": "DT37 / TE31",
+        "exits": [
+          {"label": "1", "location": "Bedok Camp", "gtfs_id": "DT37_E1", "index": 580, "object_id": 28351, "crc": "100D28A3BF87843C", "coordinates": [103.9556913231492, 1.319603817746391]},
+          {"label": "2", "location": "Bedok Food Centre", "gtfs_id": "DT37_E2", "index": 579, "object_id": 28350, "crc": "1DC5A707CDD7B1F0", "coordinates": [103.9554612495995, 1.320067645045257]},
+          {"label": "3", "location": "Laguna Golf Green", "gtfs_id": "DT37_E3", "index": 578, "object_id": 28349, "crc": "BDD6DAE474F28B74", "coordinates": [103.95810733693345, 1.3209739155904159]}
+        ]
+      }
+    },
+    {
       "catalog_status": "v1_baseline",
       "codes": [
         "PW6"
@@ -1489,6 +1551,35 @@
       ],
       "name": "Woodleigh",
       "sgwiki_title": "Woodleigh station"
+    },
+    {
+      "catalog_status": "provisional_opening",
+      "codes": ["DT36"],
+      "name": "Xilin",
+      "provisional_layout": [
+        {"level": "L1", "area": "Street Level (provisional)"},
+        {"level": "B1", "area": "Underpass (provisional)"},
+        {"level": "B2", "area": "Concourse (provisional)"},
+        {"level": "B3", "area": "DTL platforms (provisional)", "platforms": [
+          {"stop_id": "DT36_A", "label": "A", "heading": "Provisional: Towards Bukit Panjang via Expo"},
+          {"stop_id": "DT36_B", "label": "B", "heading": "Provisional: Towards Sungei Bedok"}
+        ]}
+      ],
+      "sgwiki_title": "Xilin station",
+      "effective_from": "2026-12-26",
+      "opening_exits": {
+        "page_id": 330,
+        "revision_id": 40681,
+        "rendered_sha256": "a05fa2d8bd645e51480363a9ddb9744306161983dc6f0e3c947483fb1779c537",
+        "guide_url": "https://landtransportguru.net/xilin-station/",
+        "guide_sha256": "9f74bebaae184cbb8bcc1048e2201b93c7860aa94a8c85324abb15142fd2e1b9",
+        "lta_station": "DT36",
+        "exits": [
+          {"label": "1", "location": "Laguna Golf Green", "gtfs_id": "DT36_E1", "index": 581, "object_id": 28352, "crc": "14B6D095CEBE9B8A", "coordinates": [103.96426728245802, 1.3288292687755707]},
+          {"label": "2", "location": "Changi South Avenue 3", "gtfs_id": "DT36_E2", "index": 582, "object_id": 28353, "crc": "1512D0E205861978", "coordinates": [103.96444031376713, 1.3293510729181879]},
+          {"label": "3", "location": "Xilin Avenue", "gtfs_id": "DT36_E3", "index": 583, "object_id": 28354, "crc": "802AFF2480AC58AC", "coordinates": [103.96546233692385, 1.3287902999864534]}
+        ]
+      }
     },
     {
       "catalog_status": "v1_baseline",

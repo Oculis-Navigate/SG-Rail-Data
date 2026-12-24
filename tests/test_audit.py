@@ -25,6 +25,8 @@ from sg_rail_station_data.contracts import ContractError
 from sg_rail_station_data.pipeline import run_pipeline
 from sg_rail_station_data.review_bundle import write_review_bundle
 from sg_rail_station_data.review_server import ReviewStore
+from sg_rail_station_data.stage1_semantics import compare_stage1
+from sg_rail_station_data.stage2 import compare_stage2
 from tests.helpers import SERVICE_DATE, write_replay_bundle, write_test_project
 
 
@@ -49,13 +51,14 @@ class InitialAuditTests(AuditFixture, unittest.TestCase):
     def test_current_audit_has_all_signoffs_and_covers_all_records(self):
         result = validate_initial_ledger(ROOT)
         self.assertEqual(result["status"], "valid")
-        self.assertEqual(result["decision_count"], 63)
+        self.assertEqual(result["decision_count"], 71)
+        self.assertIn("D-063", result["effective_states"]["replaced"])
         self.assertIn("D-030", result["effective_states"]["replaced"])
         self.assertIn("D-036", result["effective_states"]["replaced"])
         self.assertIn("D-037", result["effective_states"]["approved"])
         self.assertEqual(result["intervention_count"], 354)
-        self.assertEqual(result["approved_count"], 45)
-        for did in ("D-028", "D-051", "D-052", "D-057"):
+        self.assertEqual(result["approved_count"], 47)
+        for did in ("D-028", "D-051", "D-052", "D-055", "D-056", "D-057", "D-060", "D-061", "D-065"):
             self.assertIn(did, result["effective_states"]["replaced"])
         self.assertIn("D-049", result["effective_states"]["approved"])
         self.assertIn("D-047", result["effective_states"]["approved"])
@@ -68,7 +71,7 @@ class InitialAuditTests(AuditFixture, unittest.TestCase):
         self.assertIn("D-050", result["effective_states"]["replaced"])
         self.assertIn("D-053", result["effective_states"]["replaced"])
         self.assertIn("D-054", result["effective_states"]["replaced"])
-        for decision_id in ("D-055", "D-056", "D-058", "D-059", "D-060", "D-061", "D-062", "D-063"):
+        for decision_id in ("D-058", "D-059", "D-062", "D-064", "D-066", "D-067", "D-068", "D-069", "D-070", "D-071"):
             self.assertIn(decision_id, result["effective_states"]["approved"])
         self.assertIn("D-038", result["effective_states"]["approved"])
         self.assertIn("D-035", result["effective_states"]["approved"])
@@ -78,6 +81,18 @@ class InitialAuditTests(AuditFixture, unittest.TestCase):
         self.assertEqual(result["effective_states"]["retired"], ["D-004", "D-005", "D-006", "D-027", "D-045"])
         self.assertEqual(result["pending_decision_ids"], [])
         self.assertEqual(result["release_approval"], "not_granted")
+
+    def test_partial_map_replacement_matches_authorized_draft(self):
+        auth = json.loads((ROOT / 'audit/evidence/2026-12-24-map-authorization.json').read_bytes())
+        raw = (ROOT / auth['draft_path']).read_bytes()
+        self.assertEqual(sha256(raw).hexdigest(), auth['draft_sha256'])
+        decision = json.loads((ROOT / 'audit/decisions/D-071.json').read_bytes())
+        self.assertEqual(json.loads(raw), decision)
+        target, = decision['targets']
+        self.assertEqual(target['before']['decision_id'], 'D-063')
+        self.assertEqual(target['after'], json.loads((ROOT / target['path']).read_bytes()))
+        for field in ('asset_sha256', 'inventory_sha256', 'service_date'):
+            self.assertEqual(auth[field], target['after'][field])
 
     def test_changed_live_config_keeps_the_immutable_bootstrap_valid(self):
         with TemporaryDirectory() as temp:
@@ -146,8 +161,20 @@ class InitialAuditTests(AuditFixture, unittest.TestCase):
             code = main(["audit", "validate", "--json"])
         self.assertEqual(code, 0)
         result = json.loads(output.getvalue())
-        self.assertEqual(result["approved_count"], 45)
+        self.assertEqual(result["approved_count"], 47)
         self.assertEqual(result["release_approval"], "not_granted")
+
+    def test_provisional_opening_scope_preserves_all_eleven_exit_records(self):
+        targets = json.loads((ROOT / 'audit/decisions/D-067.json').read_bytes())['targets']
+        stations = json.loads((ROOT / 'config/stations.json').read_bytes())['stations']
+        self.assertEqual([t['identity'] for t in targets], ['bedok-south', 'sungei-bedok', 'xilin'])
+        self.assertEqual(sum(len(t['after']['opening_exits']['exits']) for t in targets), 11)
+        for t in targets:
+            self.assertEqual(t['path'], 'config/stations.json')
+            self.assertEqual(t['after'], stations[int(t['pointer'].removeprefix('/stations/'))])
+            self.assertEqual(t['before']['catalog_status'], 'operator_addition_requires_review')
+            self.assertEqual(t['after'], dict(t['before'], catalog_status='provisional_opening',
+                                             provisional_layout=t['after']['provisional_layout']))
 
     def test_december_stage1_matches_authorized_rules_and_baseline(self):
         authorization = json.loads((ROOT / "audit/evidence/2026-12-15-stage1-authorization.json").read_bytes())
@@ -159,9 +186,7 @@ class InitialAuditTests(AuditFixture, unittest.TestCase):
         for decision_id in ("D-055", "D-056"):
             decision = json.loads((ROOT / f"audit/decisions/{decision_id}.json").read_bytes())
             for target in decision["targets"]:
-                raw = (ROOT / target["path"]).read_bytes()
-                self.assertEqual(sha256(raw).hexdigest(), pair["target_files_sha256"][target["path"]])
-                self.assertEqual(json.loads(raw), target["after"])
+                self.assert_december_input(target, pair["target_files_sha256"][target["path"]])
 
     def test_december_coordinate_and_track_approvals_match_exact_inputs(self):
         auth = json.loads((ROOT / "audit/evidence/2026-12-17-authorization.json").read_bytes())
@@ -169,15 +194,80 @@ class InitialAuditTests(AuditFixture, unittest.TestCase):
             targets = json.loads((ROOT / f"audit/decisions/{did}.json").read_bytes())["targets"]
             self.assertEqual(set(hashes), {t["path"] for t in targets})
             for target in targets:
-                path = target["path"]
-                raw = (ROOT / path).read_bytes()
-                self.assertEqual(json.loads(raw), target["after"])
-                self.assertEqual(sha256(raw).hexdigest(), hashes[path])
+                self.assert_december_input(target, hashes[target["path"]])
         pair = json.loads((ROOT / "audit/evidence/2026-12-16-bugis-d-g.json").read_bytes())
         for target in json.loads((ROOT / "audit/decisions/D-057.json").read_bytes())["targets"]:
             self.assertEqual(auth["previous_files_sha256"][target["path"]], pair["target_files_sha256"][target["path"]])
         ledger, _ = json.loads((ROOT / "audit/decisions/D-059.json").read_bytes())["targets"]
         self.assertEqual(ledger["after"]["entries"][:-3], ledger["before"]["entries"])
+
+    def assert_december_input(self, target, expected_hash):
+        path = target["path"]
+        raw = (ROOT / path).read_bytes()
+        evidence = json.loads((ROOT / "audit/evidence/2026-12-18-dhoby-all.json").read_bytes())
+        if path in evidence["previous_files_sha256"]:
+            self.assertEqual(expected_hash, evidence["previous_files_sha256"][path])
+            expected_hash = evidence["target_files_sha256"][path]
+            replacement, = [t for did in ("D-065", "D-066")
+                            for t in json.loads((ROOT / f"audit/decisions/{did}.json").read_bytes())["targets"]
+                            if t["path"] == path]
+            self.assertEqual(target["after"], replacement["before"])
+            target = replacement
+        opening = json.loads((ROOT / "audit/evidence/2026-12-18-opening-authorization.json").read_bytes())
+        if path in opening["previous_files_sha256"]:
+            self.assertEqual(expected_hash, opening["previous_files_sha256"][path])
+            did, = [key for key, files in opening["approved_targets"].items() if path in files]
+            replacement, = json.loads((ROOT / f"audit/decisions/{did}.json").read_bytes())["targets"]
+            self.assertEqual(target["after"], replacement["before"])
+            target = replacement
+            expected_hash = opening["approved_targets"][did][path]
+        self.assertEqual(json.loads(raw), target["after"])
+        self.assertEqual(sha256(raw).hexdigest(), expected_hash)
+
+    def test_opening_approval_preserves_proposed_bytes_and_original_findings(self):
+        auth = json.loads((ROOT / 'audit/evidence/2026-12-18-opening-authorization.json').read_bytes())
+        self.assertEqual(set(auth['approved_targets']), {'D-068', 'D-069', 'D-070'})
+        for path, digest in auth['evidence_sha256'].items():
+            self.assertEqual(sha256((ROOT / path).read_bytes()).hexdigest(), digest)
+        targets = {}
+        for did, files in auth['approved_targets'].items():
+            raw = (ROOT / f'audit/decisions/{did}.json').read_bytes()
+            self.assertEqual(sha256(raw).hexdigest(), auth['draft_sha256'][did])
+            target, = json.loads(raw)['targets']
+            targets[did] = target
+            self.assertEqual(files, {target['path']: sha256((ROOT / target['path']).read_bytes()).hexdigest()})
+        rules = targets['D-068']
+        batch = rules['after']['platform_heading_reviews']
+        self.assertEqual(len(batch['rows']), 64)
+        self.assertEqual(rules['after'], dict(rules['before'], platform_heading_reviews=batch))
+        comparison = json.loads((ROOT / 'audit/evidence/2026-12-18-opening-comparison.json').read_bytes())
+        for stage, did, compare in [('stage1', 'D-069', compare_stage1), ('stage2', 'D-070', compare_stage2)]:
+            target = targets[did]
+            original = comparison['stages'][stage]
+            self.assertEqual(original['proposed_sha256'], auth['approved_targets'][did][target['path']])
+            self.assertEqual(compare(target['after'], target['before']), original['comparison'])
+        self.assertEqual(targets['D-069']['after']['reviewed_decisions']['sha256'],
+                         auth['approved_targets']['D-068'][rules['path']])
+        self.assertEqual(targets['D-070']['after']['stage1_sha256'], targets['D-069']['after_sha256'])
+
+    def test_dhoby_revision_only_changes_the_guard_and_seven_fallbacks(self):
+        rules, = json.loads((ROOT / "audit/decisions/D-065.json").read_bytes())["targets"]
+        expected = deepcopy(rules["before"])
+        guard, = [r for r in expected["review_acceptances"] if r["station"] == "Dhoby Ghaut"]
+        self.assertEqual((guard["page_id"], guard["revision_id"]), (119, 42690))
+        guard["revision_id"] = 42909
+        guard["evidence"][-1] = (
+            "NEL scope cell: same trailing rowspan and exit rows as revision 42690; "
+            "retain the interpretation at revision 42909."
+        )
+        self.assertEqual(expected, rules["after"])
+        one, supplemental = json.loads((ROOT / "audit/decisions/D-066.json").read_bytes())["targets"]
+        self.assertEqual(supplemental["before"], supplemental["after"])
+        expected = deepcopy(one["before"])
+        removed = {f"dhoby-ghaut:MRT:{letter}" for letter in "ABCDEFG"}
+        expected["features"] = [f for f in expected["features"] if f["id"] not in removed]
+        expected["metadata"]["feature_count"] -= 7
+        self.assertEqual(one["after"], expected)
 
     def test_bugis_selection_preserves_november_values_and_december_source_rows(self):
         def exits(decision_id):
@@ -218,6 +308,32 @@ class InitialAuditTests(AuditFixture, unittest.TestCase):
                 "source_feature_index": 12, "url": marker["marker_url"],
             },
         })
+
+    def test_dhoby_selection_only_changes_f_and_g_coordinate_fields(self):
+        decision = json.loads((ROOT / "audit/decisions/D-064.json").read_bytes())
+        baseline, = json.loads((ROOT / "audit/decisions/D-061.json").read_bytes())["targets"]
+        evidence = json.loads((ROOT / decision["evidence"][0]["path"]).read_bytes())["sgwiki"]
+        station = baseline["after"]["stations"][45]
+        self.assertEqual(station["id"], "dhoby-ghaut")
+        expected = [(5, "MRT:F", 19, [103.8456, 1.29931]), (6, "MRT:G", 20, [103.84571, 1.29947])]
+        for spec, target, marker in zip(expected, decision["targets"], evidence["markers"], strict=True):
+            index, identity, feature, coordinates = spec
+            before = station["exits"][index]
+            self.assertEqual(before["id"], identity)
+            self.assertEqual(target["identity"], f"dhoby-ghaut:{before['id']}")
+            self.assertEqual(target["path"], baseline["path"])
+            self.assertEqual(target["pointer"], f"/stations/45/exits/{index}")
+            self.assertEqual(target["before"], before)
+            self.assertEqual(marker["label"], before["label"])
+            self.assertEqual(marker["feature_index"], feature)
+            self.assertEqual(marker["coordinates"], coordinates)
+            self.assertEqual(target["after"], {
+                **before, "coordinates": marker["coordinates"],
+                "coordinate_source": {
+                    "kind": "sgwiki_kartographer", "page_id": 119, "revision_id": 42909,
+                    "source_feature_index": marker["feature_index"], "url": evidence["url"],
+                },
+            })
 
     def test_geometry_baseline_matches_its_exact_approval(self):
         baseline_path = ROOT / "config/stage3-approved-geometry-baseline.geojson"
@@ -277,7 +393,9 @@ class InitialAuditTests(AuditFixture, unittest.TestCase):
         self.assertEqual(promoted["after"], latest["before"])
         december, = json.loads((ROOT / "audit/decisions/D-061.json").read_bytes())["targets"]
         self.assertEqual(latest["after"], december["before"])
-        self.assertEqual(baseline, december["after"])
+        opening, = json.loads((ROOT / "audit/decisions/D-070.json").read_bytes())["targets"]
+        self.assertEqual(december["after"], opening["before"])
+        self.assertEqual(baseline, opening["after"])
         review = json.loads((ROOT / "reports/2026-12-15-stage2-first-pass.json").read_bytes())
         def coordinates(doc):
             return {(s["id"], e["id"]): e["coordinates"] for s in doc["stations"] for e in s["exits"]}
@@ -286,8 +404,17 @@ class InitialAuditTests(AuditFixture, unittest.TestCase):
             key = row["station_id"], row["exit_id"]
             self.assertEqual(expected[key], row["old"])
             expected[key] = row["proposed"]
-        self.assertEqual(coordinates(baseline), expected)
+        self.assertEqual(coordinates(december["after"]), expected)
         self.assertEqual(len({tuple(p) for p in expected.values()}), 614)
+        dhoby = json.loads((ROOT / 'audit/evidence/2026-12-18-dhoby-all.json').read_bytes())
+        for marker in dhoby['source']['markers']:
+            expected['dhoby-ghaut', 'MRT:' + marker['label']] = marker['coordinates']
+        additions = json.loads((ROOT / 'audit/evidence/2026-12-18-opening-exits.json').read_bytes())
+        for station in additions['stations']:
+            for row in station['matches']:
+                expected[station['station_id'], row['exit_id']] = row['coordinates']
+        self.assertEqual(coordinates(baseline), expected)
+        self.assertEqual(len({tuple(p) for p in expected.values()}), 625)
         promotion = json.loads((ROOT / "audit/evidence/2026-11-23-stage2-promotion.json").read_text())
         latest_evidence = json.loads((ROOT / "audit/evidence/2026-11-24-station-baselines-promotion.json").read_text())["products"]["stage2"]
         self.assertEqual(promotion["approved_file_sha256"], latest_evidence["previous_file_sha256"])

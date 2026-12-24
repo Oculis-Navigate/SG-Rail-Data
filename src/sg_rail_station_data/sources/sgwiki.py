@@ -229,6 +229,7 @@ def collect_sgwiki(
             response.body,
             {"name": station.name, "codes": list(station.codes)},
             source="sgwiki",
+            opening_exits=station.opening_exits,
         )
         html_name = f"{station_index:03d}-{slug}.html"
         atomic_write_bytes(rendered / html_name, html.encode("utf-8"))
@@ -237,7 +238,7 @@ def collect_sgwiki(
             "api_url": url,
             "revision_url": f"https://sgwiki.miraheze.org/index.php?oldid={parsed['revision_id']}",
         })
-        if parsed["status"] == "partial":
+        if parsed["status"] != "complete":
             partial.append(station.name)
         records.append({
             "name": station.name,

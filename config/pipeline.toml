@@ -18,7 +18,7 @@ stage3_approved_geometry_baseline = "config/stage3-approved-geometry-baseline.ge
 timezone = "Asia/Singapore"
 
 [inventory]
-expected_station_count = 184
+expected_station_count = 187
 
 [sources.lta_gtfs]
 endpoint = "https://datamall2.mytransport.sg/ltaodataservice/GTFSScheduleTrain"

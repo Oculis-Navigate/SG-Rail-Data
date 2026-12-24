@@ -26,6 +26,7 @@ from .contracts import (
 
 
 from .landmarks import validate_reviews
+from .platform_headings import validate_headings
 
 SYSTEM_ORDER = {"MRT": 0, "LRT": 1}
 EXIT_LABEL = re.compile(r"[A-Z0-9]+")
@@ -57,6 +58,7 @@ class ReviewedDecisions:
     landmark_reviews: dict[str, dict[str, Any]] = field(default_factory=dict)
     lift_access_reviews: dict[str, dict[str, Any]] = field(default_factory=dict)
     destination_reviews: dict[str, dict[str, Any]] = field(default_factory=dict)
+    platform_heading_reviews: dict[str, Any] = field(default_factory=dict)
 
 
 def _exact_array(value: object, context: str, *, nonempty: bool = False) -> list[object]:
@@ -475,7 +477,8 @@ def load_reviewed_decisions(path: str | Path) -> ReviewedDecisions:
             "bus_exit_overrides",
             "station_connection_contracts",
             "review_acceptances",
-            *({"landmark_reviews", "lift_access_reviews", "destination_reviews"}.intersection(document) if isinstance(document, dict) else set()),
+            *({"landmark_reviews", "lift_access_reviews", "destination_reviews", "platform_heading_reviews"}
+              .intersection(document) if isinstance(document, dict) else set()),
         },
         "stage1 reviewed decisions",
     )
@@ -563,6 +566,7 @@ def load_reviewed_decisions(path: str | Path) -> ReviewedDecisions:
         landmark_reviews=validate_reviews(table.get("landmark_reviews", {})),
         lift_access_reviews=_exit_reviews(table, "lift_access_reviews"),
         destination_reviews=_exit_reviews(table, "destination_reviews"),
+        platform_heading_reviews=validate_headings(table.get("platform_heading_reviews", {})),
     )
 
 
@@ -594,6 +598,7 @@ def _station_input(value: object, context: str) -> dict[str, Any]:
     )
     if (source_inventory_status, source_inventory_evidence_kind) not in {
         ("complete", "sgwiki_exit_table"),
+        ("complete", "lta_opening_exits"),
         ("partial", "bus_connections_only"),
     }:
         fail(context, "unsupported source exit-inventory status/evidence combination")

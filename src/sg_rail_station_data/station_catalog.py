@@ -3,11 +3,14 @@
 from __future__ import annotations
 
 from dataclasses import dataclass
+from datetime import date
 import json
 from pathlib import Path
 import re
 
 from .contracts import ContractError, exact_str, fail, require_fields, string_list
+from .opening_exits import validate_opening_exits
+from .opening_layout import validate_provisional_layout
 
 
 STATION_CODE = re.compile(r"(?:[A-Z]{1,3}[0-9]+|STC|PTC)\Z")
@@ -51,12 +54,21 @@ class CatalogStation:
     codes: tuple[str, ...]
     catalog_status: str
     sgwiki_title: str
+    effective_from: date | None = None
+    opening_exits: dict | None = None
+    provisional_layout: list[dict] | None = None
 
 
 @dataclass(frozen=True, slots=True)
 class StationCatalog:
     path: Path
     stations: tuple[CatalogStation, ...]
+
+    def for_service_date(self, day: date) -> StationCatalog:
+        """Filter only after validating the complete registry, including future rows."""
+        return StationCatalog(self.path, tuple(
+            s for s in self.stations if s.effective_from is None or day >= s.effective_from
+        ))
 
 
 def station_key(name: str) -> str:
@@ -104,9 +116,10 @@ def load_station_catalog(path: str | Path, *, expected_count: int) -> StationCat
     titles: set[str] = set()
     for index, value in enumerate(root["stations"]):
         context = f"station catalog.stations[{index}]"
-        row = require_fields(
-            value, {"name", "codes", "catalog_status", "sgwiki_title"}, context
-        )
+        fields = {"name", "codes", "catalog_status", "sgwiki_title"}
+        if isinstance(value, dict):
+            fields.update(value.keys() & {"effective_from", "opening_exits", "provisional_layout"})
+        row = require_fields(value, fields, context)
         name = exact_str(row["name"], f"{context}.name")
         key = station_key(name)
         slug = station_slug(name)
@@ -129,7 +142,7 @@ def load_station_catalog(path: str | Path, *, expected_count: int) -> StationCat
             fail(f"{context}.codes", f"codes assigned to multiple stations {repeated_codes}")
         assigned_codes.update(codes)
         catalog_status = exact_str(row["catalog_status"], f"{context}.catalog_status")
-        if catalog_status not in {"v1_baseline", "operator_addition_requires_review"}:
+        if catalog_status not in {"v1_baseline", "operator_addition_requires_review", "provisional_opening"}:
             fail(f"{context}.catalog_status", f"unsupported value {catalog_status!r}")
         title = exact_str(row["sgwiki_title"], f"{context}.sgwiki_title")
         if title in titles or not title.endswith(" station"):
@@ -137,7 +150,28 @@ def load_station_catalog(path: str | Path, *, expected_count: int) -> StationCat
         titles.add(title)
         if station_key(title) != key:
             fail(f"{context}.sgwiki_title", "title does not identify the configured station")
-        stations.append(CatalogStation(name, codes, catalog_status, title))
+        effective = None
+        if "effective_from" in row:
+            stamp = exact_str(row["effective_from"], f"{context}.effective_from")
+            try:
+                effective = date.fromisoformat(stamp)
+            except ValueError:
+                fail(context, "invalid effective_from date")
+            if effective.isoformat() != stamp:
+                fail(context, "effective_from must use YYYY-MM-DD")
+        opening = None
+        if "opening_exits" in row:
+            if effective is None:
+                fail(context, "opening exits require an effective_from date")
+            opening = validate_opening_exits(row["opening_exits"], slug, codes, effective)
+        provisional = None
+        if ("provisional_layout" in row) != (catalog_status == "provisional_opening"):
+            fail(context, "provisional layout and provisional_opening status must appear together")
+        if "provisional_layout" in row:
+            if not opening:
+                fail(context, "provisional layout requires a pinned opening inventory")
+            provisional = validate_provisional_layout(row["provisional_layout"], slug)
+        stations.append(CatalogStation(name, codes, catalog_status, title, effective, opening, provisional))
     return StationCatalog(source, tuple(stations))
 
 

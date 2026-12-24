@@ -23,7 +23,7 @@ class ConfigTests(unittest.TestCase):
     def test_default_contract_loads_and_resolves_repo_owned_runs_path(self):
         config = load_config(self.write(self.original))
         self.assertEqual(config.project.name, "sg-rail-station-data")
-        self.assertEqual(config.inventory.expected_station_count, 184)
+        self.assertEqual(config.inventory.expected_station_count, 187)
         self.assertEqual(config.locale.timezone, "Asia/Singapore")
         self.assertEqual(config.paths.runs_dir, (self.root / "runs").resolve())
         self.assertEqual(
@@ -71,7 +71,7 @@ class ConfigTests(unittest.TestCase):
             load_config(self.write(changed))
 
     def test_wrong_exact_type_is_not_coerced(self):
-        changed = self.original.replace("expected_station_count = 184",
+        changed = self.original.replace("expected_station_count = 187",
                                         "expected_station_count = true")
         with self.assertRaisesRegex(ConfigError, "expected integer, got bool"):
             load_config(self.write(changed))

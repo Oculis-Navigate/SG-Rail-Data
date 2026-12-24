@@ -2,7 +2,7 @@
   "kind": "sg_rail_station_data_stage_2",
   "publication_allowed": true,
   "schema_version": 1,
-  "stage1_sha256": "76e7790c902ca6e41b488cd16fc228b5b8101b5217de5b27f3cdb59c452b6aed",
+  "stage1_sha256": "1246847a0fd2e87a5a5efed53d7511140b65b35eb05abde06659cd8233cf99c4",
   "stations": [
     {
       "codes": [
@@ -1113,6 +1113,151 @@
         "page_id": 332,
         "revision_id": 36773,
         "url": "https://sgwiki.miraheze.org/wiki/Bedok_Reservoir_station"
+      }
+    },
+    {
+      "codes": [
+        "TE30"
+      ],
+      "exits": [
+        {
+          "coordinate_source": {
+            "crc": "2C397C88081BB5AF",
+            "effective_from": "2026-12-26",
+            "gtfs_id": "TE30_E1",
+            "index": 573,
+            "kind": "reviewed_lta_opening",
+            "object_id": 28344,
+            "page_id": 389,
+            "revision_id": 40679,
+            "sha256": "d40ce16fc6998669b5e94f1be11f6acabf4109df9246ca2be051bb4aae8c62fa",
+            "station": "TE30",
+            "updated_at": "20261216144738",
+            "url": "https://data.gov.sg/datasets/d_b39d3a0871985372d7e1637193335da5/view"
+          },
+          "coordinate_status": "resolved",
+          "coordinates": [
+            103.94996609370985,
+            1.3179778069511978
+          ],
+          "id": "MRT:1",
+          "label": "1",
+          "scopes": [
+            "MRT"
+          ]
+        },
+        {
+          "coordinate_source": {
+            "crc": "76C03F233BAC6BAA",
+            "effective_from": "2026-12-26",
+            "gtfs_id": "TE30_E2",
+            "index": 574,
+            "kind": "reviewed_lta_opening",
+            "object_id": 28345,
+            "page_id": 389,
+            "revision_id": 40679,
+            "sha256": "d40ce16fc6998669b5e94f1be11f6acabf4109df9246ca2be051bb4aae8c62fa",
+            "station": "TE30",
+            "updated_at": "20261216144738",
+            "url": "https://data.gov.sg/datasets/d_b39d3a0871985372d7e1637193335da5/view"
+          },
+          "coordinate_status": "resolved",
+          "coordinates": [
+            103.95007281187715,
+            1.3153922965183704
+          ],
+          "id": "MRT:2",
+          "label": "2",
+          "scopes": [
+            "MRT"
+          ]
+        },
+        {
+          "coordinate_source": {
+            "crc": "1AB4E6375240616C",
+            "effective_from": "2026-12-26",
+            "gtfs_id": "TE30_E3",
+            "index": 575,
+            "kind": "reviewed_lta_opening",
+            "object_id": 28346,
+            "page_id": 389,
+            "revision_id": 40679,
+            "sha256": "d40ce16fc6998669b5e94f1be11f6acabf4109df9246ca2be051bb4aae8c62fa",
+            "station": "TE30",
+            "updated_at": "20261216144738",
+            "url": "https://data.gov.sg/datasets/d_b39d3a0871985372d7e1637193335da5/view"
+          },
+          "coordinate_status": "resolved",
+          "coordinates": [
+            103.9487189875054,
+            1.3149028047566889
+          ],
+          "id": "MRT:3",
+          "label": "3",
+          "scopes": [
+            "MRT"
+          ]
+        },
+        {
+          "coordinate_source": {
+            "crc": "58536ED6B3DB2665",
+            "effective_from": "2026-12-26",
+            "gtfs_id": "TE30_E4",
+            "index": 576,
+            "kind": "reviewed_lta_opening",
+            "object_id": 28347,
+            "page_id": 389,
+            "revision_id": 40679,
+            "sha256": "d40ce16fc6998669b5e94f1be11f6acabf4109df9246ca2be051bb4aae8c62fa",
+            "station": "TE30",
+            "updated_at": "20261216144738",
+            "url": "https://data.gov.sg/datasets/d_b39d3a0871985372d7e1637193335da5/view"
+          },
+          "coordinate_status": "resolved",
+          "coordinates": [
+            103.94800309755725,
+            1.3170432586592955
+          ],
+          "id": "MRT:4",
+          "label": "4",
+          "scopes": [
+            "MRT"
+          ]
+        },
+        {
+          "coordinate_source": {
+            "crc": "6003EC704DAF8918",
+            "effective_from": "2026-12-26",
+            "gtfs_id": "TE30_E5",
+            "index": 577,
+            "kind": "reviewed_lta_opening",
+            "object_id": 28348,
+            "page_id": 389,
+            "revision_id": 40679,
+            "sha256": "d40ce16fc6998669b5e94f1be11f6acabf4109df9246ca2be051bb4aae8c62fa",
+            "station": "TE30",
+            "updated_at": "20261216144738",
+            "url": "https://data.gov.sg/datasets/d_b39d3a0871985372d7e1637193335da5/view"
+          },
+          "coordinate_status": "resolved",
+          "coordinates": [
+            103.94765513291686,
+            1.317465266737584
+          ],
+          "id": "MRT:5",
+          "label": "5",
+          "scopes": [
+            "MRT"
+          ]
+        }
+      ],
+      "id": "bedok-south",
+      "name": "Bedok South",
+      "source": {
+        "kind": "sgwiki_station_page",
+        "page_id": 389,
+        "revision_id": 40679,
+        "url": "https://sgwiki.miraheze.org/wiki/Bedok_South_station"
       }
     },
     {
@@ -4679,30 +4824,16 @@
       "exits": [
         {
           "coordinate_source": {
-            "building": "DHOBY GHAUT MRT STATION EXIT A",
-            "candidate_id": "MRT:0",
-            "candidate_scope": "MRT",
-            "imported_at": "2026-10-05T06:47:28.983887+00:00",
-            "kind": "trusted_onemap_baseline",
-            "legacy_candidate_bundle_sha256": "cccac719c2a641e15df739aa943c1d3260d00d6d48ee09d6ed487b17faf66c0d",
-            "legacy_stage2_sha256": "a0213cf2801cdcf6b3164cabe034956df025ef7fc1a423ea68101b56e1f64383",
-            "original_exit_id": "MRT:A",
+            "kind": "sgwiki_kartographer",
             "page_id": 119,
-            "query_scope": "MRT",
-            "response_files": [
-              {
-                "fetched_at": "2026-10-01T05:22:10.664144+00:00",
-                "file": "sources/dhoby-ghaut/onemap-mrt/page-1.json",
-                "sha256": "557d4923dc320308ed084f86605ccc2be976f49ae81755c91cfb675ce694262f"
-              }
-            ],
-            "revision_id": 42690,
-            "trust_class": "trusted_onemap_import"
+            "revision_id": 42909,
+            "source_feature_index": 14,
+            "url": "https://sgwiki.miraheze.org/w/api.php?action=query&prop=mapdata&revids=42909&mpdgroups=_da951178478a15bcd3696a14ab55e376a7f8440f&mpdparser=legacy&format=json&formatversion=2"
           },
           "coordinate_status": "resolved",
           "coordinates": [
-            103.8467792535331,
-            1.298452146580756
+            103.84674,
+            1.29851
           ],
           "id": "MRT:A",
           "label": "A",
@@ -4712,30 +4843,16 @@
         },
         {
           "coordinate_source": {
-            "building": "DHOBY GHAUT MRT STATION EXIT B",
-            "candidate_id": "MRT:1",
-            "candidate_scope": "MRT",
-            "imported_at": "2026-10-05T06:47:28.983887+00:00",
-            "kind": "trusted_onemap_baseline",
-            "legacy_candidate_bundle_sha256": "cccac719c2a641e15df739aa943c1d3260d00d6d48ee09d6ed487b17faf66c0d",
-            "legacy_stage2_sha256": "a0213cf2801cdcf6b3164cabe034956df025ef7fc1a423ea68101b56e1f64383",
-            "original_exit_id": "MRT:B",
+            "kind": "sgwiki_kartographer",
             "page_id": 119,
-            "query_scope": "MRT",
-            "response_files": [
-              {
-                "fetched_at": "2026-10-01T05:22:10.664144+00:00",
-                "file": "sources/dhoby-ghaut/onemap-mrt/page-1.json",
-                "sha256": "557d4923dc320308ed084f86605ccc2be976f49ae81755c91cfb675ce694262f"
-              }
-            ],
-            "revision_id": 42690,
-            "trust_class": "trusted_onemap_import"
+            "revision_id": 42909,
+            "source_feature_index": 15,
+            "url": "https://sgwiki.miraheze.org/w/api.php?action=query&prop=mapdata&revids=42909&mpdgroups=_da951178478a15bcd3696a14ab55e376a7f8440f&mpdparser=legacy&format=json&formatversion=2"
           },
           "coordinate_status": "resolved",
           "coordinates": [
-            103.8452256250463,
-            1.299064430235275
+            103.84548,
+            1.29892
           ],
           "id": "MRT:B",
           "label": "B",
@@ -4745,30 +4862,16 @@
         },
         {
           "coordinate_source": {
-            "building": "DHOBY GHAUT MRT STATION EXIT C",
-            "candidate_id": "MRT:2",
-            "candidate_scope": "MRT",
-            "imported_at": "2026-10-05T06:47:28.983887+00:00",
-            "kind": "trusted_onemap_baseline",
-            "legacy_candidate_bundle_sha256": "cccac719c2a641e15df739aa943c1d3260d00d6d48ee09d6ed487b17faf66c0d",
-            "legacy_stage2_sha256": "a0213cf2801cdcf6b3164cabe034956df025ef7fc1a423ea68101b56e1f64383",
-            "original_exit_id": "MRT:C",
+            "kind": "sgwiki_kartographer",
             "page_id": 119,
-            "query_scope": "MRT",
-            "response_files": [
-              {
-                "fetched_at": "2026-10-01T05:22:10.664144+00:00",
-                "file": "sources/dhoby-ghaut/onemap-mrt/page-1.json",
-                "sha256": "557d4923dc320308ed084f86605ccc2be976f49ae81755c91cfb675ce694262f"
-              }
-            ],
-            "revision_id": 42690,
-            "trust_class": "trusted_onemap_import"
+            "revision_id": 42909,
+            "source_feature_index": 16,
+            "url": "https://sgwiki.miraheze.org/w/api.php?action=query&prop=mapdata&revids=42909&mpdgroups=_da951178478a15bcd3696a14ab55e376a7f8440f&mpdparser=legacy&format=json&formatversion=2"
           },
           "coordinate_status": "resolved",
           "coordinates": [
-            103.8447478574997,
-            1.299649242449701
+            103.84483,
+            1.2996
           ],
           "id": "MRT:C",
           "label": "C",
@@ -4778,30 +4881,16 @@
         },
         {
           "coordinate_source": {
-            "building": "DHOBY GHAUT MRT STATION EXIT D",
-            "candidate_id": "MRT:3",
-            "candidate_scope": "MRT",
-            "imported_at": "2026-10-05T06:47:28.983887+00:00",
-            "kind": "trusted_onemap_baseline",
-            "legacy_candidate_bundle_sha256": "cccac719c2a641e15df739aa943c1d3260d00d6d48ee09d6ed487b17faf66c0d",
-            "legacy_stage2_sha256": "a0213cf2801cdcf6b3164cabe034956df025ef7fc1a423ea68101b56e1f64383",
-            "original_exit_id": "MRT:D",
+            "kind": "sgwiki_kartographer",
             "page_id": 119,
-            "query_scope": "MRT",
-            "response_files": [
-              {
-                "fetched_at": "2026-10-01T05:22:10.664144+00:00",
-                "file": "sources/dhoby-ghaut/onemap-mrt/page-1.json",
-                "sha256": "557d4923dc320308ed084f86605ccc2be976f49ae81755c91cfb675ce694262f"
-              }
-            ],
-            "revision_id": 42690,
-            "trust_class": "trusted_onemap_import"
+            "revision_id": 42909,
+            "source_feature_index": 17,
+            "url": "https://sgwiki.miraheze.org/w/api.php?action=query&prop=mapdata&revids=42909&mpdgroups=_da951178478a15bcd3696a14ab55e376a7f8440f&mpdparser=legacy&format=json&formatversion=2"
           },
           "coordinate_status": "resolved",
           "coordinates": [
-            103.8450301319431,
-            1.299930665759226
+            103.84507,
+            1.30006
           ],
           "id": "MRT:D",
           "label": "D",
@@ -4811,30 +4900,16 @@
         },
         {
           "coordinate_source": {
-            "building": "DHOBY GHAUT MRT STATION EXIT E",
-            "candidate_id": "MRT:4",
-            "candidate_scope": "MRT",
-            "imported_at": "2026-10-05T06:47:28.983887+00:00",
-            "kind": "trusted_onemap_baseline",
-            "legacy_candidate_bundle_sha256": "cccac719c2a641e15df739aa943c1d3260d00d6d48ee09d6ed487b17faf66c0d",
-            "legacy_stage2_sha256": "a0213cf2801cdcf6b3164cabe034956df025ef7fc1a423ea68101b56e1f64383",
-            "original_exit_id": "MRT:E",
+            "kind": "sgwiki_kartographer",
             "page_id": 119,
-            "query_scope": "MRT",
-            "response_files": [
-              {
-                "fetched_at": "2026-10-01T05:22:10.664144+00:00",
-                "file": "sources/dhoby-ghaut/onemap-mrt/page-1.json",
-                "sha256": "557d4923dc320308ed084f86605ccc2be976f49ae81755c91cfb675ce694262f"
-              }
-            ],
-            "revision_id": 42690,
-            "trust_class": "trusted_onemap_import"
+            "revision_id": 42909,
+            "source_feature_index": 18,
+            "url": "https://sgwiki.miraheze.org/w/api.php?action=query&prop=mapdata&revids=42909&mpdgroups=_da951178478a15bcd3696a14ab55e376a7f8440f&mpdparser=legacy&format=json&formatversion=2"
           },
           "coordinate_status": "resolved",
           "coordinates": [
-            103.8453722940039,
-            1.299748470750606
+            103.84512,
+            1.2995
           ],
           "id": "MRT:E",
           "label": "E",
@@ -4844,30 +4919,16 @@
         },
         {
           "coordinate_source": {
-            "building": "DHOBY GHAUT MRT STATION EXIT F",
-            "candidate_id": "MRT:5",
-            "candidate_scope": "MRT",
-            "imported_at": "2026-10-05T06:47:28.983887+00:00",
-            "kind": "trusted_onemap_baseline",
-            "legacy_candidate_bundle_sha256": "cccac719c2a641e15df739aa943c1d3260d00d6d48ee09d6ed487b17faf66c0d",
-            "legacy_stage2_sha256": "a0213cf2801cdcf6b3164cabe034956df025ef7fc1a423ea68101b56e1f64383",
-            "original_exit_id": "MRT:F",
+            "kind": "sgwiki_kartographer",
             "page_id": 119,
-            "query_scope": "MRT",
-            "response_files": [
-              {
-                "fetched_at": "2026-10-01T05:22:10.664144+00:00",
-                "file": "sources/dhoby-ghaut/onemap-mrt/page-1.json",
-                "sha256": "557d4923dc320308ed084f86605ccc2be976f49ae81755c91cfb675ce694262f"
-              }
-            ],
-            "revision_id": 42690,
-            "trust_class": "trusted_onemap_import"
+            "revision_id": 42909,
+            "source_feature_index": 19,
+            "url": "https://sgwiki.miraheze.org/w/api.php?action=query&prop=mapdata&revids=42909&mpdgroups=_da951178478a15bcd3696a14ab55e376a7f8440f&mpdparser=legacy&format=json&formatversion=2"
           },
           "coordinate_status": "resolved",
           "coordinates": [
-            103.8458423177257,
-            1.299634891709077
+            103.8456,
+            1.29931
           ],
           "id": "MRT:F",
           "label": "F",
@@ -4877,30 +4938,16 @@
         },
         {
           "coordinate_source": {
-            "building": "DHOBY GHAUT MRT STATION EXIT G",
-            "candidate_id": "MRT:6",
-            "candidate_scope": "MRT",
-            "imported_at": "2026-10-05T06:47:28.983887+00:00",
-            "kind": "trusted_onemap_baseline",
-            "legacy_candidate_bundle_sha256": "cccac719c2a641e15df739aa943c1d3260d00d6d48ee09d6ed487b17faf66c0d",
-            "legacy_stage2_sha256": "a0213cf2801cdcf6b3164cabe034956df025ef7fc1a423ea68101b56e1f64383",
-            "original_exit_id": "MRT:G",
+            "kind": "sgwiki_kartographer",
             "page_id": 119,
-            "query_scope": "MRT",
-            "response_files": [
-              {
-                "fetched_at": "2026-10-01T05:22:10.664144+00:00",
-                "file": "sources/dhoby-ghaut/onemap-mrt/page-1.json",
-                "sha256": "557d4923dc320308ed084f86605ccc2be976f49ae81755c91cfb675ce694262f"
-              }
-            ],
-            "revision_id": 42690,
-            "trust_class": "trusted_onemap_import"
+            "revision_id": 42909,
+            "source_feature_index": 20,
+            "url": "https://sgwiki.miraheze.org/w/api.php?action=query&prop=mapdata&revids=42909&mpdgroups=_da951178478a15bcd3696a14ab55e376a7f8440f&mpdparser=legacy&format=json&formatversion=2"
           },
           "coordinate_status": "resolved",
           "coordinates": [
-            103.845889867433,
-            1.299936384813703
+            103.84571,
+            1.29947
           ],
           "id": "MRT:G",
           "label": "G",
@@ -4914,7 +4961,7 @@
       "source": {
         "kind": "sgwiki_station_page",
         "page_id": 119,
-        "revision_id": 42690,
+        "revision_id": 42909,
         "url": "https://sgwiki.miraheze.org/wiki/Dhoby_Ghaut_station"
       }
     },
@@ -15256,6 +15303,100 @@
     },
     {
       "codes": [
+        "DT37",
+        "TE31"
+      ],
+      "exits": [
+        {
+          "coordinate_source": {
+            "crc": "100D28A3BF87843C",
+            "effective_from": "2026-12-26",
+            "gtfs_id": "DT37_E1",
+            "index": 580,
+            "kind": "reviewed_lta_opening",
+            "object_id": 28351,
+            "page_id": 324,
+            "revision_id": 40680,
+            "sha256": "d40ce16fc6998669b5e94f1be11f6acabf4109df9246ca2be051bb4aae8c62fa",
+            "station": "DT37 / TE31",
+            "updated_at": "20261216144738",
+            "url": "https://data.gov.sg/datasets/d_b39d3a0871985372d7e1637193335da5/view"
+          },
+          "coordinate_status": "resolved",
+          "coordinates": [
+            103.9556913231492,
+            1.319603817746391
+          ],
+          "id": "MRT:1",
+          "label": "1",
+          "scopes": [
+            "MRT"
+          ]
+        },
+        {
+          "coordinate_source": {
+            "crc": "1DC5A707CDD7B1F0",
+            "effective_from": "2026-12-26",
+            "gtfs_id": "DT37_E2",
+            "index": 579,
+            "kind": "reviewed_lta_opening",
+            "object_id": 28350,
+            "page_id": 324,
+            "revision_id": 40680,
+            "sha256": "d40ce16fc6998669b5e94f1be11f6acabf4109df9246ca2be051bb4aae8c62fa",
+            "station": "DT37 / TE31",
+            "updated_at": "20261216144738",
+            "url": "https://data.gov.sg/datasets/d_b39d3a0871985372d7e1637193335da5/view"
+          },
+          "coordinate_status": "resolved",
+          "coordinates": [
+            103.9554612495995,
+            1.320067645045257
+          ],
+          "id": "MRT:2",
+          "label": "2",
+          "scopes": [
+            "MRT"
+          ]
+        },
+        {
+          "coordinate_source": {
+            "crc": "BDD6DAE474F28B74",
+            "effective_from": "2026-12-26",
+            "gtfs_id": "DT37_E3",
+            "index": 578,
+            "kind": "reviewed_lta_opening",
+            "object_id": 28349,
+            "page_id": 324,
+            "revision_id": 40680,
+            "sha256": "d40ce16fc6998669b5e94f1be11f6acabf4109df9246ca2be051bb4aae8c62fa",
+            "station": "DT37 / TE31",
+            "updated_at": "20261216144738",
+            "url": "https://data.gov.sg/datasets/d_b39d3a0871985372d7e1637193335da5/view"
+          },
+          "coordinate_status": "resolved",
+          "coordinates": [
+            103.95810733693345,
+            1.3209739155904159
+          ],
+          "id": "MRT:3",
+          "label": "3",
+          "scopes": [
+            "MRT"
+          ]
+        }
+      ],
+      "id": "sungei-bedok",
+      "name": "Sungei Bedok",
+      "source": {
+        "kind": "sgwiki_station_page",
+        "page_id": 324,
+        "revision_id": 40680,
+        "url": "https://sgwiki.miraheze.org/wiki/Sungei_Bedok_station"
+      }
+    },
+    {
+      "codes": [
         "CC11"
       ],
       "exits": [
@@ -18110,6 +18251,99 @@
     },
     {
       "codes": [
+        "DT36"
+      ],
+      "exits": [
+        {
+          "coordinate_source": {
+            "crc": "14B6D095CEBE9B8A",
+            "effective_from": "2026-12-26",
+            "gtfs_id": "DT36_E1",
+            "index": 581,
+            "kind": "reviewed_lta_opening",
+            "object_id": 28352,
+            "page_id": 330,
+            "revision_id": 40681,
+            "sha256": "d40ce16fc6998669b5e94f1be11f6acabf4109df9246ca2be051bb4aae8c62fa",
+            "station": "DT36",
+            "updated_at": "20261216144738",
+            "url": "https://data.gov.sg/datasets/d_b39d3a0871985372d7e1637193335da5/view"
+          },
+          "coordinate_status": "resolved",
+          "coordinates": [
+            103.96426728245802,
+            1.3288292687755707
+          ],
+          "id": "MRT:1",
+          "label": "1",
+          "scopes": [
+            "MRT"
+          ]
+        },
+        {
+          "coordinate_source": {
+            "crc": "1512D0E205861978",
+            "effective_from": "2026-12-26",
+            "gtfs_id": "DT36_E2",
+            "index": 582,
+            "kind": "reviewed_lta_opening",
+            "object_id": 28353,
+            "page_id": 330,
+            "revision_id": 40681,
+            "sha256": "d40ce16fc6998669b5e94f1be11f6acabf4109df9246ca2be051bb4aae8c62fa",
+            "station": "DT36",
+            "updated_at": "20261216144738",
+            "url": "https://data.gov.sg/datasets/d_b39d3a0871985372d7e1637193335da5/view"
+          },
+          "coordinate_status": "resolved",
+          "coordinates": [
+            103.96444031376713,
+            1.3293510729181879
+          ],
+          "id": "MRT:2",
+          "label": "2",
+          "scopes": [
+            "MRT"
+          ]
+        },
+        {
+          "coordinate_source": {
+            "crc": "802AFF2480AC58AC",
+            "effective_from": "2026-12-26",
+            "gtfs_id": "DT36_E3",
+            "index": 583,
+            "kind": "reviewed_lta_opening",
+            "object_id": 28354,
+            "page_id": 330,
+            "revision_id": 40681,
+            "sha256": "d40ce16fc6998669b5e94f1be11f6acabf4109df9246ca2be051bb4aae8c62fa",
+            "station": "DT36",
+            "updated_at": "20261216144738",
+            "url": "https://data.gov.sg/datasets/d_b39d3a0871985372d7e1637193335da5/view"
+          },
+          "coordinate_status": "resolved",
+          "coordinates": [
+            103.96546233692385,
+            1.3287902999864534
+          ],
+          "id": "MRT:3",
+          "label": "3",
+          "scopes": [
+            "MRT"
+          ]
+        }
+      ],
+      "id": "xilin",
+      "name": "Xilin",
+      "source": {
+        "kind": "sgwiki_station_page",
+        "page_id": 330,
+        "revision_id": 40681,
+        "url": "https://sgwiki.miraheze.org/wiki/Xilin_station"
+      }
+    },
+    {
+      "codes": [
         "NS5"
       ],
       "exits": [
@@ -18384,14 +18618,15 @@
   ],
   "status": "complete",
   "summary": {
-    "exit_identity_count": 614,
-    "kartographer_exit_count": 329,
-    "resolved_exit_count": 614,
+    "exit_identity_count": 625,
+    "kartographer_exit_count": 336,
+    "resolved_exit_count": 625,
     "review_finding_count": 0,
     "reviewed_gap_fill_exit_count": 27,
+    "reviewed_lta_opening_exit_count": 11,
     "reviewed_override_exit_count": 6,
-    "station_count": 184,
-    "trusted_onemap_baseline_exit_count": 215,
+    "station_count": 187,
+    "trusted_onemap_baseline_exit_count": 208,
     "trusted_supplemental_baseline_exit_count": 37,
     "unresolved_exit_count": 0
   }

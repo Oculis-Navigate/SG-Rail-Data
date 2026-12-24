@@ -1,0 +1,3054 @@
+{
+  "headings": {
+    "DT10_B": {
+      "calls_by_service_and_final_stop": {
+        "SERVICE_PH_DTL_3E": {
+          "DT37_B": 220
+        },
+        "SERVICE_WD_DTL_3E": {
+          "DT37_B": 292
+        },
+        "SERVICE_WE_DTL_3E": {
+          "DT37_B": 222
+        }
+      },
+      "codes": [
+        "DT10",
+        "TE11"
+      ],
+      "from_heading": "B Platform ➔ DT35 Expo",
+      "label": "B",
+      "level": "B2",
+      "line_keys": [
+        "DTL"
+      ],
+      "page_id": 349,
+      "platform_code": "B",
+      "revision_id": 42039,
+      "saturday_example": {
+        "arrival": "5:47:29",
+        "departure": "5:48:14",
+        "final_stop": "DT37_B",
+        "sequence": 10,
+        "trip": "DTL_XB_WE_3E_101_2001"
+      },
+      "source_row": 7,
+      "station_id": "stevens",
+      "stop_code": "DT10",
+      "to_heading": "Provisional: Towards DT37 Sungei Bedok",
+      "wiki_url": "https://sgwiki.miraheze.org/index.php?oldid=42039"
+    },
+    "DT11_B": {
+      "calls_by_service_and_final_stop": {
+        "SERVICE_PH_DTL_3E": {
+          "DT37_B": 220
+        },
+        "SERVICE_WD_DTL_3E": {
+          "DT37_B": 292
+        },
+        "SERVICE_WE_DTL_3E": {
+          "DT37_B": 222
+        }
+      },
+      "codes": [
+        "NS21",
+        "DT11"
+      ],
+      "from_heading": "B Platform ➔ DT35 Expo",
+      "label": "B",
+      "level": "B4",
+      "line_keys": [
+        "DTL"
+      ],
+      "page_id": 116,
+      "platform_code": "B",
+      "revision_id": 42705,
+      "saturday_example": {
+        "arrival": "5:50:02",
+        "departure": "5:51:02",
+        "final_stop": "DT37_B",
+        "sequence": 11,
+        "trip": "DTL_XB_WE_3E_101_2001"
+      },
+      "source_row": 7,
+      "station_id": "newton",
+      "stop_code": "DT11",
+      "to_heading": "Provisional: Towards DT37 Sungei Bedok",
+      "wiki_url": "https://sgwiki.miraheze.org/index.php?oldid=42705"
+    },
+    "DT12_B": {
+      "calls_by_service_and_final_stop": {
+        "SERVICE_PH_DTL_3E": {
+          "DT37_B": 220
+        },
+        "SERVICE_WD_DTL_3E": {
+          "DT37_B": 292
+        },
+        "SERVICE_WE_DTL_3E": {
+          "DT37_B": 222
+        }
+      },
+      "codes": [
+        "NE7",
+        "DT12"
+      ],
+      "from_heading": "B Platform ➔ DT35 Expo",
+      "label": "B",
+      "level": "B3",
+      "line_keys": [
+        "DTL"
+      ],
+      "page_id": 234,
+      "platform_code": "B",
+      "revision_id": 42177,
+      "saturday_example": {
+        "arrival": "5:52:29",
+        "departure": "5:53:29",
+        "final_stop": "DT37_B",
+        "sequence": 12,
+        "trip": "DTL_XB_WE_3E_101_2001"
+      },
+      "source_row": 6,
+      "station_id": "little-india",
+      "stop_code": "DT12",
+      "to_heading": "Provisional: Towards DT37 Sungei Bedok",
+      "wiki_url": "https://sgwiki.miraheze.org/index.php?oldid=42177"
+    },
+    "DT13_B": {
+      "calls_by_service_and_final_stop": {
+        "SERVICE_PH_DTL_3E": {
+          "DT37_B": 220
+        },
+        "SERVICE_WD_DTL_3E": {
+          "DT37_B": 292
+        },
+        "SERVICE_WE_DTL_3E": {
+          "DT37_B": 222
+        }
+      },
+      "codes": [
+        "DT13"
+      ],
+      "from_heading": "B Platform ➔ DT35 Expo",
+      "label": "B",
+      "level": "B3",
+      "line_keys": [
+        "DTL"
+      ],
+      "page_id": 345,
+      "platform_code": "B",
+      "revision_id": 42567,
+      "saturday_example": {
+        "arrival": "5:54:23",
+        "departure": "5:55:23",
+        "final_stop": "DT37_B",
+        "sequence": 13,
+        "trip": "DTL_XB_WE_3E_101_2001"
+      },
+      "source_row": 4,
+      "station_id": "rochor",
+      "stop_code": "DT13",
+      "to_heading": "Provisional: Towards DT37 Sungei Bedok",
+      "wiki_url": "https://sgwiki.miraheze.org/index.php?oldid=42567"
+    },
+    "DT14_B": {
+      "calls_by_service_and_final_stop": {
+        "SERVICE_PH_DTL_3E": {
+          "DT37_B": 220
+        },
+        "SERVICE_WD_DTL_3E": {
+          "DT37_B": 292
+        },
+        "SERVICE_WE_DTL_3E": {
+          "DT37_B": 222
+        }
+      },
+      "codes": [
+        "EW12",
+        "DT14"
+      ],
+      "from_heading": "B Platform ➔ DT35 Expo",
+      "label": "B",
+      "level": "B5",
+      "line_keys": [
+        "DTL"
+      ],
+      "page_id": 175,
+      "platform_code": "B",
+      "revision_id": 42728,
+      "saturday_example": {
+        "arrival": "5:56:29",
+        "departure": "5:57:29",
+        "final_stop": "DT37_B",
+        "sequence": 14,
+        "trip": "DTL_XB_WE_3E_101_2001"
+      },
+      "source_row": 7,
+      "station_id": "bugis",
+      "stop_code": "DT14",
+      "to_heading": "Provisional: Towards DT37 Sungei Bedok",
+      "wiki_url": "https://sgwiki.miraheze.org/index.php?oldid=42728"
+    },
+    "DT15_B": {
+      "calls_by_service_and_final_stop": {
+        "SERVICE_PH_DTL_3E": {
+          "DT37_B": 220
+        },
+        "SERVICE_WD_DTL_3E": {
+          "DT37_B": 292
+        },
+        "SERVICE_WE_DTL_3E": {
+          "DT37_B": 222
+        }
+      },
+      "codes": [
+        "CC4",
+        "DT15"
+      ],
+      "from_heading": "D Platform ➔ DT35 Expo",
+      "label": "D",
+      "level": "B6",
+      "line_keys": [
+        "DTL"
+      ],
+      "page_id": 281,
+      "platform_code": "D",
+      "revision_id": 42218,
+      "saturday_example": {
+        "arrival": "5:58:42",
+        "departure": "5:59:42",
+        "final_stop": "DT37_B",
+        "sequence": 15,
+        "trip": "DTL_XB_WE_3E_101_2001"
+      },
+      "source_row": 9,
+      "station_id": "promenade",
+      "stop_code": "DT15",
+      "to_heading": "Provisional: Towards DT37 Sungei Bedok",
+      "wiki_url": "https://sgwiki.miraheze.org/index.php?oldid=42218"
+    },
+    "DT16_B": {
+      "calls_by_service_and_final_stop": {
+        "SERVICE_PH_DTL_3E": {
+          "DT37_B": 220
+        },
+        "SERVICE_WD_DTL_3E": {
+          "DT37_B": 292
+        },
+        "SERVICE_WE_DTL_3E": {
+          "DT37_B": 222
+        }
+      },
+      "codes": [
+        "CE1",
+        "DT16"
+      ],
+      "from_heading": "A Platform ➔ DT35 Expo",
+      "label": "A",
+      "level": "B2",
+      "line_keys": [],
+      "page_id": 274,
+      "platform_code": "A",
+      "revision_id": 42238,
+      "saturday_example": {
+        "arrival": "6:01:08",
+        "departure": "6:02:08",
+        "final_stop": "DT37_B",
+        "sequence": 16,
+        "trip": "DTL_XB_WE_3E_101_2001"
+      },
+      "source_row": 3,
+      "station_id": "bayfront",
+      "stop_code": "DT16",
+      "to_heading": "Provisional: Towards DT37 Sungei Bedok",
+      "wiki_url": "https://sgwiki.miraheze.org/index.php?oldid=42238"
+    },
+    "DT17_B": {
+      "calls_by_service_and_final_stop": {
+        "SERVICE_PH_DTL_3E": {
+          "DT37_B": 220
+        },
+        "SERVICE_WD_DTL_3E": {
+          "DT37_B": 292
+        },
+        "SERVICE_WE_DTL_3E": {
+          "DT37_B": 222
+        }
+      },
+      "codes": [
+        "DT17"
+      ],
+      "from_heading": "B Platform ➔ DT35 Expo",
+      "label": "B",
+      "level": "B2",
+      "line_keys": [
+        "DTL"
+      ],
+      "page_id": 339,
+      "platform_code": "B",
+      "revision_id": 37222,
+      "saturday_example": {
+        "arrival": "6:03:21",
+        "departure": "6:04:01",
+        "final_stop": "DT37_B",
+        "sequence": 17,
+        "trip": "DTL_XB_WE_3E_101_2001"
+      },
+      "source_row": 3,
+      "station_id": "downtown",
+      "stop_code": "DT17",
+      "to_heading": "Provisional: Towards DT37 Sungei Bedok",
+      "wiki_url": "https://sgwiki.miraheze.org/index.php?oldid=37222"
+    },
+    "DT18_B": {
+      "calls_by_service_and_final_stop": {
+        "SERVICE_PH_DTL_3E": {
+          "DT37_B": 220
+        },
+        "SERVICE_WD_DTL_3E": {
+          "DT37_B": 292
+        },
+        "SERVICE_WE_DTL_3E": {
+          "DT37_B": 222
+        }
+      },
+      "codes": [
+        "DT18"
+      ],
+      "from_heading": "B Platform ➔ DT35 Expo",
+      "label": "B",
+      "level": "B2",
+      "line_keys": [
+        "DTL"
+      ],
+      "page_id": 340,
+      "platform_code": "B",
+      "revision_id": 37290,
+      "saturday_example": {
+        "arrival": "6:04:58",
+        "departure": "6:05:58",
+        "final_stop": "DT37_B",
+        "sequence": 18,
+        "trip": "DTL_XB_WE_3E_101_2001"
+      },
+      "source_row": 3,
+      "station_id": "telok-ayer",
+      "stop_code": "DT18",
+      "to_heading": "Provisional: Towards DT37 Sungei Bedok",
+      "wiki_url": "https://sgwiki.miraheze.org/index.php?oldid=37290"
+    },
+    "DT19_B": {
+      "calls_by_service_and_final_stop": {
+        "SERVICE_PH_DTL_3E": {
+          "DT37_B": 223
+        },
+        "SERVICE_WD_DTL_3E": {
+          "DT37_B": 297
+        },
+        "SERVICE_WE_DTL_3E": {
+          "DT37_B": 225
+        }
+      },
+      "codes": [
+        "NE4",
+        "DT19"
+      ],
+      "from_heading": "D Platform ➔ DT35 Expo",
+      "label": "D",
+      "level": "B2",
+      "line_keys": [
+        "DTL"
+      ],
+      "page_id": 247,
+      "platform_code": "D",
+      "revision_id": 36373,
+      "saturday_example": {
+        "arrival": "6:06:50",
+        "departure": "6:07:50",
+        "final_stop": "DT37_B",
+        "sequence": 19,
+        "trip": "DTL_XB_WE_3E_101_2001"
+      },
+      "source_row": 4,
+      "station_id": "chinatown",
+      "stop_code": "DT19",
+      "to_heading": "Provisional: Towards DT37 Sungei Bedok",
+      "wiki_url": "https://sgwiki.miraheze.org/index.php?oldid=36373"
+    },
+    "DT1_A": {
+      "calls_by_service_and_final_stop": {
+        "SERVICE_PH_DTL_3E": {
+          "last_call": 224
+        },
+        "SERVICE_WD_DTL_3E": {
+          "last_call": 296
+        },
+        "SERVICE_WE_DTL_3E": {
+          "last_call": 226
+        }
+      },
+      "codes": [
+        "DT1",
+        "BP6"
+      ],
+      "from_heading": "A Platform ➔ DT35 Expo",
+      "label": "A",
+      "level": "B3",
+      "line_keys": [
+        "DTL"
+      ],
+      "page_id": 342,
+      "platform_code": "A",
+      "revision_id": 42346,
+      "saturday_example": {
+        "arrival": "7:58:57",
+        "departure": "7:58:57",
+        "final_stop": "DT1_A",
+        "sequence": 37,
+        "trip": "DTL_BB_WE_3E_101_1015"
+      },
+      "source_row": 8,
+      "station_id": "bukit-panjang",
+      "stop_code": "DT1",
+      "to_heading": "Provisional: Arrivals in the timetable. Check displays for boarding.",
+      "wiki_url": "https://sgwiki.miraheze.org/index.php?oldid=42346"
+    },
+    "DT1_B": {
+      "calls_by_service_and_final_stop": {
+        "SERVICE_PH_DTL_3E": {
+          "DT37_B": 220
+        },
+        "SERVICE_WD_DTL_3E": {
+          "DT37_B": 292
+        },
+        "SERVICE_WE_DTL_3E": {
+          "DT37_B": 222
+        }
+      },
+      "codes": [
+        "DT1",
+        "BP6"
+      ],
+      "from_heading": "B Platform ➔ DT35 Expo",
+      "label": "B",
+      "level": "B3",
+      "line_keys": [
+        "DTL"
+      ],
+      "page_id": 342,
+      "platform_code": "B",
+      "revision_id": 42346,
+      "saturday_example": {
+        "arrival": "5:30:00",
+        "departure": "5:30:00",
+        "final_stop": "DT37_B",
+        "sequence": 1,
+        "trip": "DTL_XB_WE_3E_101_2001"
+      },
+      "source_row": 8,
+      "station_id": "bukit-panjang",
+      "stop_code": "DT1",
+      "to_heading": "Provisional: Towards DT37 Sungei Bedok",
+      "wiki_url": "https://sgwiki.miraheze.org/index.php?oldid=42346"
+    },
+    "DT20_B": {
+      "calls_by_service_and_final_stop": {
+        "SERVICE_PH_DTL_3E": {
+          "DT37_B": 223
+        },
+        "SERVICE_WD_DTL_3E": {
+          "DT37_B": 297
+        },
+        "SERVICE_WE_DTL_3E": {
+          "DT37_B": 225
+        }
+      },
+      "codes": [
+        "DT20"
+      ],
+      "from_heading": "B Platform ➔ DT35 Expo",
+      "label": "B",
+      "level": "B2",
+      "line_keys": [
+        "DTL"
+      ],
+      "page_id": 325,
+      "platform_code": "B",
+      "revision_id": 36759,
+      "saturday_example": {
+        "arrival": "6:09:15",
+        "departure": "6:09:55",
+        "final_stop": "DT37_B",
+        "sequence": 20,
+        "trip": "DTL_XB_WE_3E_101_2001"
+      },
+      "source_row": 3,
+      "station_id": "fort-canning",
+      "stop_code": "DT20",
+      "to_heading": "Provisional: Towards DT37 Sungei Bedok",
+      "wiki_url": "https://sgwiki.miraheze.org/index.php?oldid=36759"
+    },
+    "DT21_B": {
+      "calls_by_service_and_final_stop": {
+        "SERVICE_PH_DTL_3E": {
+          "DT37_B": 223
+        },
+        "SERVICE_WD_DTL_3E": {
+          "DT37_B": 297
+        },
+        "SERVICE_WE_DTL_3E": {
+          "DT37_B": 225
+        }
+      },
+      "codes": [
+        "DT21"
+      ],
+      "from_heading": "B Platform ➔ DT35 Expo",
+      "label": "B",
+      "level": "B6",
+      "line_keys": [
+        "DTL"
+      ],
+      "page_id": 341,
+      "platform_code": "B",
+      "revision_id": 33877,
+      "saturday_example": {
+        "arrival": "6:11:11",
+        "departure": "6:11:51",
+        "final_stop": "DT37_B",
+        "sequence": 21,
+        "trip": "DTL_XB_WE_3E_101_2001"
+      },
+      "source_row": 7,
+      "station_id": "bencoolen",
+      "stop_code": "DT21",
+      "to_heading": "Provisional: Towards DT37 Sungei Bedok",
+      "wiki_url": "https://sgwiki.miraheze.org/index.php?oldid=33877"
+    },
+    "DT22_B": {
+      "calls_by_service_and_final_stop": {
+        "SERVICE_PH_DTL_3E": {
+          "DT37_B": 223
+        },
+        "SERVICE_WD_DTL_3E": {
+          "DT37_B": 297
+        },
+        "SERVICE_WE_DTL_3E": {
+          "DT37_B": 225
+        }
+      },
+      "codes": [
+        "DT22"
+      ],
+      "from_heading": "B Platform ➔ DT35 Expo",
+      "label": "B",
+      "level": "B4",
+      "line_keys": [
+        "DTL"
+      ],
+      "page_id": 326,
+      "platform_code": "B",
+      "revision_id": 39028,
+      "saturday_example": {
+        "arrival": "6:13:04",
+        "departure": "6:13:32",
+        "final_stop": "DT37_B",
+        "sequence": 22,
+        "trip": "DTL_XB_WE_3E_101_2001"
+      },
+      "source_row": 5,
+      "station_id": "jalan-besar",
+      "stop_code": "DT22",
+      "to_heading": "Provisional: Towards DT37 Sungei Bedok",
+      "wiki_url": "https://sgwiki.miraheze.org/index.php?oldid=39028"
+    },
+    "DT23_B": {
+      "calls_by_service_and_final_stop": {
+        "SERVICE_PH_DTL_3E": {
+          "DT37_B": 223
+        },
+        "SERVICE_WD_DTL_3E": {
+          "DT37_B": 297
+        },
+        "SERVICE_WE_DTL_3E": {
+          "DT37_B": 225
+        }
+      },
+      "codes": [
+        "DT23"
+      ],
+      "from_heading": "B Platform ➔ DT35 Expo",
+      "label": "B",
+      "level": "B4",
+      "line_keys": [
+        "DTL"
+      ],
+      "page_id": 327,
+      "platform_code": "B",
+      "revision_id": 36770,
+      "saturday_example": {
+        "arrival": "6:15:03",
+        "departure": "6:15:31",
+        "final_stop": "DT37_B",
+        "sequence": 23,
+        "trip": "DTL_XB_WE_3E_101_2001"
+      },
+      "source_row": 5,
+      "station_id": "bendemeer",
+      "stop_code": "DT23",
+      "to_heading": "Provisional: Towards DT37 Sungei Bedok",
+      "wiki_url": "https://sgwiki.miraheze.org/index.php?oldid=36770"
+    },
+    "DT24_B": {
+      "calls_by_service_and_final_stop": {
+        "SERVICE_PH_DTL_3E": {
+          "DT37_B": 223
+        },
+        "SERVICE_WD_DTL_3E": {
+          "DT37_B": 297
+        },
+        "SERVICE_WE_DTL_3E": {
+          "DT37_B": 225
+        }
+      },
+      "codes": [
+        "DT24"
+      ],
+      "from_heading": "B Platform ➔ DT35 Expo",
+      "label": "B",
+      "level": "B3",
+      "line_keys": [
+        "DTL"
+      ],
+      "page_id": 329,
+      "platform_code": "B",
+      "revision_id": 37227,
+      "saturday_example": {
+        "arrival": "6:17:09",
+        "departure": "6:17:37",
+        "final_stop": "DT37_B",
+        "sequence": 24,
+        "trip": "DTL_XB_WE_3E_101_2001"
+      },
+      "source_row": 4,
+      "station_id": "geylang-bahru",
+      "stop_code": "DT24",
+      "to_heading": "Provisional: Towards DT37 Sungei Bedok",
+      "wiki_url": "https://sgwiki.miraheze.org/index.php?oldid=37227"
+    },
+    "DT25_B": {
+      "calls_by_service_and_final_stop": {
+        "SERVICE_PH_DTL_3E": {
+          "DT37_B": 223
+        },
+        "SERVICE_WD_DTL_3E": {
+          "DT37_B": 297
+        },
+        "SERVICE_WE_DTL_3E": {
+          "DT37_B": 225
+        }
+      },
+      "codes": [
+        "DT25"
+      ],
+      "from_heading": "B Platform ➔ DT35 Expo",
+      "label": "B",
+      "level": "B4",
+      "line_keys": [
+        "DTL"
+      ],
+      "page_id": 328,
+      "platform_code": "B",
+      "revision_id": 36772,
+      "saturday_example": {
+        "arrival": "6:19:38",
+        "departure": "6:20:06",
+        "final_stop": "DT37_B",
+        "sequence": 25,
+        "trip": "DTL_XB_WE_3E_101_2001"
+      },
+      "source_row": 5,
+      "station_id": "mattar",
+      "stop_code": "DT25",
+      "to_heading": "Provisional: Towards DT37 Sungei Bedok",
+      "wiki_url": "https://sgwiki.miraheze.org/index.php?oldid=36772"
+    },
+    "DT26_B": {
+      "calls_by_service_and_final_stop": {
+        "SERVICE_PH_DTL_3E": {
+          "DT37_B": 223
+        },
+        "SERVICE_WD_DTL_3E": {
+          "DT37_B": 297
+        },
+        "SERVICE_WE_DTL_3E": {
+          "DT37_B": 225
+        }
+      },
+      "codes": [
+        "CC10",
+        "DT26"
+      ],
+      "from_heading": "D Platform ➔ DT35 Expo",
+      "label": "D",
+      "level": "B4",
+      "line_keys": [
+        "DTL"
+      ],
+      "page_id": 295,
+      "platform_code": "D",
+      "revision_id": 42211,
+      "saturday_example": {
+        "arrival": "6:21:19",
+        "departure": "6:22:04",
+        "final_stop": "DT37_B",
+        "sequence": 26,
+        "trip": "DTL_XB_WE_3E_101_2001"
+      },
+      "source_row": 6,
+      "station_id": "macpherson",
+      "stop_code": "DT26",
+      "to_heading": "Provisional: Towards DT37 Sungei Bedok",
+      "wiki_url": "https://sgwiki.miraheze.org/index.php?oldid=42211"
+    },
+    "DT27_B": {
+      "calls_by_service_and_final_stop": {
+        "SERVICE_PH_DTL_3E": {
+          "DT37_B": 223
+        },
+        "SERVICE_WD_DTL_3E": {
+          "DT37_B": 297
+        },
+        "SERVICE_WE_DTL_3E": {
+          "DT37_B": 225
+        }
+      },
+      "codes": [
+        "DT27"
+      ],
+      "from_heading": "B Platform ➔ DT35 Expo",
+      "label": "B",
+      "level": "B3",
+      "line_keys": [
+        "DTL"
+      ],
+      "page_id": 331,
+      "platform_code": "B",
+      "revision_id": 36757,
+      "saturday_example": {
+        "arrival": "6:23:23",
+        "departure": "6:23:51",
+        "final_stop": "DT37_B",
+        "sequence": 27,
+        "trip": "DTL_XB_WE_3E_101_2001"
+      },
+      "source_row": 4,
+      "station_id": "ubi",
+      "stop_code": "DT27",
+      "to_heading": "Provisional: Towards DT37 Sungei Bedok",
+      "wiki_url": "https://sgwiki.miraheze.org/index.php?oldid=36757"
+    },
+    "DT28_B": {
+      "calls_by_service_and_final_stop": {
+        "SERVICE_PH_DTL_3E": {
+          "DT37_B": 223
+        },
+        "SERVICE_WD_DTL_3E": {
+          "DT37_B": 297
+        },
+        "SERVICE_WE_DTL_3E": {
+          "DT37_B": 225
+        }
+      },
+      "codes": [
+        "DT28"
+      ],
+      "from_heading": "B Platform ➔ DT35 Expo",
+      "label": "B",
+      "level": "B3",
+      "line_keys": [
+        "DTL"
+      ],
+      "page_id": 348,
+      "platform_code": "B",
+      "revision_id": 37226,
+      "saturday_example": {
+        "arrival": "6:25:18",
+        "departure": "6:25:46",
+        "final_stop": "DT37_B",
+        "sequence": 28,
+        "trip": "DTL_XB_WE_3E_101_2001"
+      },
+      "source_row": 4,
+      "station_id": "kaki-bukit",
+      "stop_code": "DT28",
+      "to_heading": "Provisional: Towards DT37 Sungei Bedok",
+      "wiki_url": "https://sgwiki.miraheze.org/index.php?oldid=37226"
+    },
+    "DT29_B": {
+      "calls_by_service_and_final_stop": {
+        "SERVICE_PH_DTL_3E": {
+          "DT37_B": 223
+        },
+        "SERVICE_WD_DTL_3E": {
+          "DT37_B": 297
+        },
+        "SERVICE_WE_DTL_3E": {
+          "DT37_B": 225
+        }
+      },
+      "codes": [
+        "DT29"
+      ],
+      "from_heading": "B Platform ➔ DT35 Expo",
+      "label": "B",
+      "level": "B4",
+      "line_keys": [
+        "DTL"
+      ],
+      "page_id": 343,
+      "platform_code": "B",
+      "revision_id": 33884,
+      "saturday_example": {
+        "arrival": "6:27:09",
+        "departure": "6:27:37",
+        "final_stop": "DT37_B",
+        "sequence": 29,
+        "trip": "DTL_XB_WE_3E_101_2001"
+      },
+      "source_row": 5,
+      "station_id": "bedok-north",
+      "stop_code": "DT29",
+      "to_heading": "Provisional: Towards DT37 Sungei Bedok",
+      "wiki_url": "https://sgwiki.miraheze.org/index.php?oldid=33884"
+    },
+    "DT2_B": {
+      "calls_by_service_and_final_stop": {
+        "SERVICE_PH_DTL_3E": {
+          "DT37_B": 220
+        },
+        "SERVICE_WD_DTL_3E": {
+          "DT37_B": 292
+        },
+        "SERVICE_WE_DTL_3E": {
+          "DT37_B": 222
+        }
+      },
+      "codes": [
+        "DT2"
+      ],
+      "from_heading": "B Platform ➔ DT35 Expo",
+      "label": "B",
+      "level": "B2",
+      "line_keys": [
+        "DTL"
+      ],
+      "page_id": 336,
+      "platform_code": "B",
+      "revision_id": 42421,
+      "saturday_example": {
+        "arrival": "5:31:25",
+        "departure": "5:32:00",
+        "final_stop": "DT37_B",
+        "sequence": 2,
+        "trip": "DTL_XB_WE_3E_101_2001"
+      },
+      "source_row": 3,
+      "station_id": "cashew",
+      "stop_code": "DT2",
+      "to_heading": "Provisional: Towards DT37 Sungei Bedok",
+      "wiki_url": "https://sgwiki.miraheze.org/index.php?oldid=42421"
+    },
+    "DT30_B": {
+      "calls_by_service_and_final_stop": {
+        "SERVICE_PH_DTL_3E": {
+          "DT37_B": 223
+        },
+        "SERVICE_WD_DTL_3E": {
+          "DT37_B": 297
+        },
+        "SERVICE_WE_DTL_3E": {
+          "DT37_B": 225
+        }
+      },
+      "codes": [
+        "DT30"
+      ],
+      "from_heading": "B Platform ➔ DT35 Expo",
+      "label": "B",
+      "level": "B3",
+      "line_keys": [
+        "DTL"
+      ],
+      "page_id": 332,
+      "platform_code": "B",
+      "revision_id": 36773,
+      "saturday_example": {
+        "arrival": "6:29:26",
+        "departure": "6:29:54",
+        "final_stop": "DT37_B",
+        "sequence": 30,
+        "trip": "DTL_XB_WE_3E_101_2001"
+      },
+      "source_row": 4,
+      "station_id": "bedok-reservoir",
+      "stop_code": "DT30",
+      "to_heading": "Provisional: Towards DT37 Sungei Bedok",
+      "wiki_url": "https://sgwiki.miraheze.org/index.php?oldid=36773"
+    },
+    "DT31_B": {
+      "calls_by_service_and_final_stop": {
+        "SERVICE_PH_DTL_3E": {
+          "DT37_B": 223
+        },
+        "SERVICE_WD_DTL_3E": {
+          "DT37_B": 297
+        },
+        "SERVICE_WE_DTL_3E": {
+          "DT37_B": 225
+        }
+      },
+      "codes": [
+        "DT31"
+      ],
+      "from_heading": "B Platform ➔ DT35 Expo",
+      "label": "B",
+      "level": "B3",
+      "line_keys": [
+        "DTL"
+      ],
+      "page_id": 333,
+      "platform_code": "B",
+      "revision_id": 37225,
+      "saturday_example": {
+        "arrival": "6:31:53",
+        "departure": "6:32:21",
+        "final_stop": "DT37_B",
+        "sequence": 31,
+        "trip": "DTL_XB_WE_3E_101_2001"
+      },
+      "source_row": 4,
+      "station_id": "tampines-west",
+      "stop_code": "DT31",
+      "to_heading": "Provisional: Towards DT37 Sungei Bedok",
+      "wiki_url": "https://sgwiki.miraheze.org/index.php?oldid=37225"
+    },
+    "DT32_B": {
+      "calls_by_service_and_final_stop": {
+        "SERVICE_PH_DTL_3E": {
+          "DT37_B": 223
+        },
+        "SERVICE_WD_DTL_3E": {
+          "DT37_B": 297
+        },
+        "SERVICE_WE_DTL_3E": {
+          "DT37_B": 225
+        }
+      },
+      "codes": [
+        "EW2",
+        "DT32"
+      ],
+      "from_heading": "B Platform ➔ DT35 Expo",
+      "label": "B",
+      "level": "B3",
+      "line_keys": [
+        "DTL"
+      ],
+      "page_id": 206,
+      "platform_code": "B",
+      "revision_id": 38999,
+      "saturday_example": {
+        "arrival": "6:33:55",
+        "departure": "6:34:40",
+        "final_stop": "DT37_B",
+        "sequence": 32,
+        "trip": "DTL_XB_WE_3E_101_2001"
+      },
+      "source_row": 6,
+      "station_id": "tampines",
+      "stop_code": "DT32",
+      "to_heading": "Provisional: Towards DT37 Sungei Bedok",
+      "wiki_url": "https://sgwiki.miraheze.org/index.php?oldid=38999"
+    },
+    "DT33_B": {
+      "calls_by_service_and_final_stop": {
+        "SERVICE_PH_DTL_3E": {
+          "DT37_B": 223
+        },
+        "SERVICE_WD_DTL_3E": {
+          "DT37_B": 297
+        },
+        "SERVICE_WE_DTL_3E": {
+          "DT37_B": 225
+        }
+      },
+      "codes": [
+        "DT33"
+      ],
+      "from_heading": "B Platform ➔ DT35 Expo",
+      "label": "B",
+      "level": "B3",
+      "line_keys": [
+        "DTL"
+      ],
+      "page_id": 334,
+      "platform_code": "B",
+      "revision_id": 37223,
+      "saturday_example": {
+        "arrival": "6:36:18",
+        "departure": "6:36:46",
+        "final_stop": "DT37_B",
+        "sequence": 33,
+        "trip": "DTL_XB_WE_3E_101_2001"
+      },
+      "source_row": 4,
+      "station_id": "tampines-east",
+      "stop_code": "DT33",
+      "to_heading": "Provisional: Towards DT37 Sungei Bedok",
+      "wiki_url": "https://sgwiki.miraheze.org/index.php?oldid=37223"
+    },
+    "DT34_B": {
+      "calls_by_service_and_final_stop": {
+        "SERVICE_PH_DTL_3E": {
+          "DT37_B": 223
+        },
+        "SERVICE_WD_DTL_3E": {
+          "DT37_B": 297
+        },
+        "SERVICE_WE_DTL_3E": {
+          "DT37_B": 225
+        }
+      },
+      "codes": [
+        "DT34"
+      ],
+      "from_heading": "B Platform ➔ DT35 Expo",
+      "label": "B",
+      "level": "B4",
+      "line_keys": [
+        "DTL"
+      ],
+      "page_id": 335,
+      "platform_code": "B",
+      "revision_id": 33889,
+      "saturday_example": {
+        "arrival": "6:39:27",
+        "departure": "6:39:55",
+        "final_stop": "DT37_B",
+        "sequence": 34,
+        "trip": "DTL_XB_WE_3E_101_2001"
+      },
+      "source_row": 5,
+      "station_id": "upper-changi",
+      "stop_code": "DT34",
+      "to_heading": "Provisional: Towards DT37 Sungei Bedok",
+      "wiki_url": "https://sgwiki.miraheze.org/index.php?oldid=33889"
+    },
+    "DT35_B": {
+      "calls_by_service_and_final_stop": {
+        "SERVICE_PH_DTL_3E": {
+          "DT37_B": 223
+        },
+        "SERVICE_WD_DTL_3E": {
+          "DT37_B": 297
+        },
+        "SERVICE_WE_DTL_3E": {
+          "DT37_B": 225
+        }
+      },
+      "codes": [
+        "CG1",
+        "DT35"
+      ],
+      "from_heading": "D Platform Alighting only No train service at this platform",
+      "label": "D",
+      "level": "B3",
+      "line_keys": [
+        "DTL"
+      ],
+      "page_id": 213,
+      "platform_code": "D",
+      "revision_id": 34878,
+      "saturday_example": {
+        "arrival": "6:41:11",
+        "departure": "6:42:11",
+        "final_stop": "DT37_B",
+        "sequence": 35,
+        "trip": "DTL_XB_WE_3E_101_2001"
+      },
+      "source_row": 6,
+      "station_id": "expo",
+      "stop_code": "DT35",
+      "to_heading": "Provisional: Towards DT37 Sungei Bedok via Xilin",
+      "wiki_url": "https://sgwiki.miraheze.org/index.php?oldid=34878"
+    },
+    "DT3_B": {
+      "calls_by_service_and_final_stop": {
+        "SERVICE_PH_DTL_3E": {
+          "DT37_B": 220
+        },
+        "SERVICE_WD_DTL_3E": {
+          "DT37_B": 292
+        },
+        "SERVICE_WE_DTL_3E": {
+          "DT37_B": 222
+        }
+      },
+      "codes": [
+        "DT3"
+      ],
+      "from_heading": "B Platform ➔ DT35 Expo",
+      "label": "B",
+      "level": "B3",
+      "line_keys": [
+        "DTL"
+      ],
+      "page_id": 379,
+      "platform_code": "B",
+      "revision_id": 42422,
+      "saturday_example": {
+        "arrival": "5:33:12",
+        "departure": "5:33:40",
+        "final_stop": "DT37_B",
+        "sequence": 3,
+        "trip": "DTL_XB_WE_3E_101_2001"
+      },
+      "source_row": 4,
+      "station_id": "hillview",
+      "stop_code": "DT3",
+      "to_heading": "Provisional: Towards DT37 Sungei Bedok",
+      "wiki_url": "https://sgwiki.miraheze.org/index.php?oldid=42422"
+    },
+    "DT4_B": {
+      "calls_by_service_and_final_stop": {
+        "SERVICE_PH_DTL_3E": {
+          "DT37_B": 220
+        },
+        "SERVICE_WD_DTL_3E": {
+          "DT37_B": 292
+        },
+        "SERVICE_WE_DTL_3E": {
+          "DT37_B": 222
+        }
+      },
+      "codes": [
+        "DT4"
+      ],
+      "from_heading": "B Platform ➔ DT35 Expo",
+      "label": "B",
+      "level": "B2",
+      "line_keys": [
+        "DTL"
+      ],
+      "page_id": 378,
+      "platform_code": "B",
+      "revision_id": 42425,
+      "saturday_example": {
+        "arrival": "5:34:58",
+        "departure": "5:35:26",
+        "final_stop": "DT37_B",
+        "sequence": 4,
+        "trip": "DTL_XB_WE_3E_101_2001"
+      },
+      "source_row": 3,
+      "station_id": "hume",
+      "stop_code": "DT4",
+      "to_heading": "Provisional: Towards DT37 Sungei Bedok",
+      "wiki_url": "https://sgwiki.miraheze.org/index.php?oldid=42425"
+    },
+    "DT5_B": {
+      "calls_by_service_and_final_stop": {
+        "SERVICE_PH_DTL_3E": {
+          "DT37_B": 220
+        },
+        "SERVICE_WD_DTL_3E": {
+          "DT37_B": 292
+        },
+        "SERVICE_WE_DTL_3E": {
+          "DT37_B": 222
+        }
+      },
+      "codes": [
+        "DT5"
+      ],
+      "from_heading": "B Platform ➔ DT35 Expo",
+      "label": "B",
+      "level": "B2",
+      "line_keys": [
+        "DTL"
+      ],
+      "page_id": 347,
+      "platform_code": "B",
+      "revision_id": 42426,
+      "saturday_example": {
+        "arrival": "5:37:28",
+        "departure": "5:37:56",
+        "final_stop": "DT37_B",
+        "sequence": 5,
+        "trip": "DTL_XB_WE_3E_101_2001"
+      },
+      "source_row": 3,
+      "station_id": "beauty-world",
+      "stop_code": "DT5",
+      "to_heading": "Provisional: Towards DT37 Sungei Bedok",
+      "wiki_url": "https://sgwiki.miraheze.org/index.php?oldid=42426"
+    },
+    "DT6_B": {
+      "calls_by_service_and_final_stop": {
+        "SERVICE_PH_DTL_3E": {
+          "DT37_B": 220
+        },
+        "SERVICE_WD_DTL_3E": {
+          "DT37_B": 292
+        },
+        "SERVICE_WE_DTL_3E": {
+          "DT37_B": 222
+        }
+      },
+      "codes": [
+        "DT6"
+      ],
+      "from_heading": "B Platform ➔ DT35 Expo",
+      "label": "B",
+      "level": "B3",
+      "line_keys": [
+        "DTL"
+      ],
+      "page_id": 337,
+      "platform_code": "B",
+      "revision_id": 42428,
+      "saturday_example": {
+        "arrival": "5:39:23",
+        "departure": "5:39:51",
+        "final_stop": "DT37_B",
+        "sequence": 6,
+        "trip": "DTL_XB_WE_3E_101_2001"
+      },
+      "source_row": 4,
+      "station_id": "king-albert-park",
+      "stop_code": "DT6",
+      "to_heading": "Provisional: Towards DT37 Sungei Bedok",
+      "wiki_url": "https://sgwiki.miraheze.org/index.php?oldid=42428"
+    },
+    "DT7_B": {
+      "calls_by_service_and_final_stop": {
+        "SERVICE_PH_DTL_3E": {
+          "DT37_B": 220
+        },
+        "SERVICE_WD_DTL_3E": {
+          "DT37_B": 292
+        },
+        "SERVICE_WE_DTL_3E": {
+          "DT37_B": 222
+        }
+      },
+      "codes": [
+        "DT7"
+      ],
+      "from_heading": "B Platform ➔ DT35 Expo",
+      "label": "B",
+      "level": "B3",
+      "line_keys": [
+        "DTL"
+      ],
+      "page_id": 338,
+      "platform_code": "B",
+      "revision_id": 42429,
+      "saturday_example": {
+        "arrival": "5:41:36",
+        "departure": "5:42:04",
+        "final_stop": "DT37_B",
+        "sequence": 7,
+        "trip": "DTL_XB_WE_3E_101_2001"
+      },
+      "source_row": 4,
+      "station_id": "sixth-avenue",
+      "stop_code": "DT7",
+      "to_heading": "Provisional: Towards DT37 Sungei Bedok",
+      "wiki_url": "https://sgwiki.miraheze.org/index.php?oldid=42429"
+    },
+    "DT8_B": {
+      "calls_by_service_and_final_stop": {
+        "SERVICE_PH_DTL_3E": {
+          "DT37_B": 220
+        },
+        "SERVICE_WD_DTL_3E": {
+          "DT37_B": 292
+        },
+        "SERVICE_WE_DTL_3E": {
+          "DT37_B": 222
+        }
+      },
+      "codes": [
+        "DT8"
+      ],
+      "from_heading": "B Platform ➔ DT35 Expo",
+      "label": "B",
+      "level": "B3",
+      "line_keys": [
+        "DTL"
+      ],
+      "page_id": 344,
+      "platform_code": "B",
+      "revision_id": 42431,
+      "saturday_example": {
+        "arrival": "5:43:33",
+        "departure": "5:44:01",
+        "final_stop": "DT37_B",
+        "sequence": 8,
+        "trip": "DTL_XB_WE_3E_101_2001"
+      },
+      "source_row": 4,
+      "station_id": "tan-kah-kee",
+      "stop_code": "DT8",
+      "to_heading": "Provisional: Towards DT37 Sungei Bedok",
+      "wiki_url": "https://sgwiki.miraheze.org/index.php?oldid=42431"
+    },
+    "DT9_B": {
+      "calls_by_service_and_final_stop": {
+        "SERVICE_PH_DTL_3E": {
+          "DT37_B": 220
+        },
+        "SERVICE_WD_DTL_3E": {
+          "DT37_B": 292
+        },
+        "SERVICE_WE_DTL_3E": {
+          "DT37_B": 222
+        }
+      },
+      "codes": [
+        "CC19",
+        "DT9"
+      ],
+      "from_heading": "B Platform ➔ DT35 Expo",
+      "label": "B",
+      "level": "B3",
+      "line_keys": [
+        "DTL"
+      ],
+      "page_id": 275,
+      "platform_code": "B",
+      "revision_id": 42019,
+      "saturday_example": {
+        "arrival": "5:45:19",
+        "departure": "5:46:04",
+        "final_stop": "DT37_B",
+        "sequence": 9,
+        "trip": "DTL_XB_WE_3E_101_2001"
+      },
+      "source_row": 5,
+      "station_id": "botanic-gardens",
+      "stop_code": "DT9",
+      "to_heading": "Provisional: Towards DT37 Sungei Bedok",
+      "wiki_url": "https://sgwiki.miraheze.org/index.php?oldid=42019"
+    },
+    "TE11_A": {
+      "calls_by_service_and_final_stop": {
+        "SERVICE_PH_TEL5": {
+          "TE14_A": 3,
+          "TE17_A": 1,
+          "TE22_A": 1,
+          "TE26_A": 1,
+          "TE27_A": 1,
+          "TE31_A": 248
+        },
+        "SERVICE_WD_TEL5": {
+          "TE14_A": 2,
+          "TE17_A": 1,
+          "TE22_A": 1,
+          "TE26_A": 1,
+          "TE27_A": 1,
+          "TE31_A": 250
+        },
+        "SERVICE_WE_TEL5": {
+          "TE14_A": 2,
+          "TE17_A": 1,
+          "TE22_A": 1,
+          "TE26_A": 2,
+          "TE27_A": 1,
+          "TE31_A": 250
+        }
+      },
+      "codes": [
+        "DT10",
+        "TE11"
+      ],
+      "from_heading": "C Platform ➔ TE29 Bayshore",
+      "label": "C",
+      "level": "B3",
+      "line_keys": [
+        "TEL"
+      ],
+      "page_id": 349,
+      "platform_code": "C",
+      "revision_id": 42039,
+      "saturday_example": {
+        "arrival": "6:02:01",
+        "departure": "6:02:56",
+        "final_stop": "TE31_A",
+        "sequence": 10,
+        "trip": "TEL_CB_WE_5_001_0001"
+      },
+      "source_row": 10,
+      "station_id": "stevens",
+      "stop_code": "TE11",
+      "to_heading": "Provisional: Towards TE31 Sungei Bedok",
+      "wiki_url": "https://sgwiki.miraheze.org/index.php?oldid=42039"
+    },
+    "TE12_A": {
+      "calls_by_service_and_final_stop": {
+        "SERVICE_PH_TEL5": {
+          "TE14_A": 3,
+          "TE17_A": 1,
+          "TE22_A": 1,
+          "TE26_A": 1,
+          "TE27_A": 1,
+          "TE31_A": 248
+        },
+        "SERVICE_WD_TEL5": {
+          "TE14_A": 2,
+          "TE17_A": 1,
+          "TE22_A": 1,
+          "TE26_A": 1,
+          "TE27_A": 1,
+          "TE31_A": 250
+        },
+        "SERVICE_WE_TEL5": {
+          "TE14_A": 2,
+          "TE17_A": 1,
+          "TE22_A": 1,
+          "TE26_A": 2,
+          "TE27_A": 1,
+          "TE31_A": 250
+        }
+      },
+      "codes": [
+        "TE12"
+      ],
+      "from_heading": "A Platform ➔ TE29 Bayshore",
+      "label": "A",
+      "level": "B1",
+      "line_keys": [
+        "TEL"
+      ],
+      "page_id": 385,
+      "platform_code": "A",
+      "revision_id": 33937,
+      "saturday_example": {
+        "arrival": "6:04:56",
+        "departure": "6:05:41",
+        "final_stop": "TE31_A",
+        "sequence": 11,
+        "trip": "TEL_CB_WE_5_001_0001"
+      },
+      "source_row": 3,
+      "station_id": "napier",
+      "stop_code": "TE12",
+      "to_heading": "Provisional: Towards TE31 Sungei Bedok",
+      "wiki_url": "https://sgwiki.miraheze.org/index.php?oldid=33937"
+    },
+    "TE13_A": {
+      "calls_by_service_and_final_stop": {
+        "SERVICE_PH_TEL5": {
+          "TE14_A": 3,
+          "TE17_A": 1,
+          "TE22_A": 1,
+          "TE26_A": 1,
+          "TE27_A": 1,
+          "TE31_A": 248
+        },
+        "SERVICE_WD_TEL5": {
+          "TE14_A": 2,
+          "TE17_A": 1,
+          "TE22_A": 1,
+          "TE26_A": 1,
+          "TE27_A": 1,
+          "TE31_A": 250
+        },
+        "SERVICE_WE_TEL5": {
+          "TE14_A": 2,
+          "TE17_A": 1,
+          "TE22_A": 1,
+          "TE26_A": 2,
+          "TE27_A": 1,
+          "TE31_A": 250
+        }
+      },
+      "codes": [
+        "TE13"
+      ],
+      "from_heading": "A Platform ➔ TE29 Bayshore",
+      "label": "A",
+      "level": "B3",
+      "line_keys": [
+        "TEL"
+      ],
+      "page_id": 384,
+      "platform_code": "A",
+      "revision_id": 33938,
+      "saturday_example": {
+        "arrival": "6:06:55",
+        "departure": "6:07:40",
+        "final_stop": "TE31_A",
+        "sequence": 12,
+        "trip": "TEL_CB_WE_5_001_0001"
+      },
+      "source_row": 4,
+      "station_id": "orchard-boulevard",
+      "stop_code": "TE13",
+      "to_heading": "Provisional: Towards TE31 Sungei Bedok",
+      "wiki_url": "https://sgwiki.miraheze.org/index.php?oldid=33938"
+    },
+    "TE14_A": {
+      "calls_by_service_and_final_stop": {
+        "SERVICE_PH_TEL5": {
+          "TE17_A": 1,
+          "TE22_A": 1,
+          "TE26_A": 1,
+          "TE27_A": 1,
+          "TE31_A": 249,
+          "last_call": 3
+        },
+        "SERVICE_WD_TEL5": {
+          "TE17_A": 1,
+          "TE22_A": 1,
+          "TE26_A": 1,
+          "TE27_A": 1,
+          "TE31_A": 251,
+          "last_call": 2
+        },
+        "SERVICE_WE_TEL5": {
+          "TE17_A": 1,
+          "TE22_A": 1,
+          "TE26_A": 2,
+          "TE27_A": 1,
+          "TE31_A": 251,
+          "last_call": 2
+        }
+      },
+      "codes": [
+        "NS22",
+        "TE14"
+      ],
+      "from_heading": "C Platform ➔ TE29 Bayshore",
+      "label": "C",
+      "level": "B3",
+      "line_keys": [
+        "TEL"
+      ],
+      "page_id": 117,
+      "platform_code": "C",
+      "revision_id": 42689,
+      "saturday_example": {
+        "arrival": "6:09:05",
+        "departure": "6:10:00",
+        "final_stop": "TE31_A",
+        "sequence": 13,
+        "trip": "TEL_CB_WE_5_001_0001"
+      },
+      "source_row": 6,
+      "station_id": "orchard",
+      "stop_code": "TE14",
+      "to_heading": "Provisional: Towards TE31 Sungei Bedok",
+      "wiki_url": "https://sgwiki.miraheze.org/index.php?oldid=42689"
+    },
+    "TE15_A": {
+      "calls_by_service_and_final_stop": {
+        "SERVICE_PH_TEL5": {
+          "TE17_A": 1,
+          "TE22_A": 1,
+          "TE26_A": 1,
+          "TE27_A": 1,
+          "TE31_A": 249
+        },
+        "SERVICE_WD_TEL5": {
+          "TE17_A": 1,
+          "TE22_A": 1,
+          "TE26_A": 1,
+          "TE27_A": 1,
+          "TE31_A": 251
+        },
+        "SERVICE_WE_TEL5": {
+          "TE17_A": 1,
+          "TE22_A": 1,
+          "TE26_A": 2,
+          "TE27_A": 1,
+          "TE31_A": 251
+        }
+      },
+      "codes": [
+        "TE15"
+      ],
+      "from_heading": "A Platform ➔ TE29 Bayshore",
+      "label": "A",
+      "level": "B3",
+      "line_keys": [
+        "TEL"
+      ],
+      "page_id": 393,
+      "platform_code": "A",
+      "revision_id": 42620,
+      "saturday_example": {
+        "arrival": "6:11:32",
+        "departure": "6:12:17",
+        "final_stop": "TE31_A",
+        "sequence": 14,
+        "trip": "TEL_CB_WE_5_001_0001"
+      },
+      "source_row": 4,
+      "station_id": "great-world",
+      "stop_code": "TE15",
+      "to_heading": "Provisional: Towards TE31 Sungei Bedok",
+      "wiki_url": "https://sgwiki.miraheze.org/index.php?oldid=42620"
+    },
+    "TE16_A": {
+      "calls_by_service_and_final_stop": {
+        "SERVICE_PH_TEL5": {
+          "TE17_A": 1,
+          "TE22_A": 1,
+          "TE26_A": 1,
+          "TE27_A": 1,
+          "TE31_A": 249
+        },
+        "SERVICE_WD_TEL5": {
+          "TE17_A": 1,
+          "TE22_A": 1,
+          "TE26_A": 1,
+          "TE27_A": 1,
+          "TE31_A": 251
+        },
+        "SERVICE_WE_TEL5": {
+          "TE17_A": 1,
+          "TE22_A": 1,
+          "TE26_A": 2,
+          "TE27_A": 1,
+          "TE31_A": 251
+        }
+      },
+      "codes": [
+        "TE16"
+      ],
+      "from_heading": "A Platform ➔ TE29 Bayshore",
+      "label": "A",
+      "level": "B3",
+      "line_keys": [
+        "TEL"
+      ],
+      "page_id": 394,
+      "platform_code": "A",
+      "revision_id": 42621,
+      "saturday_example": {
+        "arrival": "6:13:23",
+        "departure": "6:14:08",
+        "final_stop": "TE31_A",
+        "sequence": 15,
+        "trip": "TEL_CB_WE_5_001_0001"
+      },
+      "source_row": 4,
+      "station_id": "havelock",
+      "stop_code": "TE16",
+      "to_heading": "Provisional: Towards TE31 Sungei Bedok",
+      "wiki_url": "https://sgwiki.miraheze.org/index.php?oldid=42621"
+    },
+    "TE17_A": {
+      "calls_by_service_and_final_stop": {
+        "SERVICE_PH_TEL5": {
+          "TE22_A": 1,
+          "TE26_A": 1,
+          "TE27_A": 1,
+          "TE31_A": 250,
+          "last_call": 1
+        },
+        "SERVICE_WD_TEL5": {
+          "TE22_A": 1,
+          "TE26_A": 1,
+          "TE27_A": 1,
+          "TE31_A": 252,
+          "last_call": 1
+        },
+        "SERVICE_WE_TEL5": {
+          "TE22_A": 1,
+          "TE26_A": 2,
+          "TE27_A": 1,
+          "TE31_A": 252,
+          "last_call": 1
+        }
+      },
+      "codes": [
+        "EW16",
+        "NE3",
+        "TE17"
+      ],
+      "from_heading": "E Platform ➔ TE29 Bayshore",
+      "label": "E",
+      "level": "B2",
+      "line_keys": [
+        "TEL"
+      ],
+      "page_id": 178,
+      "platform_code": "E",
+      "revision_id": 42658,
+      "saturday_example": {
+        "arrival": "6:15:26",
+        "departure": "6:16:21",
+        "final_stop": "TE31_A",
+        "sequence": 16,
+        "trip": "TEL_CB_WE_5_001_0001"
+      },
+      "source_row": 5,
+      "station_id": "outram-park",
+      "stop_code": "TE17",
+      "to_heading": "Provisional: Towards TE31 Sungei Bedok",
+      "wiki_url": "https://sgwiki.miraheze.org/index.php?oldid=42658"
+    },
+    "TE18_A": {
+      "calls_by_service_and_final_stop": {
+        "SERVICE_PH_TEL5": {
+          "TE22_A": 1,
+          "TE26_A": 1,
+          "TE27_A": 1,
+          "TE31_A": 250
+        },
+        "SERVICE_WD_TEL5": {
+          "TE22_A": 1,
+          "TE26_A": 1,
+          "TE27_A": 1,
+          "TE31_A": 252
+        },
+        "SERVICE_WE_TEL5": {
+          "TE22_A": 1,
+          "TE26_A": 2,
+          "TE27_A": 1,
+          "TE31_A": 252
+        }
+      },
+      "codes": [
+        "TE18"
+      ],
+      "from_heading": "A Platform ➔ TE29 Bayshore",
+      "label": "A",
+      "level": "B2",
+      "line_keys": [
+        "TEL"
+      ],
+      "page_id": 396,
+      "platform_code": "A",
+      "revision_id": 36789,
+      "saturday_example": {
+        "arrival": "6:17:20",
+        "departure": "6:18:05",
+        "final_stop": "TE31_A",
+        "sequence": 17,
+        "trip": "TEL_CB_WE_5_001_0001"
+      },
+      "source_row": 4,
+      "station_id": "maxwell",
+      "stop_code": "TE18",
+      "to_heading": "Provisional: Towards TE31 Sungei Bedok",
+      "wiki_url": "https://sgwiki.miraheze.org/index.php?oldid=36789"
+    },
+    "TE19_A": {
+      "calls_by_service_and_final_stop": {
+        "SERVICE_PH_TEL5": {
+          "TE22_A": 1,
+          "TE26_A": 1,
+          "TE27_A": 1,
+          "TE31_A": 250
+        },
+        "SERVICE_WD_TEL5": {
+          "TE22_A": 1,
+          "TE26_A": 1,
+          "TE27_A": 1,
+          "TE31_A": 252
+        },
+        "SERVICE_WE_TEL5": {
+          "TE22_A": 1,
+          "TE26_A": 2,
+          "TE27_A": 1,
+          "TE31_A": 252
+        }
+      },
+      "codes": [
+        "TE19"
+      ],
+      "from_heading": "A Platform ➔ TE29 Bayshore",
+      "label": "A",
+      "level": "B4",
+      "line_keys": [
+        "TEL"
+      ],
+      "page_id": 397,
+      "platform_code": "A",
+      "revision_id": 38006,
+      "saturday_example": {
+        "arrival": "6:19:19",
+        "departure": "6:20:04",
+        "final_stop": "TE31_A",
+        "sequence": 18,
+        "trip": "TEL_CB_WE_5_001_0001"
+      },
+      "source_row": 5,
+      "station_id": "shenton-way",
+      "stop_code": "TE19",
+      "to_heading": "Provisional: Towards TE31 Sungei Bedok",
+      "wiki_url": "https://sgwiki.miraheze.org/index.php?oldid=38006"
+    },
+    "TE1_A": {
+      "calls_by_service_and_final_stop": {
+        "SERVICE_PH_TEL5": {
+          "TE14_A": 3,
+          "TE17_A": 1,
+          "TE22_A": 1,
+          "TE26_A": 1,
+          "TE27_A": 1,
+          "TE31_A": 245,
+          "TE9_A": 1
+        },
+        "SERVICE_WD_TEL5": {
+          "TE14_A": 2,
+          "TE17_A": 1,
+          "TE22_A": 1,
+          "TE26_A": 1,
+          "TE27_A": 1,
+          "TE31_A": 225,
+          "TE9_A": 1
+        },
+        "SERVICE_WE_TEL5": {
+          "TE14_A": 2,
+          "TE17_A": 1,
+          "TE22_A": 1,
+          "TE26_A": 2,
+          "TE27_A": 1,
+          "TE31_A": 247,
+          "TE9_A": 1
+        }
+      },
+      "codes": [
+        "TE1"
+      ],
+      "from_heading": "A Platform ➔ TE29 Bayshore",
+      "label": "A",
+      "level": "B2",
+      "line_keys": [
+        "TEL"
+      ],
+      "page_id": 430,
+      "platform_code": "A",
+      "revision_id": 39893,
+      "saturday_example": {
+        "arrival": "5:36:00",
+        "departure": "5:36:00",
+        "final_stop": "TE31_A",
+        "sequence": 1,
+        "trip": "TEL_CB_WE_5_001_0001"
+      },
+      "source_row": 3,
+      "station_id": "woodlands-north",
+      "stop_code": "TE1",
+      "to_heading": "Provisional: Towards TE31 Sungei Bedok",
+      "wiki_url": "https://sgwiki.miraheze.org/index.php?oldid=39893"
+    },
+    "TE1_B": {
+      "calls_by_service_and_final_stop": {
+        "SERVICE_PH_TEL5": {
+          "last_call": 278
+        },
+        "SERVICE_WD_TEL5": {
+          "last_call": 273
+        },
+        "SERVICE_WE_TEL5": {
+          "last_call": 280
+        }
+      },
+      "codes": [
+        "TE1"
+      ],
+      "from_heading": "B Platform ➔ TE29 Bayshore",
+      "label": "B",
+      "level": "B2",
+      "line_keys": [
+        "TEL"
+      ],
+      "page_id": 430,
+      "platform_code": "B",
+      "revision_id": 39893,
+      "saturday_example": {
+        "arrival": "7:56:22",
+        "departure": "7:58:41",
+        "final_stop": "TE1_B",
+        "sequence": 29,
+        "trip": "TEL_WB_WE_5_001_0002"
+      },
+      "source_row": 3,
+      "station_id": "woodlands-north",
+      "stop_code": "TE1",
+      "to_heading": "Provisional: Arrivals in the timetable. Check displays for boarding.",
+      "wiki_url": "https://sgwiki.miraheze.org/index.php?oldid=39893"
+    },
+    "TE20_A": {
+      "calls_by_service_and_final_stop": {
+        "SERVICE_PH_TEL5": {
+          "TE22_A": 1,
+          "TE26_A": 1,
+          "TE27_A": 1,
+          "TE31_A": 250
+        },
+        "SERVICE_WD_TEL5": {
+          "TE22_A": 1,
+          "TE26_A": 1,
+          "TE27_A": 1,
+          "TE31_A": 252
+        },
+        "SERVICE_WE_TEL5": {
+          "TE22_A": 1,
+          "TE26_A": 2,
+          "TE27_A": 1,
+          "TE31_A": 252
+        }
+      },
+      "codes": [
+        "NS27",
+        "CE2",
+        "TE20"
+      ],
+      "from_heading": "E Platform ➔ TE29 Bayshore",
+      "label": "E",
+      "level": "B4",
+      "line_keys": [
+        "TEL"
+      ],
+      "page_id": 122,
+      "platform_code": "E",
+      "revision_id": 42224,
+      "saturday_example": {
+        "arrival": "6:21:07",
+        "departure": "6:22:02",
+        "final_stop": "TE31_A",
+        "sequence": 19,
+        "trip": "TEL_CB_WE_5_001_0001"
+      },
+      "source_row": 10,
+      "station_id": "marina-bay",
+      "stop_code": "TE20",
+      "to_heading": "Provisional: Towards TE31 Sungei Bedok",
+      "wiki_url": "https://sgwiki.miraheze.org/index.php?oldid=42224"
+    },
+    "TE22_A": {
+      "calls_by_service_and_final_stop": {
+        "SERVICE_PH_TEL5": {
+          "TE26_A": 1,
+          "TE27_A": 1,
+          "TE31_A": 251,
+          "last_call": 1
+        },
+        "SERVICE_WD_TEL5": {
+          "TE26_A": 1,
+          "TE27_A": 1,
+          "TE31_A": 253,
+          "last_call": 1
+        },
+        "SERVICE_WE_TEL5": {
+          "TE26_A": 2,
+          "TE27_A": 1,
+          "TE31_A": 253,
+          "last_call": 1
+        }
+      },
+      "codes": [
+        "TE22"
+      ],
+      "from_heading": "A Platform ➔ TE29 Bayshore",
+      "label": "A",
+      "level": "B2",
+      "line_keys": [
+        "TEL"
+      ],
+      "page_id": 429,
+      "platform_code": "A",
+      "revision_id": 38281,
+      "saturday_example": {
+        "arrival": "6:24:27",
+        "departure": "6:25:12",
+        "final_stop": "TE31_A",
+        "sequence": 20,
+        "trip": "TEL_CB_WE_5_001_0001"
+      },
+      "source_row": 3,
+      "station_id": "gardens-by-the-bay",
+      "stop_code": "TE22",
+      "to_heading": "Provisional: Towards TE31 Sungei Bedok",
+      "wiki_url": "https://sgwiki.miraheze.org/index.php?oldid=38281"
+    },
+    "TE23_A": {
+      "calls_by_service_and_final_stop": {
+        "SERVICE_PH_TEL5": {
+          "TE26_A": 1,
+          "TE27_A": 1,
+          "TE31_A": 251
+        },
+        "SERVICE_WD_TEL5": {
+          "TE26_A": 1,
+          "TE27_A": 1,
+          "TE31_A": 253
+        },
+        "SERVICE_WE_TEL5": {
+          "TE26_A": 2,
+          "TE27_A": 1,
+          "TE31_A": 253
+        }
+      },
+      "codes": [
+        "TE23"
+      ],
+      "from_heading": "A Platform ➔ TE29 Bayshore",
+      "label": "A",
+      "level": "B2",
+      "line_keys": [
+        "TEL"
+      ],
+      "page_id": 398,
+      "platform_code": "A",
+      "revision_id": 33976,
+      "saturday_example": {
+        "arrival": "6:28:26",
+        "departure": "6:29:11",
+        "final_stop": "TE31_A",
+        "sequence": 21,
+        "trip": "TEL_CB_WE_5_001_0001"
+      },
+      "source_row": 3,
+      "station_id": "tanjong-rhu",
+      "stop_code": "TE23",
+      "to_heading": "Provisional: Towards TE31 Sungei Bedok",
+      "wiki_url": "https://sgwiki.miraheze.org/index.php?oldid=33976"
+    },
+    "TE24_A": {
+      "calls_by_service_and_final_stop": {
+        "SERVICE_PH_TEL5": {
+          "TE26_A": 1,
+          "TE27_A": 1,
+          "TE31_A": 251
+        },
+        "SERVICE_WD_TEL5": {
+          "TE26_A": 1,
+          "TE27_A": 1,
+          "TE31_A": 253
+        },
+        "SERVICE_WE_TEL5": {
+          "TE26_A": 2,
+          "TE27_A": 1,
+          "TE31_A": 253
+        }
+      },
+      "codes": [
+        "TE24"
+      ],
+      "from_heading": "A Platform ➔ TE29 Bayshore",
+      "label": "A",
+      "level": "B1",
+      "line_keys": [
+        "TEL"
+      ],
+      "page_id": 382,
+      "platform_code": "A",
+      "revision_id": 36697,
+      "saturday_example": {
+        "arrival": "6:30:57",
+        "departure": "6:31:42",
+        "final_stop": "TE31_A",
+        "sequence": 22,
+        "trip": "TEL_CB_WE_5_001_0001"
+      },
+      "source_row": 4,
+      "station_id": "katong-park",
+      "stop_code": "TE24",
+      "to_heading": "Provisional: Towards TE31 Sungei Bedok",
+      "wiki_url": "https://sgwiki.miraheze.org/index.php?oldid=36697"
+    },
+    "TE25_A": {
+      "calls_by_service_and_final_stop": {
+        "SERVICE_PH_TEL5": {
+          "TE26_A": 1,
+          "TE27_A": 1,
+          "TE31_A": 251
+        },
+        "SERVICE_WD_TEL5": {
+          "TE26_A": 1,
+          "TE27_A": 1,
+          "TE31_A": 253
+        },
+        "SERVICE_WE_TEL5": {
+          "TE26_A": 2,
+          "TE27_A": 1,
+          "TE31_A": 253
+        }
+      },
+      "codes": [
+        "TE25"
+      ],
+      "from_heading": "A Platform ➔ TE29 Bayshore",
+      "label": "A",
+      "level": "B2",
+      "line_keys": [
+        "TEL"
+      ],
+      "page_id": 388,
+      "platform_code": "A",
+      "revision_id": 36707,
+      "saturday_example": {
+        "arrival": "6:33:18",
+        "departure": "6:34:03",
+        "final_stop": "TE31_A",
+        "sequence": 23,
+        "trip": "TEL_CB_WE_5_001_0001"
+      },
+      "source_row": 4,
+      "station_id": "tanjong-katong",
+      "stop_code": "TE25",
+      "to_heading": "Provisional: Towards TE31 Sungei Bedok",
+      "wiki_url": "https://sgwiki.miraheze.org/index.php?oldid=36707"
+    },
+    "TE26_A": {
+      "calls_by_service_and_final_stop": {
+        "SERVICE_PH_TEL5": {
+          "TE27_A": 1,
+          "TE31_A": 252,
+          "last_call": 1
+        },
+        "SERVICE_WD_TEL5": {
+          "TE27_A": 1,
+          "TE31_A": 254,
+          "last_call": 1
+        },
+        "SERVICE_WE_TEL5": {
+          "TE27_A": 1,
+          "TE31_A": 254,
+          "last_call": 2
+        }
+      },
+      "codes": [
+        "TE26"
+      ],
+      "from_heading": "A Platform ➔ TE29 Bayshore",
+      "label": "A",
+      "level": "B2",
+      "line_keys": [
+        "TEL"
+      ],
+      "page_id": 383,
+      "platform_code": "A",
+      "revision_id": 38532,
+      "saturday_example": {
+        "arrival": "6:35:27",
+        "departure": "6:36:12",
+        "final_stop": "TE31_A",
+        "sequence": 24,
+        "trip": "TEL_CB_WE_5_001_0001"
+      },
+      "source_row": 3,
+      "station_id": "marine-parade",
+      "stop_code": "TE26",
+      "to_heading": "Provisional: Towards TE31 Sungei Bedok",
+      "wiki_url": "https://sgwiki.miraheze.org/index.php?oldid=38532"
+    },
+    "TE27_A": {
+      "calls_by_service_and_final_stop": {
+        "SERVICE_PH_TEL5": {
+          "TE31_A": 253,
+          "last_call": 1
+        },
+        "SERVICE_WD_TEL5": {
+          "TE31_A": 255,
+          "last_call": 1
+        },
+        "SERVICE_WE_TEL5": {
+          "TE31_A": 255,
+          "last_call": 1
+        }
+      },
+      "codes": [
+        "TE27"
+      ],
+      "from_heading": "A Platform ➔ TE29 Bayshore",
+      "label": "A",
+      "level": "B2",
+      "line_keys": [
+        "TEL"
+      ],
+      "page_id": 387,
+      "platform_code": "A",
+      "revision_id": 37910,
+      "saturday_example": {
+        "arrival": "6:37:43",
+        "departure": "6:38:28",
+        "final_stop": "TE31_A",
+        "sequence": 25,
+        "trip": "TEL_CB_WE_5_001_0001"
+      },
+      "source_row": 3,
+      "station_id": "marine-terrace",
+      "stop_code": "TE27",
+      "to_heading": "Provisional: Towards TE31 Sungei Bedok",
+      "wiki_url": "https://sgwiki.miraheze.org/index.php?oldid=37910"
+    },
+    "TE28_A": {
+      "calls_by_service_and_final_stop": {
+        "SERVICE_PH_TEL5": {
+          "TE31_A": 253
+        },
+        "SERVICE_WD_TEL5": {
+          "TE31_A": 255
+        },
+        "SERVICE_WE_TEL5": {
+          "TE31_A": 255
+        }
+      },
+      "codes": [
+        "TE28"
+      ],
+      "from_heading": "A Platform ➔ TE29 Bayshore",
+      "label": "A",
+      "level": "B2",
+      "line_keys": [
+        "TEL"
+      ],
+      "page_id": 428,
+      "platform_code": "A",
+      "revision_id": 33940,
+      "saturday_example": {
+        "arrival": "6:40:12",
+        "departure": "6:40:57",
+        "final_stop": "TE31_A",
+        "sequence": 26,
+        "trip": "TEL_CB_WE_5_001_0001"
+      },
+      "source_row": 3,
+      "station_id": "siglap",
+      "stop_code": "TE28",
+      "to_heading": "Provisional: Towards TE31 Sungei Bedok",
+      "wiki_url": "https://sgwiki.miraheze.org/index.php?oldid=33940"
+    },
+    "TE29_A": {
+      "calls_by_service_and_final_stop": {
+        "SERVICE_PH_TEL5": {
+          "TE31_A": 253
+        },
+        "SERVICE_WD_TEL5": {
+          "TE31_A": 255
+        },
+        "SERVICE_WE_TEL5": {
+          "TE31_A": 255
+        }
+      },
+      "codes": [
+        "TE29"
+      ],
+      "from_heading": "A Platform Alighting only No train service at this platform",
+      "label": "A",
+      "level": "B2",
+      "line_keys": [
+        "TEL"
+      ],
+      "page_id": 390,
+      "platform_code": "A",
+      "revision_id": 37911,
+      "saturday_example": {
+        "arrival": "6:42:33",
+        "departure": "6:43:18",
+        "final_stop": "TE31_A",
+        "sequence": 27,
+        "trip": "TEL_CB_WE_5_001_0001"
+      },
+      "source_row": 3,
+      "station_id": "bayshore",
+      "stop_code": "TE29",
+      "to_heading": "Provisional: Towards TE31 Sungei Bedok via Bedok South",
+      "wiki_url": "https://sgwiki.miraheze.org/index.php?oldid=37911"
+    },
+    "TE2_A": {
+      "calls_by_service_and_final_stop": {
+        "SERVICE_PH_TEL5": {
+          "TE14_A": 3,
+          "TE17_A": 1,
+          "TE22_A": 1,
+          "TE26_A": 1,
+          "TE27_A": 1,
+          "TE31_A": 245,
+          "TE9_A": 1
+        },
+        "SERVICE_WD_TEL5": {
+          "TE14_A": 2,
+          "TE17_A": 1,
+          "TE22_A": 1,
+          "TE26_A": 1,
+          "TE27_A": 1,
+          "TE31_A": 225,
+          "TE9_A": 1
+        },
+        "SERVICE_WE_TEL5": {
+          "TE14_A": 2,
+          "TE17_A": 1,
+          "TE22_A": 1,
+          "TE26_A": 2,
+          "TE27_A": 1,
+          "TE31_A": 247,
+          "TE9_A": 1
+        }
+      },
+      "codes": [
+        "NS9",
+        "TE2"
+      ],
+      "from_heading": "C Platform ➔ TE29 Bayshore",
+      "label": "C",
+      "level": "B3",
+      "line_keys": [
+        "TEL"
+      ],
+      "page_id": 99,
+      "platform_code": "C",
+      "revision_id": 42677,
+      "saturday_example": {
+        "arrival": "5:37:48",
+        "departure": "5:38:33",
+        "final_stop": "TE31_A",
+        "sequence": 2,
+        "trip": "TEL_CB_WE_5_001_0001"
+      },
+      "source_row": 7,
+      "station_id": "woodlands",
+      "stop_code": "TE2",
+      "to_heading": "Provisional: Towards TE31 Sungei Bedok",
+      "wiki_url": "https://sgwiki.miraheze.org/index.php?oldid=42677"
+    },
+    "TE3_A": {
+      "calls_by_service_and_final_stop": {
+        "SERVICE_PH_TEL5": {
+          "TE14_A": 3,
+          "TE17_A": 1,
+          "TE22_A": 1,
+          "TE26_A": 1,
+          "TE27_A": 1,
+          "TE31_A": 247,
+          "TE9_A": 2
+        },
+        "SERVICE_WD_TEL5": {
+          "TE14_A": 2,
+          "TE17_A": 1,
+          "TE22_A": 1,
+          "TE26_A": 1,
+          "TE27_A": 1,
+          "TE31_A": 249,
+          "TE9_A": 2
+        },
+        "SERVICE_WE_TEL5": {
+          "TE14_A": 2,
+          "TE17_A": 1,
+          "TE22_A": 1,
+          "TE26_A": 2,
+          "TE27_A": 1,
+          "TE31_A": 249,
+          "TE9_A": 2
+        }
+      },
+      "codes": [
+        "TE3"
+      ],
+      "from_heading": "A Platform ➔ TE29 Bayshore",
+      "label": "A",
+      "level": "B2",
+      "line_keys": [
+        "TEL"
+      ],
+      "page_id": 412,
+      "platform_code": "A",
+      "revision_id": 33909,
+      "saturday_example": {
+        "arrival": "5:40:13",
+        "departure": "5:40:48",
+        "final_stop": "TE31_A",
+        "sequence": 3,
+        "trip": "TEL_CB_WE_5_001_0001"
+      },
+      "source_row": 3,
+      "station_id": "woodlands-south",
+      "stop_code": "TE3",
+      "to_heading": "Provisional: Towards TE31 Sungei Bedok",
+      "wiki_url": "https://sgwiki.miraheze.org/index.php?oldid=33909"
+    },
+    "TE4_A": {
+      "calls_by_service_and_final_stop": {
+        "SERVICE_PH_TEL5": {
+          "TE14_A": 3,
+          "TE17_A": 1,
+          "TE22_A": 1,
+          "TE26_A": 1,
+          "TE27_A": 1,
+          "TE31_A": 247,
+          "TE9_A": 2
+        },
+        "SERVICE_WD_TEL5": {
+          "TE14_A": 2,
+          "TE17_A": 1,
+          "TE22_A": 1,
+          "TE26_A": 1,
+          "TE27_A": 1,
+          "TE31_A": 249,
+          "TE9_A": 2
+        },
+        "SERVICE_WE_TEL5": {
+          "TE14_A": 2,
+          "TE17_A": 1,
+          "TE22_A": 1,
+          "TE26_A": 2,
+          "TE27_A": 1,
+          "TE31_A": 249,
+          "TE9_A": 2
+        }
+      },
+      "codes": [
+        "TE4"
+      ],
+      "from_heading": "A Platform ➔ TE29 Bayshore",
+      "label": "A",
+      "level": "B2",
+      "line_keys": [
+        "TEL"
+      ],
+      "page_id": 411,
+      "platform_code": "A",
+      "revision_id": 33910,
+      "saturday_example": {
+        "arrival": "5:44:52",
+        "departure": "5:45:27",
+        "final_stop": "TE31_A",
+        "sequence": 4,
+        "trip": "TEL_CB_WE_5_001_0001"
+      },
+      "source_row": 3,
+      "station_id": "springleaf",
+      "stop_code": "TE4",
+      "to_heading": "Provisional: Towards TE31 Sungei Bedok",
+      "wiki_url": "https://sgwiki.miraheze.org/index.php?oldid=33910"
+    },
+    "TE5_A": {
+      "calls_by_service_and_final_stop": {
+        "SERVICE_PH_TEL5": {
+          "TE14_A": 3,
+          "TE17_A": 1,
+          "TE22_A": 1,
+          "TE26_A": 1,
+          "TE27_A": 1,
+          "TE31_A": 247,
+          "TE9_A": 2
+        },
+        "SERVICE_WD_TEL5": {
+          "TE14_A": 2,
+          "TE17_A": 1,
+          "TE22_A": 1,
+          "TE26_A": 1,
+          "TE27_A": 1,
+          "TE31_A": 249,
+          "TE9_A": 2
+        },
+        "SERVICE_WE_TEL5": {
+          "TE14_A": 2,
+          "TE17_A": 1,
+          "TE22_A": 1,
+          "TE26_A": 2,
+          "TE27_A": 1,
+          "TE31_A": 249,
+          "TE9_A": 2
+        }
+      },
+      "codes": [
+        "TE5"
+      ],
+      "from_heading": "A Platform ➔ TE29 Bayshore",
+      "label": "A",
+      "level": "B2",
+      "line_keys": [
+        "TEL"
+      ],
+      "page_id": 410,
+      "platform_code": "A",
+      "revision_id": 33977,
+      "saturday_example": {
+        "arrival": "5:48:08",
+        "departure": "5:48:43",
+        "final_stop": "TE31_A",
+        "sequence": 5,
+        "trip": "TEL_CB_WE_5_001_0001"
+      },
+      "source_row": 3,
+      "station_id": "lentor",
+      "stop_code": "TE5",
+      "to_heading": "Provisional: Towards TE31 Sungei Bedok",
+      "wiki_url": "https://sgwiki.miraheze.org/index.php?oldid=33977"
+    },
+    "TE6_A": {
+      "calls_by_service_and_final_stop": {
+        "SERVICE_PH_TEL5": {
+          "TE14_A": 3,
+          "TE17_A": 1,
+          "TE22_A": 1,
+          "TE26_A": 1,
+          "TE27_A": 1,
+          "TE31_A": 247,
+          "TE9_A": 2
+        },
+        "SERVICE_WD_TEL5": {
+          "TE14_A": 2,
+          "TE17_A": 1,
+          "TE22_A": 1,
+          "TE26_A": 1,
+          "TE27_A": 1,
+          "TE31_A": 249,
+          "TE9_A": 2
+        },
+        "SERVICE_WE_TEL5": {
+          "TE14_A": 2,
+          "TE17_A": 1,
+          "TE22_A": 1,
+          "TE26_A": 2,
+          "TE27_A": 1,
+          "TE31_A": 249,
+          "TE9_A": 2
+        }
+      },
+      "codes": [
+        "TE6"
+      ],
+      "from_heading": "A Platform ➔ TE29 Bayshore",
+      "label": "A",
+      "level": "B4",
+      "line_keys": [
+        "TEL"
+      ],
+      "page_id": 409,
+      "platform_code": "A",
+      "revision_id": 33904,
+      "saturday_example": {
+        "arrival": "5:50:36",
+        "departure": "5:51:11",
+        "final_stop": "TE31_A",
+        "sequence": 6,
+        "trip": "TEL_CB_WE_5_001_0001"
+      },
+      "source_row": 5,
+      "station_id": "mayflower",
+      "stop_code": "TE6",
+      "to_heading": "Provisional: Towards TE31 Sungei Bedok",
+      "wiki_url": "https://sgwiki.miraheze.org/index.php?oldid=33904"
+    },
+    "TE7_A": {
+      "calls_by_service_and_final_stop": {
+        "SERVICE_PH_TEL5": {
+          "TE14_A": 3,
+          "TE17_A": 1,
+          "TE22_A": 1,
+          "TE26_A": 1,
+          "TE27_A": 1,
+          "TE31_A": 247,
+          "TE9_A": 2
+        },
+        "SERVICE_WD_TEL5": {
+          "TE14_A": 2,
+          "TE17_A": 1,
+          "TE22_A": 1,
+          "TE26_A": 1,
+          "TE27_A": 1,
+          "TE31_A": 249,
+          "TE9_A": 2
+        },
+        "SERVICE_WE_TEL5": {
+          "TE14_A": 2,
+          "TE17_A": 1,
+          "TE22_A": 1,
+          "TE26_A": 2,
+          "TE27_A": 1,
+          "TE31_A": 249,
+          "TE9_A": 2
+        }
+      },
+      "codes": [
+        "TE7"
+      ],
+      "from_heading": "A Platform ➔ TE29 Bayshore",
+      "label": "A",
+      "level": "B3",
+      "line_keys": [
+        "TEL"
+      ],
+      "page_id": 408,
+      "platform_code": "A",
+      "revision_id": 33935,
+      "saturday_example": {
+        "arrival": "5:52:34",
+        "departure": "5:53:09",
+        "final_stop": "TE31_A",
+        "sequence": 7,
+        "trip": "TEL_CB_WE_5_001_0001"
+      },
+      "source_row": 4,
+      "station_id": "bright-hill",
+      "stop_code": "TE7",
+      "to_heading": "Provisional: Towards TE31 Sungei Bedok",
+      "wiki_url": "https://sgwiki.miraheze.org/index.php?oldid=33935"
+    },
+    "TE8_A": {
+      "calls_by_service_and_final_stop": {
+        "SERVICE_PH_TEL5": {
+          "TE14_A": 3,
+          "TE17_A": 1,
+          "TE22_A": 1,
+          "TE26_A": 1,
+          "TE27_A": 1,
+          "TE31_A": 247,
+          "TE9_A": 2
+        },
+        "SERVICE_WD_TEL5": {
+          "TE14_A": 2,
+          "TE17_A": 1,
+          "TE22_A": 1,
+          "TE26_A": 1,
+          "TE27_A": 1,
+          "TE31_A": 249,
+          "TE9_A": 2
+        },
+        "SERVICE_WE_TEL5": {
+          "TE14_A": 2,
+          "TE17_A": 1,
+          "TE22_A": 1,
+          "TE26_A": 2,
+          "TE27_A": 1,
+          "TE31_A": 249,
+          "TE9_A": 2
+        }
+      },
+      "codes": [
+        "TE8"
+      ],
+      "from_heading": "A Platform ➔ TE29 Bayshore",
+      "label": "A",
+      "level": "B2",
+      "line_keys": [
+        "TEL"
+      ],
+      "page_id": 407,
+      "platform_code": "A",
+      "revision_id": 33978,
+      "saturday_example": {
+        "arrival": "5:54:49",
+        "departure": "5:55:24",
+        "final_stop": "TE31_A",
+        "sequence": 8,
+        "trip": "TEL_CB_WE_5_001_0001"
+      },
+      "source_row": 3,
+      "station_id": "upper-thomson",
+      "stop_code": "TE8",
+      "to_heading": "Provisional: Towards TE31 Sungei Bedok",
+      "wiki_url": "https://sgwiki.miraheze.org/index.php?oldid=33978"
+    },
+    "TE9_A": {
+      "calls_by_service_and_final_stop": {
+        "SERVICE_PH_TEL5": {
+          "TE14_A": 3,
+          "TE17_A": 1,
+          "TE22_A": 1,
+          "TE26_A": 1,
+          "TE27_A": 1,
+          "TE31_A": 248,
+          "last_call": 2
+        },
+        "SERVICE_WD_TEL5": {
+          "TE14_A": 2,
+          "TE17_A": 1,
+          "TE22_A": 1,
+          "TE26_A": 1,
+          "TE27_A": 1,
+          "TE31_A": 250,
+          "last_call": 2
+        },
+        "SERVICE_WE_TEL5": {
+          "TE14_A": 2,
+          "TE17_A": 1,
+          "TE22_A": 1,
+          "TE26_A": 2,
+          "TE27_A": 1,
+          "TE31_A": 250,
+          "last_call": 2
+        }
+      },
+      "codes": [
+        "CC17",
+        "TE9"
+      ],
+      "from_heading": "C Platform ➔ TE29 Bayshore",
+      "label": "C",
+      "level": "B4",
+      "line_keys": [
+        "TEL"
+      ],
+      "page_id": 300,
+      "platform_code": "C",
+      "revision_id": 42018,
+      "saturday_example": {
+        "arrival": "5:57:45",
+        "departure": "5:58:30",
+        "final_stop": "TE31_A",
+        "sequence": 9,
+        "trip": "TEL_CB_WE_5_001_0001"
+      },
+      "source_row": 8,
+      "station_id": "caldecott",
+      "stop_code": "TE9",
+      "to_heading": "Provisional: Towards TE31 Sungei Bedok",
+      "wiki_url": "https://sgwiki.miraheze.org/index.php?oldid=42018"
+    }
+  },
+  "notes": [
+    "Not signs or a service commitment. Direction of travel, not the destination of every train. Retain short turns.",
+    "No approval, date change, cancellation, stop truncation, routing change, restriction or timetable rewrite."
+  ],
+  "opening": {
+    "calls_spanning_noon": [
+      [
+        "DTL_XB_WE_3E_105_2062",
+        "DT36_B",
+        "11:59:43",
+        "12:00:11"
+      ]
+    ],
+    "first_template_segments_with_origin_arrival_at_or_after_noon_not_confirmed_passenger_service": {
+      "DT35 -> DT36": {
+        "arrival": "12:05:11",
+        "departure": "12:03:56",
+        "from_stop": "DT35_B",
+        "to_stop": "DT36_B",
+        "trip_id": "DTL_XB_WE_3E_106_2063"
+      },
+      "DT36 -> DT35": {
+        "arrival": "12:06:38",
+        "departure": "12:05:24",
+        "from_stop": "DT36_A",
+        "to_stop": "DT35_A",
+        "trip_id": "DTL_BB_WE_3E_105_1073"
+      },
+      "DT36 -> DT37": {
+        "arrival": "12:07:24",
+        "departure": "12:05:39",
+        "from_stop": "DT36_B",
+        "to_stop": "DT37_B",
+        "trip_id": "DTL_XB_WE_3E_106_2063"
+      },
+      "DT37 -> DT36": {
+        "arrival": "12:04:56",
+        "departure": "12:03:20",
+        "from_stop": "DT37_A",
+        "to_stop": "DT36_A",
+        "trip_id": "DTL_BB_WE_3E_105_1073"
+      },
+      "TE29 -> TE30": {
+        "arrival": "12:04:22",
+        "departure": "12:03:05",
+        "from_stop": "TE29_A",
+        "to_stop": "TE30_A",
+        "trip_id": "TEL_CB_WE_5_006_0188"
+      },
+      "TE30 -> TE29": {
+        "arrival": "12:04:30",
+        "departure": "12:03:13",
+        "from_stop": "TE30_B",
+        "to_stop": "TE29_B",
+        "trip_id": "TEL_WB_WE_5_011_0164"
+      },
+      "TE30 -> TE31": {
+        "arrival": "12:06:19",
+        "departure": "12:04:57",
+        "from_stop": "TE30_A",
+        "to_stop": "TE31_A",
+        "trip_id": "TEL_CB_WE_5_006_0188"
+      },
+      "TE31 -> TE30": {
+        "arrival": "12:02:38",
+        "departure": "12:01:21",
+        "from_stop": "TE31_B",
+        "to_stop": "TE30_B",
+        "trip_id": "TEL_WB_WE_5_011_0164"
+      }
+    },
+    "locator": "Paragraph 2, 12.00pm on 26 December",
+    "old_network_pre_noon_adjacent_pairs": {
+      "DT1 -> DT2": 71,
+      "DT10 -> DT11": 68,
+      "DT10 -> DT9": 62,
+      "DT11 -> DT10": 62,
+      "DT11 -> DT12": 68,
+      "DT12 -> DT11": 61,
+      "DT12 -> DT13": 67,
+      "DT13 -> DT12": 61,
+      "DT13 -> DT14": 67,
+      "DT14 -> DT13": 61,
+      "DT14 -> DT15": 67,
+      "DT15 -> DT14": 60,
+      "DT15 -> DT16": 66,
+      "DT16 -> DT15": 60,
+      "DT16 -> DT17": 66,
+      "DT17 -> DT16": 60,
+      "DT17 -> DT18": 65,
+      "DT18 -> DT17": 61,
+      "DT18 -> DT19": 65,
+      "DT19 -> DT18": 61,
+      "DT19 -> DT20": 68,
+      "DT2 -> DT1": 59,
+      "DT2 -> DT3": 71,
+      "DT20 -> DT19": 61,
+      "DT20 -> DT21": 68,
+      "DT21 -> DT20": 62,
+      "DT21 -> DT22": 67,
+      "DT22 -> DT21": 62,
+      "DT22 -> DT23": 67,
+      "DT23 -> DT22": 62,
+      "DT23 -> DT24": 67,
+      "DT24 -> DT23": 63,
+      "DT24 -> DT25": 66,
+      "DT25 -> DT24": 63,
+      "DT25 -> DT26": 66,
+      "DT26 -> DT25": 64,
+      "DT26 -> DT27": 65,
+      "DT27 -> DT26": 64,
+      "DT27 -> DT28": 65,
+      "DT28 -> DT27": 64,
+      "DT28 -> DT29": 65,
+      "DT29 -> DT28": 65,
+      "DT29 -> DT30": 64,
+      "DT3 -> DT2": 59,
+      "DT3 -> DT4": 71,
+      "DT30 -> DT29": 65,
+      "DT30 -> DT31": 64,
+      "DT31 -> DT30": 65,
+      "DT31 -> DT32": 64,
+      "DT32 -> DT31": 66,
+      "DT32 -> DT33": 63,
+      "DT33 -> DT32": 66,
+      "DT33 -> DT34": 63,
+      "DT34 -> DT33": 67,
+      "DT34 -> DT35": 62,
+      "DT35 -> DT34": 67,
+      "DT4 -> DT3": 60,
+      "DT4 -> DT5": 70,
+      "DT5 -> DT4": 60,
+      "DT5 -> DT6": 70,
+      "DT6 -> DT5": 60,
+      "DT6 -> DT7": 70,
+      "DT7 -> DT6": 61,
+      "DT7 -> DT8": 69,
+      "DT8 -> DT7": 61,
+      "DT8 -> DT9": 69,
+      "DT9 -> DT10": 68,
+      "DT9 -> DT8": 61,
+      "TE1 -> TE2": 64,
+      "TE11 -> TE12": 60,
+      "TE11 -> TE9": 59,
+      "TE12 -> TE11": 60,
+      "TE12 -> TE13": 60,
+      "TE13 -> TE12": 60,
+      "TE13 -> TE14": 60,
+      "TE14 -> TE13": 60,
+      "TE14 -> TE15": 60,
+      "TE15 -> TE14": 59,
+      "TE15 -> TE16": 60,
+      "TE16 -> TE15": 59,
+      "TE16 -> TE17": 60,
+      "TE17 -> TE16": 59,
+      "TE17 -> TE18": 60,
+      "TE18 -> TE17": 59,
+      "TE18 -> TE19": 60,
+      "TE19 -> TE18": 59,
+      "TE19 -> TE20": 60,
+      "TE2 -> TE1": 63,
+      "TE2 -> TE3": 63,
+      "TE20 -> TE19": 59,
+      "TE20 -> TE22": 59,
+      "TE22 -> TE20": 60,
+      "TE22 -> TE23": 60,
+      "TE23 -> TE22": 60,
+      "TE23 -> TE24": 59,
+      "TE24 -> TE23": 61,
+      "TE24 -> TE25": 59,
+      "TE25 -> TE24": 61,
+      "TE25 -> TE26": 58,
+      "TE26 -> TE25": 62,
+      "TE26 -> TE27": 59,
+      "TE27 -> TE26": 62,
+      "TE27 -> TE28": 60,
+      "TE28 -> TE27": 62,
+      "TE28 -> TE29": 59,
+      "TE29 -> TE28": 63,
+      "TE3 -> TE2": 64,
+      "TE3 -> TE4": 64,
+      "TE4 -> TE3": 58,
+      "TE4 -> TE5": 63,
+      "TE5 -> TE4": 59,
+      "TE5 -> TE6": 63,
+      "TE6 -> TE5": 59,
+      "TE6 -> TE7": 62,
+      "TE7 -> TE6": 60,
+      "TE7 -> TE8": 62,
+      "TE8 -> TE7": 60,
+      "TE8 -> TE9": 61,
+      "TE9 -> TE11": 61,
+      "TE9 -> TE8": 61
+    },
+    "pre_noon_arrivals": {
+      "DT36_A": 68,
+      "DT36_B": 62,
+      "DT37_A": 68,
+      "DT37_B": 61,
+      "TE30_A": 59,
+      "TE30_B": 63,
+      "TE31_A": 58,
+      "TE31_B": 63
+    },
+    "published": "2026-11-24",
+    "sha256": "68b3462c826951adac8dd5bb70090898f667e3f27501e418be51e7ad7a1e692c",
+    "source": "https://www.lta.gov.sg/content/ltagov/en/newsroom/2026/11/news-releases/factsheet--lta-launches-new-3d-animated-series-to-introduce-chil.html",
+    "template_extension_pairs": {
+      "DT35 -> DT36": 225,
+      "DT36 -> DT35": 222,
+      "DT36 -> DT37": 225,
+      "DT37 -> DT36": 222,
+      "TE29 -> TE30": 255,
+      "TE30 -> TE29": 256,
+      "TE30 -> TE31": 255,
+      "TE31 -> TE30": 256
+    },
+    "trips_crossing_noon_at_new_stations": [
+      {
+        "calls_at_new_stations": [
+          [
+            36,
+            "DT36_B",
+            "11:59:43",
+            "12:00:11"
+          ],
+          [
+            37,
+            "DT37_B",
+            "12:01:56",
+            "12:01:56"
+          ]
+        ],
+        "trip": "DTL_XB_WE_3E_105_2062"
+      },
+      {
+        "calls_at_new_stations": [
+          [
+            28,
+            "TE30_A",
+            "11:58:22",
+            "11:58:57"
+          ],
+          [
+            29,
+            "TE31_A",
+            "12:00:19",
+            "12:01:21"
+          ]
+        ],
+        "trip": "TEL_CB_WE_5_011_0163"
+      }
+    ]
+  },
+  "publication_allowed": false,
+  "retrieved": "2026-12-18",
+  "schedule": {
+    "calendar": {
+      "SERVICE_PH_DTL_3E": {
+        "end_date": "20271231",
+        "friday": "0",
+        "monday": "0",
+        "saturday": "0",
+        "service_id": "SERVICE_PH_DTL_3E",
+        "start_date": "20261226",
+        "sunday": "1",
+        "thursday": "0",
+        "tuesday": "0",
+        "wednesday": "0"
+      },
+      "SERVICE_PH_TEL5": {
+        "end_date": "20271231",
+        "friday": "0",
+        "monday": "0",
+        "saturday": "0",
+        "service_id": "SERVICE_PH_TEL5",
+        "start_date": "20261226",
+        "sunday": "1",
+        "thursday": "0",
+        "tuesday": "0",
+        "wednesday": "0"
+      },
+      "SERVICE_WD_DTL_3E": {
+        "end_date": "20271231",
+        "friday": "1",
+        "monday": "1",
+        "saturday": "0",
+        "service_id": "SERVICE_WD_DTL_3E",
+        "start_date": "20261226",
+        "sunday": "0",
+        "thursday": "1",
+        "tuesday": "1",
+        "wednesday": "1"
+      },
+      "SERVICE_WD_TEL5": {
+        "end_date": "20271231",
+        "friday": "1",
+        "monday": "1",
+        "saturday": "0",
+        "service_id": "SERVICE_WD_TEL5",
+        "start_date": "20261226",
+        "sunday": "0",
+        "thursday": "1",
+        "tuesday": "1",
+        "wednesday": "1"
+      },
+      "SERVICE_WE_DTL_3E": {
+        "end_date": "20271231",
+        "friday": "0",
+        "monday": "0",
+        "saturday": "1",
+        "service_id": "SERVICE_WE_DTL_3E",
+        "start_date": "20261226",
+        "sunday": "0",
+        "thursday": "0",
+        "tuesday": "0",
+        "wednesday": "0"
+      },
+      "SERVICE_WE_TEL5": {
+        "end_date": "20271231",
+        "friday": "0",
+        "monday": "0",
+        "saturday": "1",
+        "service_id": "SERVICE_WE_TEL5",
+        "start_date": "20261226",
+        "sunday": "0",
+        "thursday": "0",
+        "tuesday": "0",
+        "wednesday": "0"
+      }
+    },
+    "locator": "stops.txt by stop_id and platform_code, trips.txt by trip_id, stop_times.txt ordered by integer stop_sequence. Excludes old TEL and DTL services ending 25 December. last_call means no later call, not a boarding prohibition. Other keys indicate the last stop_id after a departure. No 26 December calendar_dates exception.",
+    "network_fingerprint": "rail-network-v1:a68af7b2f488390d14b303f913c1a542975aab0ed5082a711106a8e923e6bddd",
+    "sha256": "4597ddbe23e7c661df533f5c2c8974dc9c06ede1da0b1c1f9e07225c97bfdef0",
+    "source": "LTA DataMall GTFSScheduleTrain.zip"
+  },
+  "service_date": "2026-12-26",
+  "status": "proposal_only",
+  "wiki": {
+    "sha256": "3652d0a47ca28b71aec4e1fcf0bd9b153fdf18c50c847b50a4c52a5221469e13",
+    "source": "SgWiki normalized station snapshot; each row pins the page, revision, floor, label, and old text."
+  }
+}
